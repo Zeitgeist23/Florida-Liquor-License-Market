@@ -107,6 +107,7 @@ type ListingRow = {
   note: string | null;
   image: string;
   status: "available" | "sold";
+  publication_hold?: boolean;
   inventory_class?: ListingInventoryClass | null;
 };
 
@@ -402,14 +403,14 @@ async function readListingRows(): Promise<ListingRow[]> {
   const baseFields =
     "county,license_type,price,price_label,source_ref,source_name,source_url,note,image,status";
   let response = await fetch(
-    `${process.env.SUPABASE_URL}/rest/v1/listings?select=${baseFields},inventory_class&order=created_at.asc`,
+    `${process.env.SUPABASE_URL}/rest/v1/listings?select=${baseFields},inventory_class,publication_hold&order=created_at.asc`,
     { headers: headers(), cache: "no-store" },
   );
 
   if (response.ok) return (await response.json()) as ListingRow[];
 
   const firstError = await response.text();
-  if (!isMissingInventoryClassError(firstError)) {
+  if (!isMissingInventoryClassError(firstError) && !firstError.includes("publication_hold")) {
     throw new Error(
       `Listing database read failed: ${response.status} ${firstError}`,
     );
@@ -459,7 +460,7 @@ export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
       identityKeys(listing).every((key) => !databaseIdentities.has(key)),
     );
     const approvedDetails = await getApprovedListingDetails();
-    const databaseListings: ClassifiedListing[] = rows.map((row) => {
+    const databaseListings: ClassifiedListing[] = rows.filter((row) => !row.publication_hold).map((row) => {
       const listing = rowToListing(row);
       const details = row.source_ref
         ? approvedDetails.get(row.source_ref)

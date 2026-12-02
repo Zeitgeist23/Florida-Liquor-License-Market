@@ -104,3 +104,21 @@ export async function recordDiscoveryCandidates(
     }
   );
 }
+
+export async function lastInventorySourceReview(): Promise<string | null> {
+  if (!databaseConfigured()) return null;
+  const query = new URLSearchParams({
+    job_name: "eq.market-inventory-source-review",
+    status: "eq.succeeded",
+    select: "completed_at",
+    order: "completed_at.desc",
+    limit: "1",
+  });
+  const response = await safeRequest(
+    `${process.env.SUPABASE_URL}/rest/v1/listing_discovery_runs?${query}`,
+    { headers: headers() },
+  );
+  if (!response) return null;
+  const rows = await response.json() as { completed_at: string | null }[];
+  return rows[0]?.completed_at ?? null;
+}

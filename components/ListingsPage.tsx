@@ -147,6 +147,7 @@ type ListingsPageProps = {
   businessListings: BusinessQuotaListing[];
   businessSfsListings: BusinessQuotaListing[];
   business2copListings: BusinessQuotaListing[];
+  sourceReviewDate?: string | null;
   focusReference?: string | null;
 };
 
@@ -155,6 +156,7 @@ export default function ListingsPage({
   businessListings,
   businessSfsListings,
   business2copListings,
+  sourceReviewDate,
   focusReference = null,
 }: ListingsPageProps) {
   const [county, setCounty] = useState("all");
@@ -561,9 +563,13 @@ export default function ListingsPage({
               )}
             </span>
             <span className="results-summary-actions">
-              <time className="inventory-last-updated" dateTime="2026-09-25">
-                Updated Sep. 25, 2026
-              </time>
+              {!showingBusinessListings && sourceReviewDate && (
+                <time className="inventory-last-updated" dateTime={sourceReviewDate}>
+                  Sources reviewed {new Date(sourceReviewDate).toLocaleDateString("en-US", {
+                    month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York",
+                  })}
+                </time>
+              )}
               <button type="button" onClick={clearFilters}>
                 Clear all filters
               </button>

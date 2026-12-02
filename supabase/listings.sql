@@ -12,6 +12,7 @@ create table if not exists public.listings (
   image text not null,
   status text not null default 'available' check (status in ('available', 'sold')),
   inventory_class text not null default 'market' check (inventory_class in ('market', 'direct_seller', 'fllm_exclusive')),
+  publication_hold boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   last_seen_at timestamptz not null default now()

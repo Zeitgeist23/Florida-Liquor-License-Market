@@ -8,7 +8,7 @@ import {
 } from "@/lib/florida-license-parser";
 
 type DirectCrawlConfig = {
-  sitemapUrls: string[];
+  catalogUrl: string;
   listingPathPatterns: string[];
   concurrency?: number;
 };
@@ -111,38 +111,28 @@ async function fetchText(url: string, accept: string): Promise<string> {
   return response.text();
 }
 
-async function collectSitemapListingUrls(source: DirectCrawlSource): Promise<string[]> {
-  const config = source.directCrawl;
-  if (!config) return [];
-
-  const pending = [...config.sitemapUrls];
-  const visitedSitemaps = new Set<string>();
-  const listingUrls = new Set<string>();
-
-  while (pending.length > 0) {
-    const rawUrl = pending.shift();
-    if (!rawUrl) continue;
-    const sitemapUrl = canonicalizeSourceUrl(rawUrl);
-    if (visitedSitemaps.has(sitemapUrl)) continue;
-    visitedSitemaps.add(sitemapUrl);
-
-    const xml = await fetchText(sitemapUrl, "application/xml,text/xml;q=0.9,*/*;q=0.1");
-    const locations = Array.from(
-      xml.matchAll(/<loc\b[^>]*>([\s\S]*?)<\/loc>/gi),
-      (match) => decodeEntities(match[1].trim())
-    );
-
-    for (const location of locations) {
-      if (!sourceHostMatches(source, location)) continue;
-      if (listingPathMatches(source, location)) {
-        listingUrls.add(canonicalizeSourceUrl(location));
-      } else if (/(?:sitemap|\.xml(?:$|\?))/i.test(new URL(location).pathname)) {
-        pending.push(location);
+async function collectCatalogListings(source: DirectCrawlSource): Promise<string[]> {
+  const catalogUrl = source.directCrawl?.catalogUrl;
+  if (!catalogUrl) return [];
+  const pending = [catalogUrl];
+  const visited = new Set<string>();
+  const listings = new Set<string>();
+  while (pending.length) {
+    const pageUrl = pending.pop()!;
+    if (visited.has(pageUrl)) continue;
+    visited.add(pageUrl);
+    const html = await fetchText(pageUrl, "text/html");
+    for (const anchor of html.matchAll(/<a\b[^>]*?\shref=["']([^"'#]+)["'][^>]*>/gi)) {
+      const url = new URL(decodeEntities(anchor[1]), pageUrl);
+      if (!sourceHostMatches(source, url.href)) continue;
+      if (listingPathMatches(source, url.href)) {
+        listings.add(canonicalizeSourceUrl(url.href));
+      } else if (url.pathname === new URL(catalogUrl).pathname && /^\?page=\d+$/.test(url.search)) {
+        pending.push(url.href);
       }
     }
   }
-
-  return Array.from(listingUrls).sort();
+  return [...listings].sort();
 }
 
 function visiblePageText(html: string): string {
@@ -191,7 +181,13 @@ function candidateFor(
 
 async function analyzeListingPage(source: DirectCrawlSource, sourceUrl: string): Promise<PageResult> {
   const html = await fetchText(sourceUrl, "text/html,application/xhtml+xml;q=0.9,*/*;q=0.1");
-  const parsed = parseLicenseCandidate(`${visiblePageText(html)}\n${sourceUrl}`);
+  const title = visiblePageText(html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0] ?? "");
+  const priceHeading = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+    .map((match) => visiblePageText(match[1]))
+    .find((heading) => /^Current Price\s+\$/i.test(heading));
+  const county = title.match(/^(.+?)\s+FL,?\s+4COP\/3PS/i)?.[1];
+  if (!county || !priceHeading || !/Want this liquor license\?/i.test(html)) return { kind: "rejected" };
+  const parsed = parseLicenseCandidate(`${county} County 4COP quota liquor license for sale. Asking price: ${priceHeading.replace(/^Current Price\s*/i, "")}`);
 
   if (parsed.unavailable) return { kind: "unavailable" };
   if (!parsed.hasLicenseLanguage || !parsed.hasSaleIntent) return { kind: "rejected" };
@@ -210,7 +206,7 @@ async function analyzeListingPage(source: DirectCrawlSource, sourceUrl: string):
     sourceRef: stableSourceRef(source, sourceUrl),
     sourceName: source.name,
     sourceUrl,
-    note: `Directly reconciled against every current ${source.name} listing page. Price and availability subject to source confirmation.`,
+    note: `Listed in the current ${source.name} catalog. Price and availability subject to source confirmation.`,
     image: listingImageForCounty(parsed.county)
   };
 
@@ -237,7 +233,7 @@ async function crawlSource(source: DirectCrawlSource) {
   if (!config) throw new Error("Direct crawl configuration is missing.");
 
   try {
-    const listingUrls = await collectSitemapListingUrls(source);
+    const listingUrls = await collectCatalogListings(source);
     const settled = await runInBatches(
       listingUrls,
       Math.max(1, config.concurrency ?? 4),
@@ -269,7 +265,7 @@ async function crawlSource(source: DirectCrawlSource) {
         sourceId: source.sourceId,
         sourceName: source.name,
         checked: true,
-        sitemapUrls: config.sitemapUrls.length,
+        sitemapUrls: 0,
         listingUrls: listingUrls.length,
         pagesFetched: settled.length - failed,
         qualified: listings.length,
@@ -287,7 +283,7 @@ async function crawlSource(source: DirectCrawlSource) {
         sourceId: source.sourceId,
         sourceName: source.name,
         checked: false,
-        sitemapUrls: config.sitemapUrls.length,
+        sitemapUrls: 0,
         listingUrls: 0,
         pagesFetched: 0,
         qualified: 0,
