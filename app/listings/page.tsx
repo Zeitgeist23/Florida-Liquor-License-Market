@@ -10,6 +10,7 @@ import {
   isDirectSellerListing,
   type ListingWithInventoryClass,
 } from "@/lib/listing-inventory-class";
+import { lastInventorySourceReview } from "@/lib/listing-discovery-log";
 import { getMarketplaceListings } from "@/lib/listing-store";
 import { listingPageHref } from "@/lib/listing-page-urls";
 import { getVisibleAvailableMarketplaceListings } from "@/lib/visible-marketplace-listings";
@@ -143,7 +144,9 @@ function preservePaidListingIdentity(input: ListingWithInventoryClass[]): Listin
 }
 
 export default async function Page() {
-  const rawMarketplaceListings = await getMarketplaceListings();
+  const [rawMarketplaceListings, sourceReviewDate] = await Promise.all([
+    getMarketplaceListings(), lastInventorySourceReview(),
+  ]);
   const marketplaceListings = preservePaidListingIdentity(rawMarketplaceListings);
   const availableListings = getVisibleAvailableMarketplaceListings(rawMarketplaceListings);
 
@@ -213,6 +216,7 @@ export default async function Page() {
       />
       <ListingsPage
         initialListings={marketplaceListings}
+        sourceReviewDate={sourceReviewDate}
         businessListings={businessQuotaListingsWithValues}
         businessSfsListings={businessSfsListingsWithValues}
         business2copListings={business2copListingsWithValues}

@@ -13,7 +13,7 @@
       "sourceId": "bizbuysell",
       "name": "BizBuySell",
       "domain": "bizbuysell.com",
-      "autoPublish": true,
+      "autoPublish": false,
       "individualListingPathPatterns": [
         "^/business-asset/",
         "^/business-opportunity/",
@@ -24,7 +24,7 @@
       "sourceId": "bizquest",
       "name": "BizQuest",
       "domain": "bizquest.com",
-      "autoPublish": true,
+      "autoPublish": false,
       "individualListingPathPatterns": [
         "^/asset-sales/",
         "^/business-for-sale/",
@@ -63,9 +63,7 @@
         "/A[0-9]+/?$"
       ],
       "directCrawl": {
-        "sitemapUrls": [
-          "https://liquorlicenseauctioneers.com/sitemap.xml"
-        ],
+        "catalogUrl": "https://liquorlicenseauctioneers.com/florida/types/4cop-3ps",
         "listingPathPatterns": [
           "^/liquor-license/4cop3ps-[a-z0-9-]+-a[0-9]+/?$"
         ],
@@ -88,7 +86,7 @@
       "sourceId": "businesses-for-sale",
       "name": "BusinessesForSale.com",
       "domain": "businessesforsale.com",
-      "autoPublish": true,
+      "autoPublish": false,
       "individualListingPathPatterns": [
         "-for-sale\\.aspx$",
         "/for-sale/",

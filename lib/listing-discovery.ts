@@ -198,7 +198,7 @@ function analyzeResult(source: DiscoverySource, result: TavilyResult): ResultAna
     image: listingImageForCounty(parsed.county)
   };
 
-  if (!source.autoPublish) {
+  if (!source.autoPublish || source.sourceId === "liquor-license-auctioneers") {
     return { candidate: reviewCandidate(source, result, canonicalUrl, "source_requires_review", parsed) };
   }
 
