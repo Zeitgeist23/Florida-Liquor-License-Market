@@ -108,6 +108,7 @@ type ListingRow = {
   image: string;
   status: "available" | "sold";
   publication_hold?: boolean;
+  pinned_on_listings_page?: boolean;
   inventory_class?: ListingInventoryClass | null;
 };
 
@@ -124,6 +125,7 @@ function rowToListing(row: ListingRow): ClassifiedListing {
     type: row.license_type,
     price: row.price,
     priceLabel: row.price_label,
+    pinnedOnListingsPage: row.pinned_on_listings_page === true,
     sourceRef:
       row.status === "available" ? (sourceRef ?? undefined) : undefined,
     sourceName: row.source_name ?? undefined,
@@ -402,14 +404,23 @@ async function upsertRows(input: ListingWithInventoryClass[]) {
 async function readListingRows(): Promise<ListingRow[]> {
   const baseFields =
     "county,license_type,price,price_label,source_ref,source_name,source_url,note,image,status";
+  const fields = baseFields + ",inventory_class,publication_hold";
+  const endpoint = process.env.SUPABASE_URL + "/rest/v1/listings";
   let response = await fetch(
-    `${process.env.SUPABASE_URL}/rest/v1/listings?select=${baseFields},inventory_class,publication_hold&order=created_at.asc`,
+    `${endpoint}?select=${fields},pinned_on_listings_page&order=created_at.asc`,
     { headers: headers(), cache: "no-store" },
   );
 
   if (response.ok) return (await response.json()) as ListingRow[];
 
-  const firstError = await response.text();
+  let firstError = await response.text();
+  if (firstError.includes("pinned_on_listings_page")) {
+    response = await fetch(`${endpoint}?select=${fields}&order=created_at.asc`, {
+      headers: headers(), cache: "no-store",
+    });
+    if (response.ok) return (await response.json()) as ListingRow[];
+    firstError = await response.text();
+  }
   if (!isMissingInventoryClassError(firstError) && !firstError.includes("publication_hold")) {
     throw new Error(
       `Listing database read failed: ${response.status} ${firstError}`,

@@ -13,7 +13,7 @@ import {
 import { lastInventorySourceReview } from "@/lib/listing-discovery-log";
 import { getMarketplaceListings } from "@/lib/listing-store";
 import { listingPageHref } from "@/lib/listing-page-urls";
-import { getVisibleAvailableMarketplaceListings } from "@/lib/visible-marketplace-listings";
+import { compareListingsPageOrder, getVisibleAvailableMarketplaceListings } from "@/lib/visible-marketplace-listings";
 import { business2copListings, businessQuotaListings, businessSfsListings } from "@/lib/business-quota-listings";
 import { withMarketLicenseValues } from "@/lib/business-quota-market-values";
 import "../fllm-official-template.css";
@@ -148,7 +148,7 @@ export default async function Page() {
     getMarketplaceListings(), lastInventorySourceReview(),
   ]);
   const marketplaceListings = preservePaidListingIdentity(rawMarketplaceListings);
-  const availableListings = getVisibleAvailableMarketplaceListings(rawMarketplaceListings);
+  const availableListings = getVisibleAvailableMarketplaceListings(rawMarketplaceListings).sort(compareListingsPageOrder);
 
   const businessQuotaListingsWithValues = withMarketLicenseValues(
     businessQuotaListings,
