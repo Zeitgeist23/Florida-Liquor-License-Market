@@ -36,6 +36,7 @@ import {
 } from "@/lib/listing-store";
 import { getApprovedSubmissionByPublicRef } from "@/lib/listing-submission-store";
 import { publicListingReference } from "@/lib/public-listing-reference";
+import { palmBeachFinancingCopy } from "@/lib/palm-beach-featured-license";
 
 import "@/app/listings/listings-premium.css";
 import "@/app/listings/listings-header-position.css";
@@ -197,8 +198,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { selected } = context;
   const canonical = `${siteUrl}${listingPageHref(selected)}`;
-  const title = marketplaceTitle(selected);
-  const description = marketplaceDescription(selected);
+  const financingCopy = palmBeachFinancingCopy(selected, context.sellerFinancing);
+  const title = financingCopy?.title ?? marketplaceTitle(selected);
+  const description = financingCopy?.description ?? marketplaceDescription(selected);
 
   return {
     title,
@@ -305,14 +307,16 @@ export default async function Page({ params }: PageProps) {
     .slice(0, 3);
 
   const productId = `${canonical}#license`;
+  const financingCopy = palmBeachFinancingCopy(selected, context.sellerFinancing);
+  const searchDescription = financingCopy?.description ?? marketplaceDescription(selected);
 
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: marketplaceTitle(selected),
+      name: financingCopy?.title ?? marketplaceTitle(selected),
       url: canonical,
-      description: marketplaceDescription(selected),
+      description: searchDescription,
       isPartOf: {
         "@type": "CollectionPage",
         name: "Florida Liquor Licenses for Sale",
@@ -327,7 +331,7 @@ export default async function Page({ params }: PageProps) {
       "@type": "Product",
       "@id": productId,
       name: `${selected.county} ${selected.type} — ${selected.priceLabel}`,
-      description: marketplaceDescription(selected),
+      description: searchDescription,
       sku: selectedReference,
       identifier: selectedReference,
       category: selected.type,
@@ -414,6 +418,7 @@ export default async function Page({ params }: PageProps) {
               <span className="marketplace-listing-title-line">for Sale</span>
             </h1>
             <p className="marketplace-listing-price">{selected.priceLabel}</p>
+            {financingCopy && <p className="marketplace-listing-summary">{financingCopy.summary}</p>}
             <div className="marketplace-listing-availability">
               <span className="availability-pill" title={statusLabel}>
                 <span className="availability-dot" aria-hidden="true" />

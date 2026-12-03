@@ -15,6 +15,8 @@ import {
 import { businessLicenseListingsForCounty } from "@/lib/business-quota-listings";
 import { withMarketLicenseValues } from "@/lib/business-quota-market-values";
 import { listingPageHref } from "@/lib/listing-page-urls";
+import { sellerFinancingLabel } from "@/lib/listing-inventory-class";
+import { palmBeachFeaturedLicenseRef, palmBeachFinancingCopy } from "@/lib/palm-beach-featured-license";
 import { getMarketplaceListings } from "@/lib/listing-store";
 import { getVisibleMarketplaceListings } from "@/lib/visible-marketplace-listings";
 import "./county-page.css";
@@ -141,7 +143,13 @@ function median(values: number[]) {
 const getCountyListingSnapshot = cache(async (countyName: string) => {
   const marketplaceListings = getVisibleMarketplaceListings(await getMarketplaceListings());
   const countyListings = marketplaceListings.filter((listing) => listing.county === countyName);
-  const available = countyListings.filter((listing) => Boolean(listing.sourceRef));
+  const active = countyListings.filter((listing) => Boolean(listing.sourceRef));
+  const featuredLicense = active.find((listing) =>
+    listing.sourceRef === palmBeachFeaturedLicenseRef && listing.pinnedOnListingsPage,
+  );
+  const available = featuredLicense
+    ? [featuredLicense, ...active.filter((listing) => listing !== featuredLicense)]
+    : active;
   const sold = countyListings.filter((listing) => !listing.sourceRef);
   const disclosedPrices = available
     .map((listing) => listing.price)
@@ -149,6 +157,7 @@ const getCountyListingSnapshot = cache(async (countyName: string) => {
 
   return {
     available,
+    featuredLicense,
     sold,
     lowest: disclosedPrices.length ? Math.min(...disclosedPrices) : null,
     highest: disclosedPrices.length ? Math.max(...disclosedPrices) : null,
@@ -282,7 +291,9 @@ export default async function CountyPage({ params }: PageProps) {
   const county = getCountyBySlug(slug);
   if (!county) notFound();
 
-  const { available, sold, lowest, highest, medianPrice } = await getCountyListingSnapshot(county.name);
+  const snapshot = await getCountyListingSnapshot(county.name);
+  const { available, sold, lowest, highest, medianPrice, featuredLicense } = snapshot;
+  const financingCopy = featuredLicense && palmBeachFinancingCopy(featuredLicense, sellerFinancingLabel(featuredLicense));
   const businessPackages = withMarketLicenseValues(
     businessLicenseListingsForCounty(county.name),
     available,
@@ -296,7 +307,7 @@ export default async function CountyPage({ params }: PageProps) {
   const inventoryHref = "#available-licenses";
   const cityText = county.primaryCities.length ? county.primaryCities.join(", ") : county.name.replace(" County", "");
   const buyerResource = countyBuyerResources[county.slug];
-  const countySearchSummary = countyMarketDescription(county, { available, sold, lowest, highest, medianPrice });
+  const countySearchSummary = countyMarketDescription(county, snapshot);
   const nearby = county.nearbyCounties
     .map((nearbySlug) => getCountyBySlug(nearbySlug))
     .filter((value): value is NonNullable<typeof value> => Boolean(value));
@@ -427,6 +438,9 @@ export default async function CountyPage({ params }: PageProps) {
             <h1>{county.name} Liquor Licenses for Sale</h1>
             <p>{county.introduction}</p>
             <p>{countySearchSummary}</p>
+            {featuredLicense && financingCopy && (
+              <p><Link className="county-featured-offer-link" href={listingPageHref(featuredLicense)}>{financingCopy.linkText}</Link></p>
+            )}
             <div className="county-hero-actions">
               <Link className="county-button county-button-gold" href={inventoryHref}>Browse {county.name} Licenses for Sale</Link>
               {isCountyValuationGuide(county.slug) ? <Link className="county-button county-button-dark" href={countyValuationGuideHref(county.slug)}>Check {county.name} License Value</Link> : null}

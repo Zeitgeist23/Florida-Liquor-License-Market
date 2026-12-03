@@ -21,6 +21,16 @@
 .county-local-authority aside>strong{color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:22px}
 .county-local-authority aside>a{color:#f1a600;font-size:12px;font-weight:900;line-height:1.4}
 .county-local-authority aside>a:hover{text-decoration:underline}
+.county-hero a.county-featured-offer-link {
+  color: #ffcf69;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.county-hero a.county-featured-offer-link:hover,
+.county-hero a.county-featured-offer-link:focus-visible {
+  color: #fff1c7;
+}
 .county-local-authority aside>small{margin-top:4px;color:#aeb8bd;font-size:10px;line-height:1.6}
 @media(max-width:980px){.county-local-authority{grid-template-columns:1fr}}
 @media(max-width:680px){.county-local-authority{padding-bottom:50px}.county-local-authority article,.county-local-authority aside{padding:22px}.county-local-authority h2{font-size:28px}}
