@@ -46,3 +46,13 @@ export function getVisibleAvailableMarketplaceListings(
 ): Listing[] {
   return getVisibleMarketplaceListings(input).filter((listing) => Boolean(listing.sourceRef));
 }
+
+export function compareListingsPageOrder(left: Listing, right: Listing): number {
+  const pinOrder = Number(Boolean(right.sourceRef && right.pinnedOnListingsPage)) -
+    Number(Boolean(left.sourceRef && left.pinnedOnListingsPage));
+  if (pinOrder) return pinOrder;
+  const featuredOrder = Number(Boolean(right.featuredUntil)) - Number(Boolean(left.featuredUntil));
+  if (featuredOrder) return featuredOrder;
+  return (right.publishedAt ? Date.parse(right.publishedAt) : 0) -
+    (left.publishedAt ? Date.parse(left.publishedAt) : 0);
+}

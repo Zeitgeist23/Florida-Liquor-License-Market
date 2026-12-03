@@ -8,6 +8,7 @@ import {
   countyListingDescription,
   sellerReportedStatusLabel,
 } from "@/lib/county-listing-descriptions";
+import { LISTING_INVENTORY_CLASS_LABELS, type ListingWithInventoryClass } from "@/lib/listing-inventory-class";
 import { listingPageHref } from "@/lib/listing-page-urls";
 
 function compactCardDescription(description: string) {
@@ -50,7 +51,7 @@ function isSelfDirectedListing(listing: Listing) {
 }
 
 export type MarketplaceListingCardProps = {
-  listing: Listing;
+  listing: ListingWithInventoryClass;
   focused?: boolean;
   cardRef?: Ref<HTMLElement>;
   id?: string;
@@ -91,6 +92,7 @@ export default function MarketplaceListingCard({
     normalizedListing.featuredUntil && !isAntezzaListing
       ? featuredBrokerContact(normalizedListing.note)
       : null;
+  const brokerAssisted = available && normalizedListing.inventoryClass === "broker_assisted";
   const selfDirected =
     !normalizedListing.featuredUntil && isSelfDirectedListing(normalizedListing);
 
@@ -99,7 +101,7 @@ export default function MarketplaceListingCard({
       className={classNames(
         "result-card",
         available ? "result-card-available" : "result-card-sold",
-        normalizedListing.featuredUntil && "result-card-featured",
+        (brokerAssisted || normalizedListing.featuredUntil) && "result-card-featured",
         selfDirected && "result-card-self-directed",
         focused && "result-card-focused",
         className,
@@ -110,8 +112,10 @@ export default function MarketplaceListingCard({
       data-listing-county={county}
       data-marketplace-listing-card="true"
     >
-      {normalizedListing.featuredUntil ? (
-        <span className="featured-listing-badge">Featured Listing</span>
+      {brokerAssisted || normalizedListing.featuredUntil ? (
+        <span className="featured-listing-badge">
+          {brokerAssisted ? LISTING_INVENTORY_CLASS_LABELS.broker_assisted : "Featured Listing"}
+        </span>
       ) : selfDirected ? (
         <span className="self-directed-listing-badge">FLLM Self-Directed</span>
       ) : null}

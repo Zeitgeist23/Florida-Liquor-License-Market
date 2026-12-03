@@ -3,6 +3,7 @@ import type { Listing } from "@/data/listings";
 export const LISTING_INVENTORY_CLASSES = [
   "market",
   "direct_seller",
+  "broker_assisted",
   "fllm_exclusive",
 ] as const;
 
@@ -19,6 +20,7 @@ export type ClassifiedListing = Listing & {
 export const LISTING_INVENTORY_CLASS_LABELS: Record<ListingInventoryClass, string> = {
   market: "Market Listing",
   direct_seller: "Direct Seller",
+  broker_assisted: "Broker Assisted License",
   fllm_exclusive: "FLLM Exclusive",
 };
 

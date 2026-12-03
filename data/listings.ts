@@ -11,6 +11,7 @@ export type Listing = {
   preferredTiming?: string;
   featuredUntil?: string;
   publishedAt?: string;
+  pinnedOnListingsPage?: boolean;
   image: string;
 };
 

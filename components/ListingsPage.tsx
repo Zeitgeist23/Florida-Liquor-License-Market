@@ -14,6 +14,7 @@ import FormsSiteHeader from "./FormsSiteHeader";
 import ListingsHoverSelect, {
   type ListingsHoverSelectOption,
 } from "./ListingsHoverSelect";
+import { compareListingsPageOrder } from "@/lib/visible-marketplace-listings";
 import MarketplaceListingCard from "./MarketplaceListingCard";
 
 const counties =
@@ -227,22 +228,7 @@ export default function ListingsPage({
         new Map(
           initialListings.map((listing) => [listingIdentity(listing), listing]),
         ).values(),
-      ).sort(
-        (left, right) => {
-          const featuredOrder =
-            Number(Boolean(right.featuredUntil)) -
-            Number(Boolean(left.featuredUntil));
-          if (featuredOrder !== 0) return featuredOrder;
-
-          const leftPublished = left.publishedAt
-            ? new Date(left.publishedAt).getTime()
-            : 0;
-          const rightPublished = right.publishedAt
-            ? new Date(right.publishedAt).getTime()
-            : 0;
-          return rightPublished - leftPublished;
-        },
-      ),
+      ).sort(compareListingsPageOrder),
     [initialListings],
   );
 
