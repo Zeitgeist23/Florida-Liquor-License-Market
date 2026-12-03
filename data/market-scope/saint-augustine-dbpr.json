@@ -1,6 +1,6 @@
 {
   "source": "Florida DBPR / ABT retail license extract + City of St. Augustine fee-distribution code 795",
-  "generatedAt": "2026-12-02T07:00:42.546Z",
+  "generatedAt": "2026-12-03T11:42:40.103Z",
   "county": "St. Johns County",
   "city": "Saint Augustine",
   "countyTotalRetailLicenses": 827,
@@ -3685,7 +3685,7 @@
       "city": "SAINT AUGUSTINE",
       "address": "10055 US 1 SOUTH",
       "zip": "32086",
-      "primaryStatus": "45",
+      "primaryStatus": "20",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
