@@ -14,6 +14,15 @@
 .financing-native-details article{padding:18px 17px;border-left:3px solid #f6a700;background:#071c2ec7;box-shadow:0 10px 22px rgba(0,0,0,.14)}
 .financing-native-details h2{margin:0 0 7px;color:#fff;font-size:15px;text-transform:uppercase}
 .financing-native-details p{margin:0;color:#cbd6de;font-size:13px;line-height:1.7}
+.financing-native-offer-link {
+  display: inline-block;
+  margin-top: 7px;
+  color: #ffbf47;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .financing-native-trust{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #354c60;border-radius:7px;background:#061728bf}
 .financing-native-trust img{width:30px;height:38px;object-fit:contain}.financing-native-trust strong,.financing-native-trust small{display:block}.financing-native-trust strong{font-size:12px;text-transform:uppercase}.financing-native-trust small{margin-top:4px;color:#c7d1d9;font-size:10px;line-height:1.45}
 .financing-native-form{position:relative;padding:28px;border:1px solid #46596a;border-radius:10px;color:#101820;background:#f7f7f5;box-shadow:0 22px 55px rgba(0,0,0,.3)}
