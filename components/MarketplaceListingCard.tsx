@@ -8,7 +8,7 @@ import {
   countyListingDescription,
   sellerReportedStatusLabel,
 } from "@/lib/county-listing-descriptions";
-import { LISTING_INVENTORY_CLASS_LABELS, type ListingWithInventoryClass } from "@/lib/listing-inventory-class";
+import type { ListingWithInventoryClass } from "@/lib/listing-inventory-class";
 import { listingPageHref } from "@/lib/listing-page-urls";
 
 function compactCardDescription(description: string) {
@@ -113,9 +113,7 @@ export default function MarketplaceListingCard({
       data-marketplace-listing-card="true"
     >
       {brokerAssisted || normalizedListing.featuredUntil ? (
-        <span className="featured-listing-badge">
-          {brokerAssisted ? LISTING_INVENTORY_CLASS_LABELS.broker_assisted : "Featured Listing"}
-        </span>
+        <span className="featured-listing-badge">Featured Listing</span>
       ) : selfDirected ? (
         <span className="self-directed-listing-badge">FLLM Self-Directed</span>
       ) : null}

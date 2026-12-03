@@ -22,7 +22,7 @@ import {
   sellerReportedStatusLabel,
 } from "@/lib/county-listing-descriptions";
 import { prepareListingsForDisplay } from "@/lib/listing-display";
-import { LISTING_INVENTORY_CLASS_LABELS, type ListingWithInventoryClass } from "@/lib/listing-inventory-class";
+import type { ListingWithInventoryClass } from "@/lib/listing-inventory-class";
 import { indexableListingPages, listingPageHref } from "@/lib/listing-page-urls";
 import {
   getMarketplaceListings,
@@ -399,7 +399,7 @@ export default async function Page({ params }: PageProps) {
               {isThirdPartyBrokerListing
                 ? "Featured Third-Party Broker Listing"
                 : selected.inventoryClass === "broker_assisted"
-                  ? LISTING_INVENTORY_CLASS_LABELS.broker_assisted
+                  ? "Featured Listing"
                   : "Individual Florida Marketplace Listing"}
             </span>
             <h1>
