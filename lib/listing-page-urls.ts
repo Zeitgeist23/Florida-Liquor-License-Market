@@ -3,6 +3,7 @@ import { countySlug } from "@/data/florida-counties";
 import {
   isDirectSellerListing,
   isDirectSellerReference,
+  sellerFinancingLabel,
   withListingInventoryClass,
   type ClassifiedListing,
   type ListingWithInventoryClass,
@@ -89,6 +90,7 @@ export function listingPageHref(
 export type IndexableListingPage = {
   slug: string;
   listing: ClassifiedListing;
+  sellerFinancing?: string;
 };
 
 export function indexableListingPages(input: ListingWithInventoryClass[]): IndexableListingPage[] {
@@ -107,7 +109,11 @@ export function indexableListingPages(input: ListingWithInventoryClass[]): Index
     // If the same canonical source reference appears more than once, keep the
     // latest record so the detail page reflects current marketplace data while
     // presenting only FLLM-safe public fields and retaining its inventory class.
-    pages.set(slug, { slug, listing: publicListingForDetailPage(listing) });
+    pages.set(slug, {
+      slug,
+      listing: publicListingForDetailPage(listing),
+      sellerFinancing: sellerFinancingLabel(listing),
+    });
   }
 
   return [...pages.values()];

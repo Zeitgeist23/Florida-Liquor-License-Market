@@ -8,6 +8,7 @@ import FloridaCountyMap from "@/components/FloridaCountyMap";
 import FllmExchangePanel from "@/components/FllmExchangePanel";
 import HeaderNavMenus from "@/components/HeaderNavMenus";
 import MarketplaceListingCard from "@/components/MarketplaceListingCard";
+import SellerFinancingBadge from "@/components/SellerFinancingBadge";
 import ListingViewCount from "@/components/ListingViewCount";
 import { countySlug, getCountyBySlug } from "@/data/florida-counties";
 import {
@@ -164,6 +165,7 @@ const loadListingContext = cache(async (slug: string) => {
   if (entry) {
     return {
       selected: entry.listing,
+      sellerFinancing: entry.sellerFinancing,
       listings: prepareListingsForDisplay(rawListings),
     };
   }
@@ -437,6 +439,7 @@ export default async function Page({ params }: PageProps) {
             <FloridaCountyMap county={selected.county} enlarged />
             <strong>{selected.county}</strong>
             {descriptionParts.cities && <span>{descriptionParts.cities}</span>}
+            <SellerFinancingBadge label={context.sellerFinancing} placement="detail" />
           </div>
         </div>
       </section>
