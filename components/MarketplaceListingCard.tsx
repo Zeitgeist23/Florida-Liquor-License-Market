@@ -8,8 +8,9 @@ import {
   countyListingDescription,
   sellerReportedStatusLabel,
 } from "@/lib/county-listing-descriptions";
-import type { ListingWithInventoryClass } from "@/lib/listing-inventory-class";
+import { sellerFinancingLabel, type ListingWithInventoryClass } from "@/lib/listing-inventory-class";
 import { listingPageHref } from "@/lib/listing-page-urls";
+import SellerFinancingBadge from "./SellerFinancingBadge";
 
 function compactCardDescription(description: string) {
   const clean = description.trim();
@@ -225,6 +226,7 @@ export default function MarketplaceListingCard({
           )}
         </div>
       </div>
+      <SellerFinancingBadge label={sellerFinancingLabel(normalizedListing)} placement="card" />
     </article>
   );
 }

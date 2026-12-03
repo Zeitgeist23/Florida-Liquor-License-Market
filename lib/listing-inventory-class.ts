@@ -17,6 +17,13 @@ export type ClassifiedListing = Listing & {
   inventoryClass: ListingInventoryClass;
 };
 
+export function sellerFinancingLabel(listing: ListingWithInventoryClass) {
+  if (listing.inventoryClass !== "broker_assisted") return undefined;
+
+  // Expose only the approved range, even when the note also contains private source details.
+  return listing.note?.match(/(?:^|\. )(\d{1,3}% to \d{1,3}% Seller Financing)(?=\.|$)/)?.[1];
+}
+
 export const LISTING_INVENTORY_CLASS_LABELS: Record<ListingInventoryClass, string> = {
   market: "Market Listing",
   direct_seller: "Direct Seller",
