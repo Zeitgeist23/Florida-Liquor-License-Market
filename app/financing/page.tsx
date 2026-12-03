@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 
 import FormsSiteHeader from "@/components/FormsSiteHeader";
+import { sellerFinancingLabel } from "@/lib/listing-inventory-class";
+import { listingPageHref } from "@/lib/listing-page-urls";
+import { getMarketplaceListings } from "@/lib/listing-store";
+import { palmBeachFeaturedLicenseRef, palmBeachFinancingCopy } from "@/lib/palm-beach-featured-license";
+import { getVisibleAvailableMarketplaceListings } from "@/lib/visible-marketplace-listings";
 import FinancingRequestForm from "./FinancingRequestForm";
 
 import "../fllm-official-template.css";
@@ -26,7 +32,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FinancingPage() {
+const getSellerFinancedOffer = unstable_cache(async () => {
+  const listings = getVisibleAvailableMarketplaceListings(await getMarketplaceListings());
+  const listing = listings.find((item) => item.sourceRef === palmBeachFeaturedLicenseRef && item.pinnedOnListingsPage);
+  if (!listing) return null;
+  const copy = palmBeachFinancingCopy(listing, sellerFinancingLabel(listing));
+  return copy && { href: listingPageHref(listing), description: copy.description };
+}, ["financing-palm-beach-offer"], { revalidate: 300 });
+
+export const revalidate = 300;
+
+export default async function FinancingPage() {
+  const sellerOffer = await getSellerFinancedOffer();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -66,6 +83,13 @@ export default function FinancingPage() {
             <div className="financing-native-details">
               <article id="private-lenders"><h2>Access to Private Lenders</h2><p>Florida Liquor License Market has access to a network of private lenders that may finance eligible Florida quota-license purchases and refinances.</p></article>
               <article><h2>Purchase Financing</h2><p>Preserve working capital by financing a portion of an eligible quota-license acquisition, subject to lender underwriting and collateral requirements.</p></article>
+              {sellerOffer && (
+                <article>
+                  <h2>Seller financing in Palm Beach County</h2>
+                  <p>{sellerOffer.description}</p>
+                  <a className="financing-native-offer-link" href={sellerOffer.href}>View the Palm Beach County 4COP license</a>
+                </article>
+              )}
               <article><h2>Quota-License Refinancing</h2><p>Qualified license owners may be able to refinance an existing quota license or restructure current license-backed debt.</p></article>
               <article><h2>What Lenders Evaluate</h2><p>Typical considerations include county, license type and market value, requested loan amount, down payment or equity, transaction structure and supporting borrower information.</p></article>
             </div>
