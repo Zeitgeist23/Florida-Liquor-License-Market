@@ -1,10 +1,10 @@
 {
   "source": "Florida DBPR / ABT retail license extract + City of St. Augustine fee-distribution code 795",
-  "generatedAt": "2026-12-03T11:42:40.103Z",
+  "generatedAt": "2026-12-04T18:05:54.463Z",
   "county": "St. Johns County",
   "city": "Saint Augustine",
-  "countyTotalRetailLicenses": 827,
-  "cityTotalRetailLicenses": 393,
+  "countyTotalRetailLicenses": 790,
+  "cityTotalRetailLicenses": 373,
   "county4copInEffect": 43,
   "county4copInUse": 42,
   "county4copInactive": 1,
@@ -13,8 +13,8 @@
   "county3psInactive": 7,
   "city4copInUse": 27,
   "city3psInUse": 10,
-  "citySfsInUse": 71,
-  "city2copInUse": 155,
+  "citySfsInUse": 67,
+  "city2copInUse": 142,
   "cityEstablishments": [
     {
       "licenseNumber": "BEV6502224",
@@ -392,21 +392,6 @@
       "category": "Restaurant"
     },
     {
-      "licenseNumber": "BEV6502608",
-      "licensee": "KALTESMEER TRADING CO LLC",
-      "dba": "AYARA THAI STREET CAFE",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "140 SAN MARCO AVE",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
       "licenseNumber": "BEV6502672",
       "licensee": "BELLY YUM INC",
       "dba": "B&B'S BRUNCH BAR",
@@ -632,21 +617,6 @@
       "category": "Other Hospitality"
     },
     {
-      "licenseNumber": "BEV6502518",
-      "licensee": "BAD ST AUG LLC",
-      "dba": "BEER & DOGS",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "210 ST. GEORGE STREET UNIT C3",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6500019",
       "licensee": "JGR SERVICES INC",
       "dba": "BESTBET ST. AUGUSTINE",
@@ -690,21 +660,6 @@
       "active": true,
       "quotaClass": null,
       "category": "Other Hospitality"
-    },
-    {
-      "licenseNumber": "BEV6502018",
-      "licensee": "BLACKFLY THE RESTAURANT LLC",
-      "dba": "BLACKFLY THE RESTAURANT",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "108 ANASTASIA BLVD",
-      "zip": "32080",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
     },
     {
       "licenseNumber": "BEV6502778",
@@ -956,21 +911,6 @@
       "address": "35 HYPOLITA ST SUITE 101",
       "zip": "32084",
       "primaryStatus": "20",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
-      "licenseNumber": "BEV6502781",
-      "licensee": "ASIAN CAJUN II LLC",
-      "dba": "CAJUN BEACH SAINT AUGUSTINE",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "5545 A1A S",
-      "zip": "32080",
-      "primaryStatus": "45",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
@@ -1757,21 +1697,6 @@
       "category": "Restaurant"
     },
     {
-      "licenseNumber": "BEV6501917",
-      "licensee": "DS WINGS LLC",
-      "dba": "DICKS WINGS @ MISSION TRACE",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "965 SR 16 #110",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6502592",
       "licensee": "DJ'S CLAM SHACK ORLANDO LLC",
       "dba": "DJ'S CLAM SHACK",
@@ -2207,21 +2132,6 @@
       "category": "Other Hospitality"
     },
     {
-      "licenseNumber": "BEV6502067",
-      "licensee": "FOOD HUB US 1 INC",
-      "dba": "FOOD HUB US 1",
-      "series": "2APS",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "2499 US 1 S",
-      "zip": "32086",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6502770",
       "licensee": "BD PETRO USA LLC",
       "dba": "FOOD MART",
@@ -2642,21 +2552,6 @@
       "category": "Bar"
     },
     {
-      "licenseNumber": "BEV6502618",
-      "licensee": "SA GRINGOS LLC",
-      "dba": "GRINGOS TACOS",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "125 KING STREET ST C",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6502697",
       "licensee": "GROUPER SHACK ST. AUGUSTINE LLC",
       "dba": "GROUPER SHACK",
@@ -2882,21 +2777,6 @@
       "category": "Restaurant"
     },
     {
-      "licenseNumber": "BEV6502160",
-      "licensee": "CRC HOSPITALITY PARTNERS LLC",
-      "dba": "HURRICANE PATTYS RESTAURANT",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "69 LEWIS BOULEVARD - BUILDING B",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
       "licenseNumber": "BEV6502318",
       "licensee": "HYPPO LLC",
       "dba": "HYPPO CAFE",
@@ -3047,21 +2927,6 @@
       "category": "Restaurant"
     },
     {
-      "licenseNumber": "BEV6501981",
-      "licensee": "LEMONGRASS ASIAN BISTRO INC",
-      "dba": "JIN SUSHI HIBACHI THAI",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "2730 STATE ROAD 16 STE 117-118",
-      "zip": "32092-5401",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6502241",
       "licensee": "JUNIPER MARKET LLC",
       "dba": "JUNIPER MARKET",
@@ -3071,21 +2936,6 @@
       "address": "48 SAN MARCO AVENUE",
       "zip": "32084",
       "primaryStatus": "20",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
-      "licenseNumber": "BEV6502538",
-      "licensee": "VOLLHARDT LLC",
-      "dba": "KAISER'S DELI & MARKET",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "4 WHITE STREET",
-      "zip": "32080",
-      "primaryStatus": "45",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
@@ -3257,21 +3107,6 @@
       "category": "Other Hospitality"
     },
     {
-      "licenseNumber": "BEV6502471",
-      "licensee": "SVJ'S INVEST CORPORATION",
-      "dba": "LATITUDE LATIN FUSION & STEAK HOUSE",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "1 SAINT GEORGE STREET",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
       "licenseNumber": "BEV6502715",
       "licensee": "LAXMI DREAMWEAVER LLC",
       "dba": "LAXMI DREAMWEAVER LLC",
@@ -3330,21 +3165,6 @@
       "active": true,
       "quotaClass": null,
       "category": "Other Hospitality"
-    },
-    {
-      "licenseNumber": "BEV6502252",
-      "licensee": "LIBBY'S THAI BISTRO INC",
-      "dba": "LIBBY'S THAI BISTRO",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "525 SR 16 STE. 103",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
     },
     {
       "licenseNumber": "BEV6502659",
@@ -3422,21 +3242,6 @@
       "category": "Other Hospitality"
     },
     {
-      "licenseNumber": "BEV6502600",
-      "licensee": "SA LOBSTAH ON A ROLL LLC",
-      "dba": "LOBSTAH ON A ROLL",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "34 GRANADA ST",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6501631",
       "licensee": "SIP SIP HOLDINGS LLC",
       "dba": "MANGO MANGOS",
@@ -3446,21 +3251,6 @@
       "address": "700 A1A BEACH BLVD",
       "zip": "32080",
       "primaryStatus": "20",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
-      "licenseNumber": "BEV6502633",
-      "licensee": "MARACUYA BY LLAMA LLC",
-      "dba": "MARACUYA BY LLAMA",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "260 W KING ST",
-      "zip": "32084",
-      "primaryStatus": "45",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
@@ -3497,21 +3287,6 @@
       "category": "Country Club"
     },
     {
-      "licenseNumber": "BEV6502548",
-      "licensee": "MARCO BARRERA ENTERPRISES LLC",
-      "dba": "MAYITA",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "14 AVENIDA MENENDEZ",
-      "zip": "32084",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
       "licenseNumber": "BEV6501172",
       "licensee": "ISLAND IRISH ENTERPRISES LLC",
       "dba": "MEEHANS ON MATANZAS",
@@ -3521,21 +3296,6 @@
       "address": "20 AVENIDA MENENDEZ",
       "zip": "32084",
       "primaryStatus": "20",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
-      "licenseNumber": "BEV6502063",
-      "licensee": "PANIC PIZZA INC",
-      "dba": "MELLOW MUSHROOM",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "410 ANASTASIA BLVD",
-      "zip": "32080",
-      "primaryStatus": "45",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
@@ -3737,21 +3497,6 @@
       "category": "Other Hospitality"
     },
     {
-      "licenseNumber": "BEV6502392",
-      "licensee": "SEEING GREEN LLC",
-      "dba": "MORNING JAM DINER",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "604 ANASTASIA BLVD",
-      "zip": "32080",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
       "licenseNumber": "BEV6501344",
       "licensee": "KD NED INC",
       "dba": "NEDS SOUTHSIDE KITCHEN",
@@ -3887,21 +3632,6 @@
       "category": "Hotel / Motel"
     },
     {
-      "licenseNumber": "BEV6502390",
-      "licensee": "ODDBIRDS FLORIDA LLC",
-      "dba": "ODDBIRDS CAFE",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "121 YACHT CLUB DRIVE",
-      "zip": "32086",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
       "licenseNumber": "BEV6502425",
       "licensee": "ODDBIRDS ENTERPRISE LLC",
       "dba": "ODDBIRDS COCKTAIL LOUNGE AND KITCHEN",
@@ -3971,21 +3701,6 @@
       "address": "1710 STATE ROAD 207",
       "zip": "32086",
       "primaryStatus": "20",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
-      "licenseNumber": "BEV6502651",
-      "licensee": "SRV PREPAID LLC",
-      "dba": "ONE STOP SHOP",
-      "series": "2APS",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "10055 US HWY 1 S",
-      "zip": "32086",
-      "primaryStatus": "45",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
@@ -4705,24 +4420,9 @@
       "city": "SAINT AUGUSTINE",
       "address": "299 DONDAVILLE ROAD",
       "zip": "32080",
-      "primaryStatus": "21",
-      "secondaryStatus": "37",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
-      "licenseNumber": "BEV6502622",
-      "licensee": "SALTWATER COWBOYS RESTAURANT, INC",
-      "dba": "SALTWATER COWBOYS",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "299 DONDANVILLE RD",
-      "zip": "32084",
       "primaryStatus": "20",
-      "secondaryStatus": "35",
-      "active": false,
+      "secondaryStatus": "20",
+      "active": true,
       "quotaClass": null,
       "category": "Restaurant"
     },
@@ -4856,21 +4556,6 @@
       "address": "2350 NORTH PONCE DE LEON BLVD",
       "zip": "32084",
       "primaryStatus": "20",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Other Hospitality"
-    },
-    {
-      "licenseNumber": "BEV6502673",
-      "licensee": "JAY BHAIRAV DADA LLC",
-      "dba": "SHELL FOOD MART",
-      "series": "2APS",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "120 CENTER PLACE WAY",
-      "zip": "32095",
-      "primaryStatus": "45",
       "secondaryStatus": "20",
       "active": true,
       "quotaClass": null,
@@ -5702,21 +5387,6 @@
       "category": "Other Hospitality"
     },
     {
-      "licenseNumber": "BEV6502686",
-      "licensee": "AUGUSTINE DEVELOPMENT GROUP LLC",
-      "dba": "VOCO HOTEL",
-      "series": "2COP",
-      "modifier": "",
-      "city": "SAINT AUGUSTINE",
-      "address": "215 ANASTASIA BLVD",
-      "zip": "32080",
-      "primaryStatus": "45",
-      "secondaryStatus": "20",
-      "active": true,
-      "quotaClass": null,
-      "category": "Hotel / Motel"
-    },
-    {
       "licenseNumber": "BEV6502217",
       "licensee": "WAL-MART STORES EAST, LP",
       "dba": "WAL-MART #579",
@@ -5989,21 +5659,6 @@
       "category": "Liquor Store"
     },
     {
-      "licenseNumber": "BEV6502501",
-      "licensee": "FOOD MAFIA LLC",
-      "dba": "AMICI ITALIAN RESTAURANT",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "1915 A1A SOUTH",
-      "zip": "32080",
-      "primaryStatus": "45",
-      "secondaryStatus": "21",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
       "licenseNumber": "BEV6502480",
       "licensee": "CAJUN CRAB HUT INC",
       "dba": "CAJUN CRAB HUT",
@@ -6079,6 +5734,21 @@
       "category": "Liquor Store"
     },
     {
+      "licenseNumber": "BEV6502819",
+      "licensee": "M&K PHO LLC",
+      "dba": "M & K PHO",
+      "series": "2COP",
+      "modifier": "",
+      "city": "SAINT AUGUSTINE",
+      "address": "140 SAN MARCO AVE",
+      "zip": "32084",
+      "primaryStatus": "21",
+      "secondaryStatus": "37",
+      "active": false,
+      "quotaClass": null,
+      "category": "Other Hospitality"
+    },
+    {
       "licenseNumber": "BEV6502799",
       "licensee": "NICOLE MENDICINO",
       "dba": "NICOLE MENDICINO",
@@ -6122,36 +5792,6 @@
       "active": false,
       "quotaClass": "4COP Quota",
       "category": "Liquor Store"
-    },
-    {
-      "licenseNumber": "BEV6502622",
-      "licensee": "SALTWATER COWBOY BBQ CORP",
-      "dba": "SALTWATER COWBOY BBQ",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "299 DONDAVILLE ROAD",
-      "zip": "32080",
-      "primaryStatus": "21",
-      "secondaryStatus": "37",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
-      "licenseNumber": "BEV6502622",
-      "licensee": "SALTWATER COWBOYS RESTAURANT, INC",
-      "dba": "SALTWATER COWBOYS",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "299 DONDANVILLE RD",
-      "zip": "32084",
-      "primaryStatus": "20",
-      "secondaryStatus": "35",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
     },
     {
       "licenseNumber": "BEV6502820",
