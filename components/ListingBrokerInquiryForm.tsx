@@ -298,6 +298,11 @@ export default function ListingBrokerInquiryForm({
       });
 
       if (!response.ok) throw new Error("Unable to submit inquiry");
+      const receipt = await response.json().catch(() => null);
+      if (receipt?.leadSaved && !receipt.duplicate) {
+        const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+        analytics.gtag?.("event", "generate_lead", { listing_reference: listingReference, listing_county: listingCounty });
+      }
 
       setStatus("sent");
       form.reset();

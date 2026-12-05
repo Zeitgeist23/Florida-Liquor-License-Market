@@ -195,6 +195,15 @@ function countyMarketDescription(
   const primaryCity = county.primaryCities[0];
   const marketName = primaryCity ? `${primaryCity} and ${county.name}` : county.name;
 
+  if (county.slug === "st-johns" && snapshot.available.length) {
+    const count = snapshot.available.length;
+    const { lowest, highest } = snapshot;
+    const price = lowest === null || highest === null ? "" : money(lowest) === money(highest)
+      ? ` with a disclosed ask of ${money(lowest)}`
+      : ` with disclosed asks of ${money(lowest)}–${money(highest)}`;
+    return `Compare ${count} St. Johns County quota-license listing${count === 1 ? "" : "s"}${price}. See individual asking prices, license types and listing details.`;
+  }
+
   if (county.slug === "alachua") {
     if (!snapshot.available.length) {
       return "Find Alachua County liquor licenses for sale in Gainesville. Compare current 4COP and 3PS quota-license opportunities, availability, and market data.";
@@ -409,6 +418,38 @@ export default async function CountyPage({ params }: PageProps) {
     },
   ];
 
+  const inventorySection = (
+      <section className="county-inventory" id="available-licenses">
+        <div className="county-shell">
+          <div className="county-section-heading">
+            <div><span>Current Marketplace Inventory</span><h2>Available Licenses in {county.name}</h2></div>
+            <Link href={inventoryHref}>Browse all {county.name} liquor licenses for sale ›</Link>
+          </div>
+          <p className="county-disclaimer">Listings are for liquor-license interests only unless expressly stated otherwise. Prices and availability remain subject to confirmation.</p>
+
+          {available.length ? (
+            <div className="results-page county-market-results">
+              <div className="results-grid">
+                {available.map((listing) => (
+                  <MarketplaceListingCard
+                    key={listingKey(listing)}
+                    listing={listing}
+                    id={listing.sourceRef}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="county-empty">
+              <strong>No active marketplace listings are currently displayed for {county.name}.</strong>
+              <p>Inventory changes frequently. Sellers and brokers can submit a confidential listing, and buyers can review all current Florida opportunities.</p>
+              <div><Link className="county-button county-button-gold" href="/sell-your-license">List a License</Link><Link className="county-button county-button-dark" href="/listings">View All Listings</Link></div>
+            </div>
+          )}
+        </div>
+      </section>
+  );
+
   return (
     <main className="county-market-page">
       <script
@@ -455,6 +496,8 @@ export default async function CountyPage({ params }: PageProps) {
         </div>
       </section>
 
+      {county.slug === "sarasota" && inventorySection}
+
       <section className="county-stats county-shell" aria-label={`${county.name} listing statistics`}>
         <div><span>Available Now</span><strong>{available.length}</strong></div>
         <div><span>Lowest Disclosed Ask</span><strong>{lowest === null ? "Undisclosed" : money(lowest)}</strong></div>
@@ -468,35 +511,7 @@ export default async function CountyPage({ params }: PageProps) {
         hasValuationGuide={isCountyValuationGuide(county.slug)}
       />
 
-      <section className="county-inventory" id="available-licenses">
-        <div className="county-shell">
-          <div className="county-section-heading">
-            <div><span>Current Marketplace Inventory</span><h2>Available Licenses in {county.name}</h2></div>
-            <Link href={inventoryHref}>Browse all {county.name} liquor licenses for sale ›</Link>
-          </div>
-          <p className="county-disclaimer">Listings are for liquor-license interests only unless expressly stated otherwise. Prices and availability remain subject to confirmation.</p>
-
-          {available.length ? (
-            <div className="results-page county-market-results">
-              <div className="results-grid">
-                {available.map((listing) => (
-                  <MarketplaceListingCard
-                    key={listingKey(listing)}
-                    listing={listing}
-                    id={listing.sourceRef}
-                  />
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="county-empty">
-              <strong>No active marketplace listings are currently displayed for {county.name}.</strong>
-              <p>Inventory changes frequently. Sellers and brokers can submit a confidential listing, and buyers can review all current Florida opportunities.</p>
-              <div><Link className="county-button county-button-gold" href="/sell-your-license">List a License</Link><Link className="county-button county-button-dark" href="/listings">View All Listings</Link></div>
-            </div>
-          )}
-        </div>
-      </section>
+      {county.slug !== "sarasota" && inventorySection}
 
       {businessPackages.length > 0 ? (
         <section className="county-inventory county-business-packages" aria-labelledby="county-business-packages-title">

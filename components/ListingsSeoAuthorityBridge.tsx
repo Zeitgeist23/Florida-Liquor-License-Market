@@ -8,6 +8,7 @@ const resourceGroups = [
     links: [
       { href: "/exchange", label: "FLLM Exchange" },
       { href: "/counties", label: "County Market Data" },
+      { href: "/counties/sarasota", label: "Sarasota County licenses for sale" },
       { href: "/florida-4cop-liquor-license-for-sale", label: "Statewide 4COP Market" },
     ],
   },

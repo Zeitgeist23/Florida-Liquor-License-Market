@@ -162,6 +162,7 @@ export default function RootLayout({
             gtag('config', '${GOOGLE_ANALYTICS_ID}');
           `}
         </Script>
+        <Script src="/assets/buyer-events.js" strategy="afterInteractive" />
       </body>
     </html>
   );

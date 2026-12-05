@@ -77,7 +77,7 @@ function applyOfficialShell(html: string) {
   if (!enhanced.includes('id="contact-page-enhancements-v3"')) enhanced = enhanced.replace("</head>", `${CONTACT_PAGE_STYLES}</head>`);
   if (!enhanced.includes("contact-listing-context.js")) enhanced = enhanced.replace("</head>", `${CONTACT_CONTEXT_SCRIPT}</head>`);
   if (!enhanced.includes("contact-official-shell.js")) enhanced = enhanced.replace("</body>", `${OFFICIAL_SHELL_SCRIPT}</body>`);
-  return enhanced;
+  return enhanced.replace("</head>", '<script src="/assets/buyer-events.js" data-measurement-id="G-PKP8PXCDWF" defer></script></head>');
 }
 
 function addCareersEntryPoint(html: string) {
