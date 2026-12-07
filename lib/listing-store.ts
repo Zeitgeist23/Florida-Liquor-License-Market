@@ -31,6 +31,9 @@ function normalizeListing(
   });
 }
 
+// These two seller-confirmed duplicate ads are superseded by FLLM-6701107.
+const supersededSantaRosaAds = new Set(["FLLM-026", "FLLM-100"]);
+
 const staticListings: ClassifiedListing[] = [
   ...listings,
   ...additionalListings,
@@ -442,7 +445,7 @@ async function readListingRows(): Promise<ListingRow[]> {
 }
 
 export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
-  const fallback = dedupeListings(staticListings);
+  const fallback = dedupeListings(staticListings.filter((listing) => !supersededSantaRosaAds.has(listing.sourceRef ?? "")));
   if (!databaseConfigured()) return standaloneQuotaListings(fallback);
 
   try {
@@ -471,7 +474,7 @@ export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
       identityKeys(listing).every((key) => !databaseIdentities.has(key)),
     );
     const approvedDetails = await getApprovedListingDetails();
-    const databaseListings: ClassifiedListing[] = rows.filter((row) => !row.publication_hold).map((row) => {
+    const databaseListings: ClassifiedListing[] = rows.filter((row) => !row.publication_hold && !supersededSantaRosaAds.has(row.source_ref ?? "")).map((row) => {
       const listing = rowToListing(row);
       const details = row.source_ref
         ? approvedDetails.get(row.source_ref)
