@@ -3,6 +3,7 @@ import type { Ref } from "react";
 
 import { countySlug } from "@/data/florida-counties";
 import type { Listing } from "@/data/listings";
+import { publicQuotaType } from "@/lib/public-quota-details";
 import { canonicalFloridaCountyName } from "@/lib/county-normalization";
 import {
   countyListingDescription,
@@ -118,7 +119,7 @@ export default function MarketplaceListingCard({
       ) : selfDirected ? (
         <span className="self-directed-listing-badge">FLLM Self-Directed</span>
       ) : null}
-      <span className="result-type-badge">{normalizedListing.type}</span>
+      <span className="result-type-badge">{publicQuotaType(normalizedListing)}</span>
       <div className="result-photo">
         <img
           className="florida-county-map"
@@ -146,7 +147,7 @@ export default function MarketplaceListingCard({
           {href ? (
             <Link
               href={href}
-              aria-label={`View ${normalizedListing.type} listing in ${county}`}
+              aria-label={`View ${publicQuotaType(normalizedListing)} listing in ${county}`}
               style={{ color: "inherit", textDecoration: "none" }}
             >
               {normalizedListing.priceLabel}

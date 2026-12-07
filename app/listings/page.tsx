@@ -6,6 +6,7 @@ import ListingsSeoAuthorityBridge from "@/components/ListingsSeoAuthorityBridge"
 import MonroeMapCompletion from "@/components/MonroeMapCompletion";
 import { countySlug, getCountyBySlug } from "@/data/florida-counties";
 import type { Listing } from "@/data/listings";
+import { publicQuotaType } from "@/lib/public-quota-details";
 import {
   isDirectSellerListing,
   type ListingWithInventoryClass,
@@ -193,7 +194,7 @@ export default async function Page() {
       itemListElement: availableListings.slice(0, 24).map((listing, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: `${listing.type} in ${listing.county} — ${listing.priceLabel}`,
+        name: `${publicQuotaType(listing)} in ${listing.county} — ${listing.priceLabel}`,
         url: `${siteUrl}${listingPageHref(listing)}`,
       })),
     },

@@ -17,6 +17,7 @@ import {
   FLORIDA_POPULATION_SOURCE_URL,
 } from "@/data/florida-county-populations-2025";
 import type { Listing } from "@/data/listings";
+import { publicQuotaDetails, publicQuotaType } from "@/lib/public-quota-details";
 import { QUOTA_DRAWING_2026 } from "@/data/quota-drawing-2026";
 import {
   marketplaceListingDescriptionParts,
@@ -114,16 +115,18 @@ function priceLabel(value: number | null) {
   }).format(value);
 }
 
-function shortLicenseType(type: Listing["type"]) {
+function shortLicenseType(listing: Listing) {
+  if (publicQuotaDetails(listing)) return `${publicQuotaType(listing)} Liquor License`;
+  const type = listing.type;
   return type === "4COP Quota" ? "4COP Quota Liquor License" : "3PS Liquor License";
 }
 
 function marketplaceTitle(listing: Listing) {
-  return `${listing.county} ${shortLicenseType(listing.type)} for Sale | ${formattedListingPrice(listing)}`;
+  return `${listing.county} ${shortLicenseType(listing)} for Sale | ${formattedListingPrice(listing)}`;
 }
 
 function marketplaceDescription(listing: Listing) {
-  return `View this ${listing.county} ${shortLicenseType(listing.type)} for sale. The asking price is ${formattedListingPrice(listing)}. Review license privileges, availability, county market data, and inquiry options.`;
+  return `View this ${listing.county} ${shortLicenseType(listing)} for sale. The asking price is ${formattedListingPrice(listing)}. Review license privileges, availability, county market data, and inquiry options.`;
 }
 
 function formattedListingPrice(listing: Pick<Listing, "price" | "priceLabel">) {
@@ -412,8 +415,8 @@ export default async function Page({ params }: PageProps) {
               <span className="marketplace-listing-title-line">{selected.county}</span>
               <span className="marketplace-listing-title-line marketplace-listing-title-type">
                 {selected.type === "4COP Quota" ? (
-                  <><span className="marketplace-license-series">4COP</span> Quota Liquor License</>
-                ) : shortLicenseType(selected.type)}
+                  <><span className="marketplace-license-series">{publicQuotaDetails(selected)?.series ?? "4COP"}</span> Quota Liquor License</>
+                ) : shortLicenseType(selected)}
               </span>
               <span className="marketplace-listing-title-line">for Sale</span>
             </h1>
@@ -456,13 +459,14 @@ export default async function Page({ params }: PageProps) {
               <div className="marketplace-listing-heading">
                 <span>Specific License Details</span>
                 <h2>
-                  {selected.type === "4COP Quota" ? <><span className="marketplace-license-series">4COP</span> Quota</> : selected.type} in {selected.county}
+                  {selected.type === "4COP Quota" ? <><span className="marketplace-license-series">{publicQuotaDetails(selected)?.series ?? "4COP"}</span> Quota</> : selected.type} in {selected.county}
                 </h2>
               </div>
 
               <div className="marketplace-listing-facts" aria-label="Specific listing details">
                 <div><span>Asking Price</span><strong>{selected.priceLabel}</strong></div>
-                <div><span>License Type</span><strong>{selected.type}</strong></div>
+                <div><span>License Type</span><strong>{publicQuotaType(selected)}</strong></div>
+                {publicQuotaDetails(selected) && <div><span>License Number</span><strong>{publicQuotaDetails(selected)?.number}</strong></div>}
                 <div><span>County</span><strong>{selected.county}</strong></div>
                 <div><span>Marketplace Status</span><strong>{statusLabel}</strong></div>
               </div>
