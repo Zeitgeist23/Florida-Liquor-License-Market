@@ -145,7 +145,7 @@ const getCountyListingSnapshot = cache(async (countyName: string) => {
   const countyListings = marketplaceListings.filter((listing) => listing.county === countyName);
   const active = countyListings.filter((listing) => Boolean(listing.sourceRef));
   const featuredLicense = active.find((listing) =>
-    listing.sourceRef === palmBeachFeaturedLicenseRef && listing.pinnedOnListingsPage,
+    listing.pinnedOnListingsPage && (listing.sourceRef === palmBeachFeaturedLicenseRef || listing.sourceRef === "FLLM-6701107"),
   );
   const available = featuredLicense
     ? [featuredLicense, ...active.filter((listing) => listing !== featuredLicense)]
@@ -303,6 +303,9 @@ export default async function CountyPage({ params }: PageProps) {
   const snapshot = await getCountyListingSnapshot(county.name);
   const { available, sold, lowest, highest, medianPrice, featuredLicense } = snapshot;
   const financingCopy = featuredLicense && palmBeachFinancingCopy(featuredLicense, sellerFinancingLabel(featuredLicense));
+  const featuredLinkText = featuredLicense?.sourceRef === "FLLM-6701107"
+    ? `Featured Santa Rosa County 4COP/3PS quota license for sale — ${featuredLicense.priceLabel}`
+    : financingCopy?.linkText;
   const businessPackages = withMarketLicenseValues(
     businessLicenseListingsForCounty(county.name),
     available,
@@ -479,8 +482,8 @@ export default async function CountyPage({ params }: PageProps) {
             <h1>{county.name} Liquor Licenses for Sale</h1>
             <p>{county.introduction}</p>
             <p>{countySearchSummary}</p>
-            {featuredLicense && financingCopy && (
-              <p><Link className="county-featured-offer-link" href={listingPageHref(featuredLicense)}>{financingCopy.linkText}</Link></p>
+            {featuredLicense && featuredLinkText && (
+              <p><Link className="county-featured-offer-link" href={listingPageHref(featuredLicense)}>{featuredLinkText}</Link></p>
             )}
             <div className="county-hero-actions">
               <Link className="county-button county-button-gold" href={inventoryHref}>Browse {county.name} Licenses for Sale</Link>
