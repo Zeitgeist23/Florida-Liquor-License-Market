@@ -1,6 +1,6 @@
 {
   "source": "Florida DBPR / ABT retail license extract + City of St. Augustine fee-distribution code 795",
-  "generatedAt": "2026-12-07T22:58:58.997Z",
+  "generatedAt": "2026-12-08T21:26:47.764Z",
   "county": "St. Johns County",
   "city": "Saint Augustine",
   "countyTotalRetailLicenses": 790,
@@ -5792,21 +5792,6 @@
       "active": false,
       "quotaClass": "4COP Quota",
       "category": "Liquor Store"
-    },
-    {
-      "licenseNumber": "BEV6502820",
-      "licensee": "HALANI FOODS 109 LLC",
-      "dba": "TIFFIN INDIAN CUISINE",
-      "series": "2COP",
-      "modifier": "",
-      "city": "ST. AUGUSTINE",
-      "address": "1995 SILVERLEAF PARKWAY SUITE 108 & 109",
-      "zip": "32092",
-      "primaryStatus": "21",
-      "secondaryStatus": "37",
-      "active": false,
-      "quotaClass": null,
-      "category": "Other Hospitality"
     },
     {
       "licenseNumber": "BEV6500184",
