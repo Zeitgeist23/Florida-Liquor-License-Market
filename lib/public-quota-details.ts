@@ -1,7 +1,9 @@
 import type { Listing } from "@/data/listings";
 
-const publicDetails: Record<string, { series: string; number: string }> = {
-  "FLLM-6701107": { series: "4COP/3PS", number: "BEV6701107" },
+export const santaRosaFeaturedRef = "FLLM-482913";
+
+const publicDetails: Record<string, { series: string }> = {
+  [santaRosaFeaturedRef]: { series: "4COP/3PS" },
 };
 
 export function publicQuotaDetails(listing: Listing) {

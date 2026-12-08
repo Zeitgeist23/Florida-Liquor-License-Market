@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getApprovedSubmissionByPublicRef } from "@/lib/listing-submission-store";
+import { santaRosaFeaturedRef } from "@/lib/public-quota-details";
 import { publicListingReference } from "@/lib/public-listing-reference";
 
 export const dynamic = "force-dynamic";
@@ -89,11 +90,11 @@ export async function GET(request: Request) {
       askingPrice: seller.approvedAskingPrice ?? seller.askingPrice,
       listing: {
         reference,
-        title: cleanField(seller.listingTitle) || `${seller.county} ${licenseType}`,
+        title: (reference !== santaRosaFeaturedRef && cleanField(seller.listingTitle)) || `${seller.county} ${licenseType}`,
         county: cleanField(seller.county),
         licenseType: cleanField(licenseType),
         status: lockedLicenseStatus,
-        url: cleanField(seller.liveListingUrl) || `/listings/${reference}`,
+        url: (reference !== santaRosaFeaturedRef && cleanField(seller.liveListingUrl)) || `/listings/${reference}`,
       },
       sellerDetails: {
         saleMethod: "FLLM Self-Directed Seller",

@@ -3,7 +3,7 @@ import type { Ref } from "react";
 
 import { countySlug } from "@/data/florida-counties";
 import type { Listing } from "@/data/listings";
-import { publicQuotaType } from "@/lib/public-quota-details";
+import { publicQuotaType, santaRosaFeaturedRef } from "@/lib/public-quota-details";
 import { canonicalFloridaCountyName } from "@/lib/county-normalization";
 import {
   countyListingDescription,
@@ -86,7 +86,10 @@ export default function MarketplaceListingCard({
   // Keep county-facing marketplace cards uniform. Listing-specific transaction
   // conditions belong on the detail page; Alessandro's card gets only a quiet
   // one-line condition note beneath the standard county description.
-  const fullDescription = countyListingDescription(county);
+  const isFeaturedSantaRosa = normalizedListing.sourceRef === santaRosaFeaturedRef;
+  const fullDescription = isFeaturedSantaRosa
+    ? `License only · Asking ${normalizedListing.priceLabel}. Request details or submit an offer.`
+    : countyListingDescription(county);
   const statusTitle = normalizedListing.licenseStatus
     ? sellerReportedStatusLabel(normalizedListing.licenseStatus)
     : "Status to confirm";
@@ -206,7 +209,7 @@ export default function MarketplaceListingCard({
               href={href}
               style={{ position: "relative", boxSizing: "border-box" }}
             >
-              {actionLabel} <span aria-hidden="true">›</span>
+              {isFeaturedSantaRosa ? `View ${normalizedListing.priceLabel} license details` : actionLabel} <span aria-hidden="true">›</span>
               <span
                 className="result-view-button-closing-edge"
                 aria-hidden="true"
