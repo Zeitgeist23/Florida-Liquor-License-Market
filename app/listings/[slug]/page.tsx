@@ -17,7 +17,7 @@ import {
   FLORIDA_POPULATION_SOURCE_URL,
 } from "@/data/florida-county-populations-2025";
 import type { Listing } from "@/data/listings";
-import { publicQuotaDetails, publicQuotaType } from "@/lib/public-quota-details";
+import { publicQuotaDetails, publicQuotaType, santaRosaFeaturedRef } from "@/lib/public-quota-details";
 import { QUOTA_DRAWING_2026 } from "@/data/quota-drawing-2026";
 import {
   marketplaceListingDescriptionParts,
@@ -36,7 +36,7 @@ import {
   marketplaceSubmissionDisclosure,
 } from "@/lib/listing-store";
 import { getApprovedSubmissionByPublicRef } from "@/lib/listing-submission-store";
-import { publicListingReference } from "@/lib/public-listing-reference";
+import { isRetiredSantaRosaReference, publicListingReference } from "@/lib/public-listing-reference";
 import { palmBeachFinancingCopy } from "@/lib/palm-beach-featured-license";
 
 import "@/app/listings/listings-premium.css";
@@ -162,6 +162,10 @@ function paidSubmissionAsListing(
 }
 
 const loadListingContext = cache(async (slug: string) => {
+  if (isRetiredSantaRosaReference(slug) ||
+      /^(?:fllm-(?:026|100)|santa-rosa-4cop-quota-fllm-(?:026|100)-[a-z0-9]+)$/i.test(slug)) {
+    permanentRedirect(`/listings/${santaRosaFeaturedRef}`);
+  }
   const rawListings = await getMarketplaceListings();
   const pages = indexableListingPages(rawListings);
   const entry = pages.find((page) => page.slug === slug);
@@ -466,7 +470,6 @@ export default async function Page({ params }: PageProps) {
               <div className="marketplace-listing-facts" aria-label="Specific listing details">
                 <div><span>Asking Price</span><strong>{selected.priceLabel}</strong></div>
                 <div><span>License Type</span><strong>{publicQuotaType(selected)}</strong></div>
-                {publicQuotaDetails(selected) && <div><span>License Number</span><strong>{publicQuotaDetails(selected)?.number}</strong></div>}
                 <div><span>County</span><strong>{selected.county}</strong></div>
                 <div><span>Marketplace Status</span><strong>{statusLabel}</strong></div>
               </div>

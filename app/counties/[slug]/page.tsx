@@ -1,3 +1,4 @@
+import { santaRosaFeaturedRef } from "@/lib/public-quota-details";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -145,7 +146,7 @@ const getCountyListingSnapshot = cache(async (countyName: string) => {
   const countyListings = marketplaceListings.filter((listing) => listing.county === countyName);
   const active = countyListings.filter((listing) => Boolean(listing.sourceRef));
   const featuredLicense = active.find((listing) =>
-    listing.pinnedOnListingsPage && (listing.sourceRef === palmBeachFeaturedLicenseRef || listing.sourceRef === "FLLM-6701107"),
+    listing.pinnedOnListingsPage && (listing.sourceRef === palmBeachFeaturedLicenseRef || listing.sourceRef === santaRosaFeaturedRef),
   );
   const available = featuredLicense
     ? [featuredLicense, ...active.filter((listing) => listing !== featuredLicense)]
@@ -194,6 +195,11 @@ function countyMarketDescription(
 ) {
   const primaryCity = county.primaryCities[0];
   const marketName = primaryCity ? `${primaryCity} and ${county.name}` : county.name;
+
+  if (county.slug === "santa-rosa" && snapshot.featuredLicense?.price != null) {
+    const count = snapshot.available.length;
+    return `Browse ${count} Santa Rosa County quota liquor license${count === 1 ? "" : "s"} for sale. View the featured ${snapshot.featuredLicense.priceLabel} license, request details or submit an offer.`;
+  }
 
   if (county.slug === "st-johns" && snapshot.available.length) {
     const count = snapshot.available.length;
@@ -270,7 +276,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const snapshot = await getCountyListingSnapshot(county.name);
   const canonical = `${siteUrl}/counties/${county.slug}`;
-  const title = countyMetadataTitle(county);
+  const title = county.slug === "santa-rosa" && snapshot.lowest !== null
+    ? `Santa Rosa County Liquor Licenses for Sale | From ${searchDescriptionMoney(snapshot.lowest)}`
+    : countyMetadataTitle(county);
   const description = countyMarketDescription(county, snapshot);
 
   return {
@@ -303,7 +311,7 @@ export default async function CountyPage({ params }: PageProps) {
   const snapshot = await getCountyListingSnapshot(county.name);
   const { available, sold, lowest, highest, medianPrice, featuredLicense } = snapshot;
   const financingCopy = featuredLicense && palmBeachFinancingCopy(featuredLicense, sellerFinancingLabel(featuredLicense));
-  const featuredLinkText = featuredLicense?.sourceRef === "FLLM-6701107"
+  const featuredLinkText = featuredLicense?.sourceRef === santaRosaFeaturedRef
     ? `Featured Santa Rosa County 4COP/3PS quota license for sale — ${featuredLicense.priceLabel}`
     : financingCopy?.linkText;
   const businessPackages = withMarketLicenseValues(

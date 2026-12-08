@@ -1,5 +1,7 @@
 import "server-only";
 
+import { santaRosaFeaturedRef } from "@/lib/public-quota-details";
+
 import { listings, type Listing } from "@/data/listings";
 import { additionalListings } from "@/data/additional-listings";
 import { latestListings } from "@/data/latest-listings";
@@ -19,6 +21,7 @@ import {
 } from "@/lib/listing-submission-store";
 import {
   isPrivateSubmissionReference,
+  isRetiredSantaRosaReference,
   publicListingReference,
 } from "@/lib/public-listing-reference";
 
@@ -31,7 +34,7 @@ function normalizeListing(
   });
 }
 
-// These two seller-confirmed duplicate ads are superseded by FLLM-6701107.
+// These two seller-confirmed duplicate ads are superseded by the featured Santa Rosa listing.
 const supersededSantaRosaAds = new Set(["FLLM-026", "FLLM-100"]);
 
 const staticListings: ClassifiedListing[] = [
@@ -122,7 +125,7 @@ function rowToListing(row: ListingRow): ClassifiedListing {
   const sourceRef =
     row.source_ref && wasPrivateSubmissionReference
       ? publicListingReference({ submissionRef: row.source_ref })
-      : row.source_ref;
+      : row.source_ref && isRetiredSantaRosaReference(row.source_ref) ? santaRosaFeaturedRef : row.source_ref;
   return normalizeListing({
     county: row.county,
     type: row.license_type,
@@ -132,8 +135,8 @@ function rowToListing(row: ListingRow): ClassifiedListing {
     sourceRef:
       row.status === "available" ? (sourceRef ?? undefined) : undefined,
     sourceName: row.source_name ?? undefined,
-    sourceUrl: row.source_url ?? undefined,
-    note: row.note ?? undefined,
+    sourceUrl: sourceRef === santaRosaFeaturedRef ? undefined : row.source_url ?? undefined,
+    note: sourceRef === santaRosaFeaturedRef ? undefined : row.note ?? undefined,
     image: row.image,
     inventoryClass:
       row.inventory_class ??
