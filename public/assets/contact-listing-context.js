@@ -1,6 +1,6 @@
 (() => {
-  if (window.__FLLM_CONTACT_LISTING_CONTEXT_V5__) return;
-  window.__FLLM_CONTACT_LISTING_CONTEXT_V5__ = true;
+  if (window.__FLLM_CONTACT_LISTING_CONTEXT_V6__) return;
+  window.__FLLM_CONTACT_LISTING_CONTEXT_V6__ = true;
 
   const params = new URLSearchParams(window.location.search);
   const context = {
@@ -92,23 +92,6 @@
     ].filter(Boolean).join(" — ") || context.listing;
   }
 
-  function defaultMessage() {
-    const summary = selectedLicenseSummary();
-    if (isFeaturedBusinessPackage) {
-      const businessAndLicense = [context.businessType, context.licenseType]
-        .filter(Boolean)
-        .join(" + ");
-      return businessAndLicense
-        ? `I am interested in this ${businessAndLicense} business package in ${context.county || "Florida"} at ${context.askingPrice || "the listed asking price"}. Please contact me with current availability and additional details about this featured business package.`
-        : summary
-          ? `I am interested in ${summary}. Please contact me with current availability and additional details about this featured business package.`
-          : "I am interested in the featured business package. Please contact me with current availability and additional details.";
-    }
-    return summary
-      ? `I am interested in ${summary}. Please contact me with current availability and additional details about this specific license.`
-      : "I am interested in the selected liquor license. Please contact me with current availability and additional details.";
-  }
-
   function buildContextPanel() {
     const panel = document.createElement("section");
     panel.className = "contact-license-context";
@@ -177,7 +160,23 @@
   function installSubmitSync(form) {
     if (form.dataset.fllmListingSubmitSync === "true") return;
     form.dataset.fllmListingSubmitSync = "true";
-    form.addEventListener("submit", () => syncListingFields(form), true);
+    form.addEventListener("input", (event) => {
+      const message = event.target;
+      if (message instanceof HTMLTextAreaElement && message.name === "message") {
+        message.setCustomValidity("");
+      }
+    });
+    form.addEventListener("submit", (event) => {
+      syncListingFields(form);
+      const message = form.querySelector('textarea[name="message"]');
+      if (message instanceof HTMLTextAreaElement && !message.value.trim()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        message.setCustomValidity("Please enter your own message before submitting.");
+        message.reportValidity();
+        message.focus();
+      }
+    }, true);
   }
 
   function applyContext() {
@@ -246,9 +245,9 @@
       }
 
       const message = form.querySelector('textarea[name="message"]');
-      if (message instanceof HTMLTextAreaElement && !message.value.trim()) {
-        message.value = defaultMessage();
-        message.dispatchEvent(new Event("input", { bubbles: true }));
+      if (message instanceof HTMLTextAreaElement) {
+        message.required = true;
+        message.placeholder = "Enter your questions, intended use, purchase timeline or financing needs.";
       }
 
       return Boolean(form.querySelector('[data-fllm-listing-context="true"]'));

@@ -4,7 +4,7 @@ import re
 
 CONTACT_HTML = Path("public/contact/index.html")
 CSS_ASSET = '<link rel="stylesheet" href="/assets/contact-listing-context.css?v=1"/>'
-JS_ASSET = '<script src="/assets/contact-listing-context.js?v=3" defer></script>'
+JS_ASSET = '<script src="/assets/contact-listing-context.js?v=6" defer></script>'
 
 
 def main() -> None:

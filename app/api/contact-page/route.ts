@@ -25,7 +25,7 @@ const CONTACT_PAGE_STYLES = `<style id="contact-page-enhancements-v3">
   @media(max-width:620px){.contact-license-context-grid{grid-template-columns:1fr}.contact-license-context-heading h3{font-size:19px}}
 </style>`;
 
-const CONTACT_CONTEXT_SCRIPT = '<script src="/assets/contact-listing-context.js?v=5" defer></script>';
+const CONTACT_CONTEXT_SCRIPT = '<script src="/assets/contact-listing-context.js?v=6" defer></script>';
 const OFFICIAL_SHELL_STYLES = '<link rel="stylesheet" href="/assets/contact-official-shell.css?v=28"/>';
 const OFFICIAL_SHELL_SCRIPT = '<script src="/assets/contact-official-shell.js?v=24" defer></script>';
 

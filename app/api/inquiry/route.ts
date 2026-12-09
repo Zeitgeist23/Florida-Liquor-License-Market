@@ -56,7 +56,14 @@ async function submitContactInquiry(request: Request, formData: FormData) {
   const listingReference = value(formData, "listing_reference", 100);
   const smsConsent = value(formData, "sms_consent", 20) === "yes";
 
-  if (!fullName || !email || !inquiryType || !message) {
+  if (!message) {
+    return NextResponse.json(
+      { error: "Please enter your own message before submitting your inquiry." },
+      { status: 400 },
+    );
+  }
+
+  if (!fullName || !email || !inquiryType) {
     return NextResponse.json(
       { error: "Please complete the required inquiry fields." },
       { status: 400 },

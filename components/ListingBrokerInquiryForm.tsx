@@ -277,6 +277,12 @@ export default function ListingBrokerInquiryForm({
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const messageField = form.elements.namedItem("message");
+    if (messageField instanceof HTMLTextAreaElement && !messageField.value.trim()) {
+      messageField.setCustomValidity(tr("Please enter your own message.", "Escriba su propio mensaje."));
+      messageField.reportValidity();
+      return;
+    }
 
     const firstName = String(formData.get("first_name") ?? "").trim();
     const lastName = String(formData.get("last_name") ?? "").trim();
@@ -381,8 +387,9 @@ export default function ListingBrokerInquiryForm({
           <span>{tr("Message", "Mensaje")}</span>
           <textarea
             name="message"
-            placeholder={isSeller ? tr("Message to the seller", "Mensaje al vendedor") : tr("Message", "Mensaje")}
+            placeholder={isSeller ? tr("Enter your own message to the seller", "Escriba su propio mensaje al vendedor") : tr("Enter your questions, purchase timeline or financing needs.", "Escriba sus preguntas, plazo de compra o necesidades de financiación.")}
             rows={6}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
             required
           />
         </label>

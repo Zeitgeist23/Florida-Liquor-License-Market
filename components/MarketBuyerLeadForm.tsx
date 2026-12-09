@@ -327,10 +327,15 @@ export default function MarketBuyerLeadForm({
 
   async function submitSpecificInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (!String(form.get("message") || "").trim()) {
+      setInquiryError("Please enter your own message before submitting your inquiry.");
+      setInquiryStatus("error");
+      return;
+    }
     setInquiryStatus("submitting");
     setInquiryError("");
     try {
-      const form = new FormData(event.currentTarget);
       form.set("inquiry_type", "Business Market Opportunity Inquiry");
       form.set("listing_reference", listingReference);
       form.set("listing_requested", listingTitle);
@@ -438,7 +443,7 @@ export default function MarketBuyerLeadForm({
                 <label>Phone<input name="phone" type="tel" placeholder="(xxx)xxx-xxxx" autoComplete="tel" maxLength={60}/></label>
               </div>
               <label className="fllm-capture-county">County<select name="county" defaultValue={county}>{counties.map((item)=><option key={item} value={item}>{item}</option>)}</select></label>
-              <label className="fllm-capture-message">Message<textarea name="message" rows={4} maxLength={5000} placeholder={`Inquire about this ${businessType.toLowerCase()} with a ${licenseType} license.`} required /></label>
+              <label className="fllm-capture-message">Message<textarea name="message" rows={4} maxLength={5000} placeholder="Enter your questions, intended use, purchase timeline or financing needs." required /></label>
               <button className="fllm-capture-submit" type="submit" disabled={inquiryStatus==="submitting"}>➤ &nbsp; {inquiryStatus==="submitting"?"Sending inquiry…":"Submit Buyer Inquiry"} &nbsp; →</button>
               {inquiryStatus==="error"&&<p className="fllm-capture-error" role="alert">{inquiryError}</p>}
             </form>
@@ -476,7 +481,7 @@ export default function MarketBuyerLeadForm({
             </div>
             <div className="business-market-inquiry-field business-market-inquiry-field--message">
               <label htmlFor="market-contact-message">What would you like to know?</label>
-              <textarea id="market-contact-message" name="message" required maxLength={5000} rows={3} defaultValue={horizontalMarketView ? `I'm interested in ${businessType.toLowerCase()} and ${licenseType} opportunities in ${county}. Please contact me about available market information and possible next steps.` : `I'm interested in the ${businessType} with a ${licenseType} license in ${county}. Please contact me about this Market View and any available next steps.`} />
+              <textarea id="market-contact-message" name="message" required maxLength={5000} rows={3} placeholder="Enter your questions, intended use, purchase timeline or financing needs." />
             </div>
             <button type="submit" disabled={inquiryStatus === "submitting"}>{inquiryStatus === "submitting" ? "Sending inquiry…" : horizontalMarketView ? "Request Information →" : "Request Info About This Opportunity →"}</button>
             {inquiryStatus === "error" && <p className="business-market-specific-inquiry-error" role="alert">{inquiryError}</p>}
