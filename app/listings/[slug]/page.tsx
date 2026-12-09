@@ -192,10 +192,65 @@ const loadListingContext = cache(async (slug: string) => {
   };
 });
 
+// Retain the confirmed contract notice at the existing public URL while the
+// inventory record is held. Do not advertise it as available or sold.
+const underContractRef = "FLLM-033";
+const underContractTitle = "Hillsborough County 4COP Quota Liquor License | Under Contract";
+const underContractDescription = "Listing FLLM-033, last advertised at $205,000, was confirmed under contract on December 9, 2026. Browse other Hillsborough County quota licenses.";
+const underContractCanonical = siteUrl + "/listings/" + underContractRef;
+
+function UnderContractListing() {
+  return (
+    <main className="results-page marketplace-listing-page">
+      <header className="results-header page-shell">
+        <Link className="seller-brand" href="/" aria-label="Florida Liquor License Market home">
+          <img src="/assets/brand-sharp.svg" alt="Florida Liquor License Market" />
+        </Link>
+        <HeaderNavMenus className="primary-nav listings-primary-nav" showContactLink />
+      </header>
+      <section className="marketplace-listing-hero">
+        <div className="marketplace-listing-shell marketplace-listing-hero-grid">
+          <div className="marketplace-listing-copy">
+            <div className="marketplace-listing-breadcrumbs">
+              <Link href="/listings">Florida Liquor Licenses for Sale</Link>
+              <span>›</span>
+              <Link href="/counties/hillsborough">Hillsborough County</Link>
+              <span>›</span>
+              <strong>FLLM-033</strong>
+            </div>
+            <span className="marketplace-listing-kicker">Individual Florida Marketplace Listing</span>
+            <h1>
+              <span className="marketplace-listing-title-line">Hillsborough County</span>
+              <span className="marketplace-listing-title-line marketplace-listing-title-type">4COP Quota Liquor License</span>
+            </h1>
+            <p className="marketplace-listing-price">$205,000</p>
+            <p className="marketplace-listing-summary">Last advertised asking price</p>
+            <div className="marketplace-listing-availability">
+              <span style={{ display: "inline-flex", alignItems: "center", borderRadius: "999px", background: "#f6dfac", border: "1px solid #c58b16", color: "#492d02", fontWeight: 700, padding: "7px 13px" }}>UNDER CONTRACT</span>
+              <span className="marketplace-listing-hero-reference">Listing FLLM-033</span>
+            </div>
+            <p className="marketplace-listing-summary">Confirmed under contract on December 9, 2026. This license is not currently offered as available inventory. A completed sale has not been confirmed.</p>
+            <div className="marketplace-listing-actions">
+              <Link className="marketplace-listing-primary" href="/listings?county=Hillsborough%20County&status=available">Browse Other Hillsborough County Licenses</Link>
+            </div>
+          </div>
+          <div className="marketplace-listing-map" aria-label="Hillsborough County map">
+            <FloridaCountyMap county="Hillsborough County" enlarged />
+            <strong>Hillsborough County</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const context = await loadListingContext(slug);
 
+  if (!context && publicMarketplaceReference(slug) === underContractRef) {
+    return { title: underContractTitle, description: underContractDescription, alternates: { canonical: underContractCanonical }, robots: { index: true, follow: true } };
+  }
   if (!context) {
     return {
       title: "Listing Not Found | Florida Liquor License Market",
@@ -232,6 +287,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
   const context = await loadListingContext(slug);
+  if (!context && publicMarketplaceReference(slug) === underContractRef) return <UnderContractListing />;
   if (!context) notFound();
 
   const { selected, listings } = context;

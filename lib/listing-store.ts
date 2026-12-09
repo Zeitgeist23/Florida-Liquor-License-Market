@@ -448,7 +448,8 @@ async function readListingRows(): Promise<ListingRow[]> {
 }
 
 export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
-  const fallback = dedupeListings(staticListings.filter((listing) => !supersededSantaRosaAds.has(listing.sourceRef ?? "")));
+  // FLLM-033 was broker-confirmed under contract on 2026-12-09. Do not reintroduce its old static ad during a database outage; a subsequently verified, released database row may appear normally.
+  const fallback = dedupeListings(staticListings.filter((listing) => !supersededSantaRosaAds.has(listing.sourceRef ?? "") && listing.sourceRef !== "FLLM-033"));
   if (!databaseConfigured()) return standaloneQuotaListings(fallback);
 
   try {
