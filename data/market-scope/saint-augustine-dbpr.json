@@ -1,10 +1,10 @@
 {
   "source": "Florida DBPR / ABT retail license extract + City of St. Augustine fee-distribution code 795",
-  "generatedAt": "2026-12-08T21:26:47.764Z",
+  "generatedAt": "2026-12-10T00:10:27.308Z",
   "county": "St. Johns County",
   "city": "Saint Augustine",
-  "countyTotalRetailLicenses": 790,
-  "cityTotalRetailLicenses": 373,
+  "countyTotalRetailLicenses": 789,
+  "cityTotalRetailLicenses": 374,
   "county4copInEffect": 43,
   "county4copInUse": 42,
   "county4copInactive": 1,
@@ -13,7 +13,7 @@
   "county3psInactive": 7,
   "city4copInUse": 27,
   "city3psInUse": 10,
-  "citySfsInUse": 67,
+  "citySfsInUse": 68,
   "city2copInUse": 142,
   "cityEstablishments": [
     {
@@ -918,21 +918,6 @@
     },
     {
       "licenseNumber": "BEV6502480",
-      "licensee": "CAJUN CRAB HUT INC",
-      "dba": "CAJUN CRAB HUT",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "2125 US HIGHWAY 1 S",
-      "zip": "32086",
-      "primaryStatus": "20",
-      "secondaryStatus": "35",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
-      "licenseNumber": "BEV6502480",
       "licensee": "FLOURISH BOIL SHACK LLC",
       "dba": "CAJUN CRAB HUT",
       "series": "4COP",
@@ -940,9 +925,9 @@
       "city": "SAINT AUGUSTINE",
       "address": "2125 US HIGHWAY 1 SOUTH SUITE A",
       "zip": "32086",
-      "primaryStatus": "21",
-      "secondaryStatus": "37",
-      "active": false,
+      "primaryStatus": "20",
+      "secondaryStatus": "20",
+      "active": true,
       "quotaClass": null,
       "category": "Restaurant"
     },
@@ -4098,7 +4083,7 @@
     },
     {
       "licenseNumber": "BEV6501824",
-      "licensee": "PUBLIX SUPER MARKETS INC",
+      "licensee": "PUBLIX SUPER MARKETS, INC",
       "dba": "PUBLIX SUPER MARKETS INC #1239",
       "series": "2APS",
       "modifier": "",
@@ -5657,36 +5642,6 @@
       "active": false,
       "quotaClass": "3PS Quota",
       "category": "Liquor Store"
-    },
-    {
-      "licenseNumber": "BEV6502480",
-      "licensee": "CAJUN CRAB HUT INC",
-      "dba": "CAJUN CRAB HUT",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "2125 US HIGHWAY 1 S",
-      "zip": "32086",
-      "primaryStatus": "20",
-      "secondaryStatus": "35",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
-    },
-    {
-      "licenseNumber": "BEV6502480",
-      "licensee": "FLOURISH BOIL SHACK LLC",
-      "dba": "CAJUN CRAB HUT",
-      "series": "4COP",
-      "modifier": "SFS",
-      "city": "SAINT AUGUSTINE",
-      "address": "2125 US HIGHWAY 1 SOUTH SUITE A",
-      "zip": "32086",
-      "primaryStatus": "21",
-      "secondaryStatus": "37",
-      "active": false,
-      "quotaClass": null,
-      "category": "Restaurant"
     },
     {
       "licenseNumber": "BEV6502725",
