@@ -1,3 +1,4 @@
+import { runCatalog, refreshBrokerPrices } from "@/lib/quota-catalog";
 import { NextRequest, NextResponse } from "next/server";
 import type { Listing } from "@/data/listings";
 import { crawlDirectListingSources } from "@/lib/direct-listing-crawl";
@@ -110,10 +111,12 @@ export async function GET(request: NextRequest) {
       autoDiscoveryEnabled && tavilyApiKey ? discoverQuotaPhraseListings(tavilyApiKey) : Promise.resolve(null),
       tavilyApiKey ? refreshKnownListings(tavilyApiKey) : Promise.resolve(null),
       runDueLicenseReminders(),
-      notifyMatchingBusinessBuyerAlerts()
+      notifyMatchingBusinessBuyerAlerts(),
+      discoveryEnabled ? runCatalog(runId) : Promise.resolve(null),
+      discoveryEnabled && !tavilyApiKey ? refreshBrokerPrices() : Promise.resolve(null)
     ] as const);
 
-    const [feedResults, [directResult, primaryResult, supplementalResult, refreshResult, reminderResult, businessAlertResult]] = await Promise.all([
+    const [feedResults, [directResult, primaryResult, supplementalResult, refreshResult, reminderResult, businessAlertResult, catalogResult, brokerResult]] = await Promise.all([
       feedPromise,
       maintenancePromise
     ]);
@@ -143,7 +146,21 @@ export async function GET(request: NextRequest) {
       ...(supplemental?.reviewCandidates ?? [])
     ]);
 
+    const catalog=catalogResult.status==="fulfilled"?catalogResult.value:null;
+    const brokerPrices=brokerResult.status==="fulfilled"?brokerResult.value:null;
+    const issues:string[]=[];
+    if(!discoveryEnabled) issues.push("Automatic discovery disabled");
+    if(!tavilyApiKey) issues.push("Tavily search disabled: missing TAVILY_API_KEY");
+    if(!direct||direct.failedPages||!direct.pagesFetched||direct.sourceResults.some(s=>!s.checked||s.error))issues.push("Direct source coverage incomplete");
+    if(!catalog||catalog.counties!==67||catalog.failures.length||catalog.stale.length)issues.push("County catalog incomplete or stale");
+    if(!tavilyApiKey&&(!brokerPrices||!brokerPrices.checked||brokerPrices.failures.length||brokerPrices.review.length))issues.push("Broker price refresh incomplete");
+    if(!publish.databaseConfigured||!runId)issues.push("Inventory storage unavailable");
+    if(feedResults.some(r=>r.status==="rejected"))issues.push("Listing feed failed");
+    if(tavilyApiKey&&(!primary||!supplemental||!refresh||refresh.failed||!refresh.databaseConfigured||primary.sourceResults.some(s=>s.error)||supplemental.sourceResults.some(s=>s.error)))issues.push("Search or refresh incomplete");
     const response = {
+      issues,
+      catalog:catalog??{error:resultError(catalogResult)},
+      brokerPrices:brokerPrices??{error:resultError(brokerResult)},
       feeds: {
         configured: feedUrls.length,
         updated: feedListings.length,
@@ -210,7 +227,7 @@ export async function GET(request: NextRequest) {
           : { error: resultError(businessAlertResult) }
     };
 
-    await finishDiscoveryRun(runId, "succeeded", response);
+    await finishDiscoveryRun(runId, issues.length?"failed":"succeeded",response,issues.join("; ")||undefined);
     return NextResponse.json(response);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -218,3 +235,4 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
