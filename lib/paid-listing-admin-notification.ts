@@ -82,7 +82,11 @@ function formatMoney(value: number | null) {
 
 function isPaidListingAwaitingReview(submission: ListingSubmission) {
   const message = submission.message || "";
-  const isListing = /Submission type:\s*(?:Self-Directed Listing|Independent Broker Marketplace Listing)/i.test(message);
+  // The checkout form sends "Listing option" alone. Recovery and broker
+  // submissions can instead identify the listing by "Submission type".
+  const isListing =
+    /Submission type:\s*(?:Self-Directed Listing|Independent Broker Marketplace Listing)\b/i.test(message) ||
+    /(?:^|\n)\s*Listing option:\s*(?:Standard|Featured) (?:Self-Directed|Broker) Listing\b/i.test(message);
   return (
     submission.status === "paid" &&
     submission.submissionRef.startsWith("FLLM-PAID-") &&
