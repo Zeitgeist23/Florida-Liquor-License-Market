@@ -25,12 +25,12 @@ export async function GET(request: NextRequest) {
     const tavilyApiKey = process.env.TAVILY_API_KEY?.trim();
     if (!tavilyApiKey) {
       const response = { enabled: false, message: "TAVILY_API_KEY is not configured." };
-      await finishDiscoveryRun(runId, "succeeded", response);
+      await finishDiscoveryRun(runId, "failed", response, response.message);
       return NextResponse.json(response);
     }
     if (process.env.AUTO_DISCOVERY_ENABLED === "false") {
       const response = { enabled: false, message: "Automatic public-web discovery is disabled." };
-      await finishDiscoveryRun(runId, "succeeded", response);
+      await finishDiscoveryRun(runId, "failed", response, response.message);
       return NextResponse.json(response);
     }
 
@@ -55,7 +55,8 @@ export async function GET(request: NextRequest) {
       databaseConfigured: publish.databaseConfigured
     };
 
-    await finishDiscoveryRun(runId, "succeeded", response);
+    const incomplete = !result.searchedCounties || result.failedCounties.length > 0 || !publish.databaseConfigured;
+    await finishDiscoveryRun(runId, incomplete?"failed":"succeeded", response, incomplete?"BizBuySell coverage incomplete":undefined);
     return NextResponse.json(response);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -63,3 +64,4 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
