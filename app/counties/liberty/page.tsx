@@ -2,26 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import FormsSiteHeader from "@/components/FormsSiteHeader";
-import CountyPage from "../[slug]/page";
+import CountyPage, { generateMetadata as countyMetadata } from "../[slug]/page";
 
-const siteUrl = "https://www.floridaliquorlicensemarket.com";
-const canonicalUrl = `${siteUrl}/counties/liberty`;
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Liberty County Liquor Licenses for Sale | Bristol 4COP & 3PS",
-  description:
-    "Browse Liberty County liquor licenses for sale in the Bristol market. Compare current 4COP and 3PS quota-license opportunities, asking prices, availability and county market data on FLLM.",
-  alternates: { canonical: canonicalUrl },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: canonicalUrl,
-    title: "Liberty County Liquor Licenses for Sale | Bristol 4COP & 3PS",
-    description:
-      "Compare current Liberty County 4COP and 3PS quota-license opportunities, asking prices, availability and county market data in the Bristol market.",
-    siteName: "Florida Liquor License Market",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const metadata = await countyMetadata({ params: Promise.resolve({ slug: "liberty" }) });
+  return { ...metadata, robots: { index: true, follow: true } };
+}
 
 export default async function LibertyCountyPage() {
   const countyPage = await CountyPage({ params: Promise.resolve({ slug: "liberty" }) });

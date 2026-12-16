@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CountyPage from "../[slug]/page";
+import CountyPage, { generateMetadata as countyMetadata } from "../[slug]/page";
 
-export const metadata: Metadata = {
-  title: "Escambia County Liquor License for Sale | 4COP & 3PS | FLLM",
-  description:
-    "Browse Escambia County liquor licenses for sale, including current 4COP and 3PS quota-license opportunities, asking prices, Pensacola market data, financing and appraisal resources.",
-  alternates: {
-    canonical: "https://www.floridaliquorlicensemarket.com/counties/escambia",
-  },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: "https://www.floridaliquorlicensemarket.com/counties/escambia",
-    title: "Escambia County Liquor License for Sale | 4COP & 3PS | FLLM",
-    description:
-      "Browse Escambia County liquor licenses for sale, including current 4COP and 3PS quota-license opportunities, asking prices, Pensacola market data, financing and appraisal resources.",
-    siteName: "Florida Liquor License Market",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const metadata = await countyMetadata({ params: Promise.resolve({ slug: "escambia" }) });
+  return { ...metadata, robots: { index: true, follow: true } };
+}
 
 export default async function EscambiaCountyPage() {
   const countyPage = await CountyPage({ params: Promise.resolve({ slug: "escambia" }) });

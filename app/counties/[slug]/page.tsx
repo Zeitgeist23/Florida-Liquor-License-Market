@@ -127,13 +127,6 @@ function money(value: number) {
   }).format(value);
 }
 
-function searchDescriptionMoney(value: number) {
-  return `$${Math.round(value).toLocaleString("en-US", {
-    maximumFractionDigits: 0,
-    useGrouping: true,
-  })}`;
-}
-
 function median(values: number[]) {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -154,7 +147,7 @@ const getCountyListingSnapshot = cache(async (countyName: string) => {
   const sold = countyListings.filter((listing) => !listing.sourceRef);
   const disclosedPrices = available
     .map((listing) => listing.price)
-    .filter((price): price is number => Number.isFinite(price));
+    .filter((price): price is number => typeof price === "number" && Number.isFinite(price) && price > 0);
 
   return {
     available,
@@ -166,95 +159,44 @@ const getCountyListingSnapshot = cache(async (countyName: string) => {
   };
 });
 
-function countyMetadataTitle(county: NonNullable<ReturnType<typeof getCountyBySlug>>) {
-  if (county.slug === "alachua") {
-    return "Alachua County Liquor License for Sale | Gainesville 4COP & 3PS";
-  }
-
-  if (county.slug === "lee") {
-    return "Lee County Liquor License for Sale | Fort Myers 4COP & 3PS";
-  }
-
-  if (county.slug === "miami-dade") {
-    return "Miami-Dade County Liquor License for Sale | 4COP & 3PS";
-  }
-
-  const primaryCity = county.primaryCities[0];
-  const localTitle = primaryCity
-    ? `${county.name} 4COP & 3PS Liquor Licenses for Sale | ${primaryCity}`
-    : `${county.name} Liquor Licenses for Sale | 4COP & 3PS`;
-
-  return localTitle.length <= 72
-    ? localTitle
-    : `${county.name} Liquor Licenses for Sale | 4COP & 3PS`;
-}
-
-function countyMarketDescription(
+function countySearchCopy(
   county: NonNullable<ReturnType<typeof getCountyBySlug>>,
   snapshot: Awaited<ReturnType<typeof getCountyListingSnapshot>>,
 ) {
-  const primaryCity = county.primaryCities[0];
-  const marketName = primaryCity ? `${primaryCity} and ${county.name}` : county.name;
-
-  if (county.slug === "santa-rosa" && snapshot.featuredLicense?.price != null) {
-    const count = snapshot.available.length;
-    return `Browse ${count} Santa Rosa County quota liquor license${count === 1 ? "" : "s"} for sale. View the featured ${snapshot.featuredLicense.priceLabel} license, request details or submit an offer.`;
+  const { name, slug } = county;
+  const { available, lowest, highest } = snapshot;
+  const markets: Record<string, string> = {
+    collier: "Naples & Collier County", duval: "Jacksonville", sarasota: "Sarasota",
+    monroe: "Key West & Monroe County", hillsborough: "Tampa & Hillsborough County",
+    orange: "Orlando & Orange County", marion: "Ocala & Marion County",
+  };
+  const market = markets[slug] || name;
+  const city = county.primaryCities[0];
+  const area = slug === "monroe" ? "the Florida Keys" : city && !name.startsWith(city + " ") ? city + " and " + name : name;
+  if (!available.length) {
+    return {
+      title: market + " Liquor Licenses | Availability Alerts",
+      description: "No active FLLM listings in " + name + " today. Get free email alerts when a matching 4COP or 3PS license is listed in " + area + ".",
+    };
   }
-
-  if (county.slug === "st-johns" && snapshot.available.length) {
-    const count = snapshot.available.length;
-    const { lowest, highest } = snapshot;
-    const price = lowest === null || highest === null ? "" : money(lowest) === money(highest)
-      ? ` with a disclosed ask of ${money(lowest)}`
-      : ` with disclosed asks of ${money(lowest)}–${money(highest)}`;
-    return `Compare ${count} St. Johns County quota-license listing${count === 1 ? "" : "s"}${price}. See individual asking prices, license types and listing details.`;
+  const count = available.length;
+  const intro = (count === 1 ? "View 1 liquor license" : "Compare " + count + " liquor licenses") + " for sale in " + name + ". ";
+  const title = market + " Liquor Licenses for Sale";
+  if (lowest === null || highest === null) {
+    return { title, description: intro + "Check license types and request current asking prices and availability." };
   }
-
-  if (county.slug === "alachua") {
-    if (!snapshot.available.length) {
-      return "Find Alachua County liquor licenses for sale in Gainesville. Compare current 4COP and 3PS quota-license opportunities, availability, and market data.";
-    }
-
-    if (snapshot.lowest === null || snapshot.highest === null) {
-      return `Compare ${snapshot.available.length} active Alachua County liquor license${snapshot.available.length === 1 ? "" : "s"} for sale in the Gainesville market, including current 4COP and 3PS inventory.`;
-    }
-
-    const alachuaPriceSummary = snapshot.lowest === snapshot.highest
-      ? `The disclosed asking price is ${searchDescriptionMoney(snapshot.lowest)}.`
-      : `Asking prices range from ${searchDescriptionMoney(snapshot.lowest)} to ${searchDescriptionMoney(snapshot.highest)}.`;
-
-    return `Compare ${snapshot.available.length} active Alachua County liquor license${snapshot.available.length === 1 ? "" : "s"} for sale in Gainesville. ${alachuaPriceSummary} Browse 4COP and 3PS inventory.`;
-  }
-
-  if (county.slug === "lee") {
-    if (!snapshot.available.length) {
-      return "Find Lee County liquor licenses for sale in Fort Myers and Cape Coral. Compare current 4COP and 3PS quota-license opportunities, availability, and market data.";
-    }
-
-    if (snapshot.lowest === null || snapshot.highest === null) {
-      return `Compare ${snapshot.available.length} active Lee County liquor license${snapshot.available.length === 1 ? "" : "s"} for sale in Fort Myers and Cape Coral, including current 4COP and 3PS inventory.`;
-    }
-
-    const leePriceSummary = snapshot.lowest === snapshot.highest
-      ? `The disclosed asking price is ${searchDescriptionMoney(snapshot.lowest)}.`
-      : `Asking prices range from ${searchDescriptionMoney(snapshot.lowest)} to ${searchDescriptionMoney(snapshot.highest)}.`;
-
-    return `Compare ${snapshot.available.length} active Lee County liquor license${snapshot.available.length === 1 ? "" : "s"} for sale in Fort Myers and Cape Coral. ${leePriceSummary} Browse 4COP and 3PS inventory.`;
-  }
-
-  if (!snapshot.available.length) {
-    return `Browse current ${marketName} 4COP and 3PS quota liquor-license opportunities, asking prices, availability, and county market data.`;
-  }
-
-  if (snapshot.lowest === null || snapshot.highest === null) {
-    return `Compare ${snapshot.available.length} active ${marketName} quota-license listing${snapshot.available.length === 1 ? "" : "s"}, including current 4COP and 3PS inventory and availability.`;
-  }
-
-  const priceSummary = snapshot.lowest === snapshot.highest
-    ? `The disclosed asking price is ${searchDescriptionMoney(snapshot.lowest)}.`
-    : `Asking prices range from ${searchDescriptionMoney(snapshot.lowest)} to ${searchDescriptionMoney(snapshot.highest)}${snapshot.medianPrice === null ? "." : `, with a median of ${searchDescriptionMoney(snapshot.medianPrice)}.`}`;
-
-  return `Compare ${snapshot.available.length} active ${marketName} quota-license listing${snapshot.available.length === 1 ? "" : "s"}. ${priceSummary} Browse 4COP and 3PS.`;
+  const compact = (n: number) => n % 1000 === 0 ? "$" + n / 1000 + "K" : money(n);
+  const range = lowest !== highest;
+  const showRange = range && ["sarasota", "sumter"].includes(slug);
+  const price = range ? "Disclosed asking prices range from " + money(lowest) + " to " + money(highest) + ". "
+    : "Disclosed asking price of " + money(lowest) + ". ";
+  const action = slug === "duval" ? "Check Jacksonville availability." : slug === "collier" ? "Check Naples availability and inquire." : "View details and inquire.";
+  return {
+    title: showRange ? title + " | " + compact(lowest) + "–" + compact(highest)
+      : slug === "collier" ? market + " Liquor Licenses from " + money(lowest)
+      : title + (range ? " | From " : " | ") + money(lowest),
+    description: intro + price + action,
+  };
 }
 
 function absoluteImageUrl(image: string | undefined) {
@@ -276,10 +218,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const snapshot = await getCountyListingSnapshot(county.name);
   const canonical = `${siteUrl}/counties/${county.slug}`;
-  const title = county.slug === "santa-rosa" && snapshot.lowest !== null
-    ? `Santa Rosa County Liquor Licenses for Sale | From ${searchDescriptionMoney(snapshot.lowest)}`
-    : countyMetadataTitle(county);
-  const description = countyMarketDescription(county, snapshot);
+  const { title, description } = countySearchCopy(county, snapshot);
 
   return {
     title,
@@ -327,7 +266,13 @@ export default async function CountyPage({ params }: PageProps) {
   const inventoryHref = "#available-licenses";
   const cityText = county.primaryCities.length ? county.primaryCities.join(", ") : county.name.replace(" County", "");
   const buyerResource = countyBuyerResources[county.slug];
-  const countySearchSummary = countyMarketDescription(county, snapshot);
+  const { description: countySearchSummary } = countySearchCopy(county, snapshot);
+  const alertHref = "/license-alerts?county=" + encodeURIComponent(county.name);
+  const buyerAction = available.length ? (
+    <Link className="county-button county-button-gold" href={inventoryHref}>Browse {county.name} Licenses for Sale</Link>
+  ) : (
+    <Link className="county-button county-button-gold" href={alertHref}>Get Free {county.name} Alerts</Link>
+  );
   const nearby = county.nearbyCounties
     .map((nearbySlug) => getCountyBySlug(nearbySlug))
     .filter((value): value is NonNullable<typeof value> => Boolean(value));
@@ -434,7 +379,7 @@ export default async function CountyPage({ params }: PageProps) {
         <div className="county-shell">
           <div className="county-section-heading">
             <div><span>Current Marketplace Inventory</span><h2>Available Licenses in {county.name}</h2></div>
-            <Link href={inventoryHref}>Browse all {county.name} liquor licenses for sale ›</Link>
+            <Link href={alertHref}>Get free {county.name} listing alerts ›</Link>
           </div>
           <p className="county-disclaimer">Listings are for liquor-license interests only unless expressly stated otherwise. Prices and availability remain subject to confirmation.</p>
 
@@ -453,8 +398,8 @@ export default async function CountyPage({ params }: PageProps) {
           ) : (
             <div className="county-empty">
               <strong>No active marketplace listings are currently displayed for {county.name}.</strong>
-              <p>Inventory changes frequently. Sellers and brokers can submit a confidential listing, and buyers can review all current Florida opportunities.</p>
-              <div><Link className="county-button county-button-gold" href="/sell-your-license">List a License</Link><Link className="county-button county-button-dark" href="/listings">View All Listings</Link></div>
+              <p>Set a price limit and choose the license types you want to hear about.</p>
+              <div>{buyerAction}<Link className="county-button county-button-dark" href="/listings">View All Listings</Link></div>
             </div>
           )}
         </div>
@@ -487,14 +432,13 @@ export default async function CountyPage({ params }: PageProps) {
               <Link href="/">Home</Link><span>›</span><Link href="/counties">Counties</Link><span>›</span><strong>{county.name}</strong>
             </div>
             <span className="county-kicker">Florida Quota License Marketplace</span>
-            <h1>{county.name} Liquor Licenses for Sale</h1>
-            <p>{county.introduction}</p>
+            <h1>{county.name} Liquor Licenses {available.length ? "for Sale" : "and Availability Alerts"}</h1>
             <p>{countySearchSummary}</p>
             {featuredLicense && featuredLinkText && (
               <p><Link className="county-featured-offer-link" href={listingPageHref(featuredLicense)}>{featuredLinkText}</Link></p>
             )}
             <div className="county-hero-actions">
-              <Link className="county-button county-button-gold" href={inventoryHref}>Browse {county.name} Licenses for Sale</Link>
+              {buyerAction}
               {isCountyValuationGuide(county.slug) ? <Link className="county-button county-button-dark" href={countyValuationGuideHref(county.slug)}>Check {county.name} License Value</Link> : null}
               <Link className="county-button county-button-dark" href="/sell-your-license">List a License</Link>
             </div>
@@ -507,7 +451,22 @@ export default async function CountyPage({ params }: PageProps) {
         </div>
       </section>
 
-      {county.slug === "sarasota" && inventorySection}
+      {inventorySection}
+      <section className="county-guide county-shell" aria-label="Buyer resources">
+        <article>
+          <span>Buyer questions</span>
+          <h2>Finding a license in {county.name}</h2>
+          <p>{available.length ? "Open a listing to ask about availability, seller terms and the proposed transfer date." : "Use a free alert to track new listings, or ask FLLM about your search."} Share your intended use, budget and proposed location in {county.name}.</p>
+          <Link className="county-button county-button-dark" href="/contact">Ask FLLM about {county.name}</Link>
+        </article>
+        <article>
+          <span>Purchase planning</span>
+          <h2>Financing a {county.name} liquor license</h2>
+          {lowest !== null && <p>At the lowest disclosed ask of {money(lowest)}, an illustrative 20% cash contribution of {money(Math.round(lowest * 0.2))} would leave {money(lowest - Math.round(lowest * 0.2))} before fees. This example assumes no other costs or credits. Actual lender terms vary.</p>}
+          <p>Ask whether seller financing is available and compare the cash due at closing, monthly payments and any final balloon payment.</p>
+          <Link className="county-button county-button-dark" href="/financing">Explore financing options</Link>
+        </article>
+      </section>
 
       <section className="county-stats county-shell" aria-label={`${county.name} listing statistics`}>
         <div><span>Available Now</span><strong>{available.length}</strong></div>
@@ -522,7 +481,7 @@ export default async function CountyPage({ params }: PageProps) {
         hasValuationGuide={isCountyValuationGuide(county.slug)}
       />
 
-      {county.slug !== "sarasota" && inventorySection}
+      
 
       {businessPackages.length > 0 ? (
         <section className="county-inventory county-business-packages" aria-labelledby="county-business-packages-title">
@@ -553,6 +512,7 @@ export default async function CountyPage({ params }: PageProps) {
         <article>
           <span>County Market Overview</span>
           <h2>Understanding the {county.name} License Market</h2>
+          <p>{county.introduction}</p>
           <p>{county.marketOverview}</p>
           {county.slug === "alachua" ? (
             <p>
@@ -604,7 +564,7 @@ export default async function CountyPage({ params }: PageProps) {
 
       <section className="county-cta">
         <div className="county-shell county-cta-grid">
-          <div><span>For Buyers</span><h2>Need a license in {county.name}?</h2><p>Browse current marketplace inventory and compare available 4COP and 3PS opportunities in this county.</p><Link className="county-button county-button-gold" href={inventoryHref}>Browse {county.name} Licenses for Sale</Link></div>
+          <div><span>For Buyers</span><h2>Need a license in {county.name}?</h2><p>{available.length ? "Compare asking prices and confirm availability before making an offer." : "Choose the license types and maximum price you want to track."}</p>{buyerAction}</div>
           <div><span>For Sellers and Brokers</span><h2>Have a license to market?</h2><p>Publish the opportunity statewide while keeping confidential information off the public listing card.</p><Link className="county-button county-button-gold" href="/sell-your-license">List Your License</Link></div>
         </div>
       </section>

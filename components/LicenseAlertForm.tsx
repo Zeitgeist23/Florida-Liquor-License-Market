@@ -11,12 +11,12 @@ const licenseTypes = [
 
 type LicenseType = (typeof licenseTypes)[number]["value"];
 
-export default function LicenseAlertForm() {
+export default function LicenseAlertForm({ initialCounty = "" }: { initialCounty?: string }) {
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [selectedCounties, setSelectedCounties] = useState<string[]>([]);
+  const [selectedCounties, setSelectedCounties] = useState<string[]>(() => counties.includes(initialCounty) ? [initialCounty] : []);
   const [countyToAdd, setCountyToAdd] = useState("");
   const [selectedTypes, setSelectedTypes] = useState<LicenseType[]>(["4COP Quota"]);
   const [maxPrice, setMaxPrice] = useState("");

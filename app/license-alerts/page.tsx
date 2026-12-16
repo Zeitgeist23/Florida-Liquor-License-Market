@@ -80,7 +80,7 @@ export default async function LicenseAlertsPage({ searchParams }: PageProps) {
           </div>
 
           <div className="license-alert-form-shell" id="create-alert">
-            <LicenseAlertForm />
+            <LicenseAlertForm key={first(params.county)} initialCounty={first(params.county) ?? ""} />
           </div>
         </div>
       </section>

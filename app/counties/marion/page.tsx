@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
-import CountyPage from "../[slug]/page";
+import CountyPage, { generateMetadata as countyMetadata } from "../[slug]/page";
 
-const siteUrl = "https://www.floridaliquorlicensemarket.com";
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Marion County Liquor License for Sale | Ocala 4COP & 3PS",
-  description:
-    "Find Marion County liquor licenses for sale in Ocala. Compare current 4COP and 3PS listings, asking prices, county market data, availability, and buyer resources on FLLM.",
-  alternates: { canonical: `${siteUrl}/counties/marion` },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: `${siteUrl}/counties/marion`,
-    title: "Marion County Liquor License for Sale | Ocala 4COP & 3PS",
-    description:
-      "Compare current Marion County liquor licenses for sale in the Ocala market, including 4COP and 3PS opportunities, asking prices, and county market data.",
-    siteName: "Florida Liquor License Market",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const metadata = await countyMetadata({ params: Promise.resolve({ slug: "marion" }) });
+  return { ...metadata, robots: { index: true, follow: true } };
+}
 
 export default function MarionCountyPage() {
   return CountyPage({ params: Promise.resolve({ slug: "marion" }) });
