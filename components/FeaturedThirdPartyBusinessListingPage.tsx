@@ -1060,12 +1060,14 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 {!isSeparateQuotaOffer ? (
                   <div className="package-total">
                   <strong>
-                    {tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
+                    {config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
                   </strong>{" "}
                   {is2copListing
                     ? tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
-                    ? (isSpanish ? `El precio solicitado de ${config.packagePrice} corresponde al paquete del negocio y la licencia completa de bebidas alcohólicas ${shortLicenseType}. Una licencia de bebidas alcohólicas ${shortLicenseType} no tiene valor transferible independiente y FLLM no le asigna un valor separado.` : `The ${config.packagePrice} asking price applies to the business and ${shortLicenseType} full-liquor license package. A ${shortLicenseType} liquor license has no independent transferable value and FLLM assigns no separate value to it.`)
+                    ? config.approvalPreview && config.previewLicenseNote
+                      ? tr("Confirm license inclusion with the broker. A 4COP SFS / SRX liquor license has no independent transferable value and FLLM assigns no separate value to it.", "Confirme con el corredor si la oferta incluye la licencia. La licencia 4COP SFS / SRX no tiene valor transferible independiente y FLLM no le asigna un valor separado.")
+                      : (isSpanish ? `El precio solicitado de ${config.packagePrice} corresponde al paquete del negocio y la licencia completa de bebidas alcohólicas ${shortLicenseType}. Una licencia de bebidas alcohólicas ${shortLicenseType} no tiene valor transferible independiente y FLLM no le asigna un valor separado.` : `The ${config.packagePrice} asking price applies to the business and ${shortLicenseType} full-liquor license package. A ${shortLicenseType} liquor license has no independent transferable value and FLLM assigns no separate value to it.`)
                     : isQuotaLeaseOnly
                     ? tr(
                         `The ${config.packagePrice} asking price applies to the operating business. The ${shortLicenseType} liquor license is available via lease and is not included as a separately purchased license asset.`,
