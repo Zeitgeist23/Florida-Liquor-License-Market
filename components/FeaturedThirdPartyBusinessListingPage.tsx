@@ -230,6 +230,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
           ? "Liquor License"
           : "3PS Quota";
   const isUnknownLicense = config.licenseType === "Liquor License Included";
+  const quotaPreview = config.approvalPreview && isUnknownLicense && config.licenseClass === "quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
   const isNonQuotaBusiness = isSfsListing || is2copListing;
@@ -409,7 +410,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 {config.businessLabel}
               </span>
               <span className="marketplace-listing-title-line">
-                {config.approvalPreview && config.previewLicenseNote && isSfsListing ? (
+{quotaPreview ? <span className="marketplace-license-series">{tr("+ Quota Liquor License","+ Licencia de licor de cupo limitado")}</span> : config.approvalPreview && config.previewLicenseNote && isSfsListing ? (
                   <>{tr("Licensing at this site", "Licencia del local")} · <span className="marketplace-license-series">4COP SFS</span></>
                 ) : isUnknownLicense ? (
                   <>+ <span className="marketplace-license-series">Liquor License Included</span></>
@@ -436,7 +437,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 </span>
               )}
               <span>
-                {isUnknownLicense ? (
+{quotaPreview ? <strong>{tr("License included in package price","Licencia incluida en el precio")}</strong> : isUnknownLicense ? (
                   <>Liquor license included with business · <strong>Exact license type not yet specified</strong></>
                 ) : is2copListing ? (
                   <>{tr("Beer-and-wine privileges only", "Solo cerveza y vino")} · <strong>{tr("No separate quota-license value", "Sin valor separado de licencia de cupo")}</strong></>
@@ -470,7 +471,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-              {config.approvalPreview && config.sellerDirect ? (
+{quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
@@ -509,7 +510,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 <span>{tr("Specific License Details", "Detalles específicos de la licencia")}</span>
                 <h2>
                   {isUnknownLicense ? (
-                    <>Liquor License Included {tr("in", "en")} {config.county}</>
+<>{quotaPreview ? tr("Quota Liquor License","Licencia de licor de cupo limitado") : "Liquor License Included"} {tr("in", "en")} {config.county}</>
                   ) : (
                     <>
                       <span className="marketplace-license-series">
@@ -525,7 +526,9 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 className="marketplace-listing-facts"
                 aria-label={tr("Specific license details", "Detalles específicos de la licencia")}
               >
-                {isNonQuotaBusiness || isUnknownLicense ? (
+{quotaPreview ? <>
+{[[tr("License type","Tipo de licencia"),tr("Quota","Cupo limitado")],[tr("County","Condado"),countyShort],[tr("License series","Serie"),tr("Pending confirmation","Por confirmar")],[tr("License price","Precio de licencia"),tr("Included","Incluida")]].map(([label,value])=><div key={label} className="marketplace-listing-education-card marketplace-listing-license-type-card"><span>{label}</span><strong>{value}</strong></div>)}
+</> : isNonQuotaBusiness || isUnknownLicense ? (
                   <>
                     {isUnknownLicense ? (
                       <>
@@ -931,9 +934,9 @@ export default function FeaturedThirdPartyBusinessListingPage({
                       ? tr("The 4COP Quota license itself is not being offered for sale; it is available via lease.", "La licencia 4COP de cupo no se ofrece a la venta; está disponible mediante arrendamiento.")
                       : isSeparateQuotaOffer
                         ? tr("The 4COP Quota license is offered separately, with seller financing available subject to seller-approved terms.", "La licencia 4COP de cupo se ofrece por separado, con financiamiento del vendedor disponible sujeto a los términos aprobados por el vendedor.")
-                        : "The liquor license is not currently offered as a standalone sale."}
+                        : quotaPreview ? tr("The license is included in the sale.","La licencia está incluida en la venta.") : "The liquor license is not currently offered as a standalone sale."}
                 </p>
-                {!isNonQuotaBusiness ? <p>
+{quotaPreview ? null : !isNonQuotaBusiness ? <p>
                   A Florida quota license may generally be changed between the{" "}
                   <Link
                     className="featured-business-license-type-link featured-business-license-type-link--4cop"
@@ -1064,7 +1067,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   <strong>
                     {config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
                   </strong>{" "}
-                  {is2copListing
+{quotaPreview ? tr("The broker has not assigned a separate asking price to the quota license.","El corredor no ha indicado un precio por separado para la licencia.") : is2copListing
                     ? tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
                     ? config.approvalPreview && config.previewLicenseNote
@@ -1302,7 +1305,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     {config.sourceListingLinkLabel || tr("View Original Listing →", "Ver anuncio original →")}
                   </a>
                 ) : null}
-                <ListingBrokerInquiryForm
+{quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
                   listingReference={config.listingReference}
                   listingRequested={isNonQuotaBusiness
                     ? `${config.county} ${shortLicenseType} Restaurant Business`
@@ -1332,7 +1335,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   financingCalculatorMode={usesBusinessFinancing ? "sba-business" : "license"}
                   financingPurchasePrice={usesBusinessFinancing ? config.packagePriceNumber : quotaMarketReferenceNumber}
                   financingDownPayment={usesBusinessFinancing ? Math.round(config.packagePriceNumber * 0.1) : undefined}
-                />
+/>}
               </div>
 
               {isNonQuotaBusiness ? (
