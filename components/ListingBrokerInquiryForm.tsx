@@ -217,6 +217,7 @@ type Props = {
   financingDownPayment?: number;
   locale?: "en" | "es";
   previewCaptureOnly?: boolean;
+  directBrokerEmail?: string;
   inquiryTypeOverride?: string;
 };
 
@@ -235,6 +236,7 @@ export default function ListingBrokerInquiryForm({
   financingDownPayment,
   locale = "en",
   previewCaptureOnly = false,
+  directBrokerEmail,
   inquiryTypeOverride,
 }: Props) {
   const [status, setStatus] = useState<SubmitState>("idle");
@@ -284,6 +286,11 @@ export default function ListingBrokerInquiryForm({
       return;
     }
 
+    if (directBrokerEmail) {
+      const body = ["message", "first_name", "last_name", "phone", "email"].map(key => String(formData.get(key) ?? "").trim()).join("\n");
+      window.location.href = "mailto:" + directBrokerEmail + "?subject=" + encodeURIComponent(listingReference + " · " + listingCounty) + "&body=" + encodeURIComponent(body);
+      return;
+    }
     const firstName = String(formData.get("first_name") ?? "").trim();
     const lastName = String(formData.get("last_name") ?? "").trim();
     formData.set("name", `${firstName} ${lastName}`.trim());
@@ -393,7 +400,7 @@ export default function ListingBrokerInquiryForm({
             required
           />
         </label>
-        <label className="marketplace-listing-sms-consent">
+{!directBrokerEmail &&         <label className="marketplace-listing-sms-consent">
           <input type="checkbox" name="sms_consent" value="yes" />
           <span>
             {tr(
@@ -404,9 +411,9 @@ export default function ListingBrokerInquiryForm({
             {" · "}
             <a href="/terms-of-use" target="_blank" rel="noopener noreferrer">{tr("Terms of Use", "Términos de uso")}</a>
           </span>
-        </label>
+        </label>}
         <button type="submit" disabled={status === "submitting"}>
-          {status === "submitting" ? tr("Sending…", "Enviando…") : isSeller ? tr("Send Message to Seller", "Enviar mensaje al vendedor") : tr("Send Inquiry", "Enviar solicitud")}
+          {directBrokerEmail ? tr("Open Email to Broker","Abrir correo al corredor") : status === "submitting" ? tr("Sending…", "Enviando…") : isSeller ? tr("Send Message to Seller", "Enviar mensaje al vendedor") : tr("Send Inquiry", "Enviar solicitud")}
         </button>
         {status === "sent" && (
           <p className="marketplace-listing-inquiry-status success" role="status">
@@ -427,7 +434,7 @@ export default function ListingBrokerInquiryForm({
           </p>
         )}
         <small>
-          {previewCaptureOnly
+          {directBrokerEmail ? tr("Review and send your message in your email app. It goes directly to the listing broker.","Revise y envíe el mensaje desde su aplicación de correo. Se dirige directamente al corredor.") : previewCaptureOnly
             ? tr("By submitting this form, you agree that FLLM may contact you regarding this preview listing. FLLM records the inquiry for marketplace lead tracking.", "Al enviar este formulario, acepta que FLLM pueda comunicarse con usted sobre este anuncio en vista previa. FLLM registra la solicitud para el seguimiento de contactos del mercado.")
             : isSeller
               ? tr("By submitting this form, you agree to be contacted by the seller and FLLM regarding this license. FLLM records the inquiry for marketplace lead tracking.", "Al enviar este formulario, acepta que el vendedor y FLLM se comuniquen con usted sobre esta licencia. FLLM registra la solicitud para el seguimiento de contactos del mercado.")
