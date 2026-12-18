@@ -409,7 +409,9 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 {config.businessLabel}
               </span>
               <span className="marketplace-listing-title-line">
-                {isUnknownLicense ? (
+                {config.approvalPreview && config.previewLicenseNote && isSfsListing ? (
+                  <>{tr("Licensing at this site", "Licencia del local")} · <span className="marketplace-license-series">4COP SFS</span></>
+                ) : isUnknownLicense ? (
                   <>+ <span className="marketplace-license-series">Liquor License Included</span></>
                 ) : isSpanish && isSfsListing ? (
                   <>+ Licencia completa de bebidas alcohólicas{" "}<span className="marketplace-license-series">{shortLicenseType.replace(" Quota", "")}</span></>
@@ -1066,7 +1068,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     ? tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
                     ? config.approvalPreview && config.previewLicenseNote
-                      ? tr("Confirm license inclusion with the broker. A 4COP SFS / SRX liquor license has no independent transferable value and FLLM assigns no separate value to it.", "Confirme con el corredor si la oferta incluye la licencia. La licencia 4COP SFS / SRX no tiene valor transferible independiente y FLLM no le asigna un valor separado.")
+                      ? tr("A change of ownership is not automatic. A 4COP SFS / SRX liquor license has no independent transferable value and FLLM assigns no separate value to it.", "El cambio de titularidad no es automático. La licencia 4COP SFS / SRX no tiene valor transferible independiente y FLLM no le asigna un valor separado.")
                       : (isSpanish ? `El precio solicitado de ${config.packagePrice} corresponde al paquete del negocio y la licencia completa de bebidas alcohólicas ${shortLicenseType}. Una licencia de bebidas alcohólicas ${shortLicenseType} no tiene valor transferible independiente y FLLM no le asigna un valor separado.` : `The ${config.packagePrice} asking price applies to the business and ${shortLicenseType} full-liquor license package. A ${shortLicenseType} liquor license has no independent transferable value and FLLM assigns no separate value to it.`)
                     : isQuotaLeaseOnly
                     ? tr(

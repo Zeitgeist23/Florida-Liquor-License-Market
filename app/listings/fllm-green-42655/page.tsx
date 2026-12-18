@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   "title": {
-    "absolute": "Pinellas County Restaurant & Bar Assets + 4COP SFS / SRX Full-Liquor License | Broker Preview"
+    "absolute": "Pinellas County Restaurant & Bar Assets | 4COP SFS Licensing | Broker Preview"
   },
   "description": "Broker approval preview for Green & Co. listing #42655, a $350,000 restaurant and bar asset sale in St. Petersburg.",
   "alternates": {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   "openGraph": {
     "type": "website",
     "url": "https://www.floridaliquorlicensemarket.com/listings/fllm-green-42655",
-    "title": "Pinellas County Restaurant & Bar Assets + 4COP SFS / SRX Full-Liquor License | Broker Preview",
+    "title": "Pinellas County Restaurant & Bar Assets | 4COP SFS Licensing | Broker Preview",
     "description": "Broker approval preview for Green & Co. listing #42655, a $350,000 restaurant and bar asset sale in St. Petersburg.",
     "siteName": "Florida Liquor License Market",
     "images": [
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "images": [
       "https://www.floridaliquorlicensemarket.com/api/green-42655-photo"
     ],
-    "title": "Pinellas County Restaurant & Bar Assets + 4COP SFS / SRX Full-Liquor License | Broker Preview",
+    "title": "Pinellas County Restaurant & Bar Assets | 4COP SFS Licensing | Broker Preview",
     "description": "Broker approval preview for Green & Co. listing #42655, a $350,000 restaurant and bar asset sale in St. Petersburg."
   }
 };
@@ -86,7 +86,7 @@ const config = defineOfficial4CopSfsBusinessListing({
   "packagePrice": "$350,000",
   "packagePriceNumber": 350000,
   "packagePricePhrase": "restaurant and bar assets is",
-  "previewLicenseNote": "4COP SFS / SRX · Inclusion pending confirmation",
+  "previewLicenseNote": "Assets only · Buyer needs Division approval",
   "businessLabel": "Restaurant & Bar Assets",
   "businessLabelLinkUrl": "https://greenandco.biz/friendly-restaurant-and-bar/",
   "heroSummary": "St. Petersburg asset sale with a fully equipped kitchen, cocktail bar and adjoining pub in a renovated historic building.",
@@ -101,7 +101,7 @@ const config = defineOfficial4CopSfsBusinessListing({
     "credential": "Founder and business broker"
   },
   "additionalSellerIntro": "The current restaurant prepares brunch from scratch and serves craft cocktails. An adjoining pub gives the space a second service area. Green & Co. is offering the assets only under listing #42655.",
-  "packageIncludes": "The offering covers the restaurant and bar build-out, furniture, fixtures and equipment. Confirm the final inventory, lease terms and treatment of the existing 4COP SFS / SRX full-liquor license with Green & Co. Any buyer must qualify for approval at the premises.",
+  "packageIncludes": "The sale covers the restaurant and bar build-out, furniture, fixtures and equipment. Confirm inventory and lease terms with Green & Co. The broker identifies the current license as 4COP SFS, specific to the approved premises. Buying the assets alone does not authorize alcohol sales. A bona fide buyer of the restaurant business at this location may apply to transfer ownership of the existing license using ABT-6002. If a transfer is unavailable, the buyer would need to apply for a new license using ABT-6001 to sell alcohol under this classification. Both routes require Division approval and a qualifying restaurant operation.",
   "businessMetrics": [
     {
       "label": "Business Asking Price",

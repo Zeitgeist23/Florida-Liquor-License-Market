@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   "title": {
-    "absolute": "Activos de restaurante y bar en Pinellas + licencia 4COP SFS / SRX | Broker Preview"
+    "absolute": "Activos de restaurante y bar en Pinellas | Requisitos 4COP SFS | Broker Preview"
   },
   "description": "Vista previa para aprobación del corredor. Venta de activos de restaurante y bar en St. Petersburg por $350,000, anuncio 42655 de Green & Co.",
   "alternates": {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   "openGraph": {
     "type": "website",
     "url": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-green-42655",
-    "title": "Activos de restaurante y bar en Pinellas + licencia 4COP SFS / SRX | Broker Preview",
+    "title": "Activos de restaurante y bar en Pinellas | Requisitos 4COP SFS | Broker Preview",
     "description": "Vista previa para aprobación del corredor. Venta de activos de restaurante y bar en St. Petersburg por $350,000, anuncio 42655 de Green & Co.",
     "siteName": "Florida Liquor License Market",
     "images": [
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "images": [
       "https://www.floridaliquorlicensemarket.com/api/green-42655-photo"
     ],
-    "title": "Activos de restaurante y bar en Pinellas + licencia 4COP SFS / SRX | Broker Preview",
+    "title": "Activos de restaurante y bar en Pinellas | Requisitos 4COP SFS | Broker Preview",
     "description": "Vista previa para aprobación del corredor. Venta de activos de restaurante y bar en St. Petersburg por $350,000, anuncio 42655 de Green & Co."
   }
 };
@@ -86,7 +86,7 @@ const config = defineOfficial4CopSfsBusinessListing({
   "packagePrice": "$350,000",
   "packagePriceNumber": 350000,
   "packagePricePhrase": "conjunto de activos es de",
-  "previewLicenseNote": "4COP SFS / SRX · Inclusión por confirmar",
+  "previewLicenseNote": "Solo activos · Se requiere aprobación de la División",
   "businessLabel": "Activos de restaurante y bar",
   "businessLabelLinkUrl": "https://greenandco.biz/friendly-restaurant-and-bar/",
   "heroSummary": "Venta de activos en St. Petersburg con cocina equipada, bar de cócteles y pub contiguo en un edificio histórico renovado.",
@@ -101,7 +101,7 @@ const config = defineOfficial4CopSfsBusinessListing({
     "credential": "Fundador y corredor de negocios"
   },
   "additionalSellerIntro": "El restaurante actual prepara el brunch en su propia cocina y sirve cócteles artesanales. El pub contiguo añade otra zona de servicio. Green & Co. ofrece solo los activos en el anuncio 42655.",
-  "packageIncludes": "La oferta abarca las mejoras del local, el mobiliario, las instalaciones y el equipo. Confirme con Green & Co. el inventario final, las condiciones del arrendamiento y el tratamiento de la licencia 4COP SFS / SRX. El comprador deberá cumplir los requisitos para obtener la aprobación en este local.",
+  "packageIncludes": "La venta comprende las mejoras del restaurante y bar, el mobiliario, las instalaciones y el equipo. Confirme con Green & Co. el inventario y los términos del arrendamiento. Según la correduría, el restaurante opera con una licencia 4COP SFS vinculada al local autorizado. La compra de activos no autoriza por sí sola la venta de alcohol. Quien adquiera el restaurante como negocio en el mismo local puede solicitar el cambio de titularidad con el formulario ABT-6002. Si la operación no reúne los requisitos para el traspaso, el comprador deberá solicitar una nueva licencia mediante el ABT-6001 para vender bebidas alcohólicas bajo esta categoría. La División debe aprobar la solicitud y el establecimiento debe cumplir los requisitos aplicables.",
   "businessMetrics": [
     {
       "label": "Precio de venta del negocio",
