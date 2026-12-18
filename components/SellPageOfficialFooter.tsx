@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const officialFooterPaths = new Set([
+  "/es/listings/fllm-green-42655",
   "/sell-your-license",
   "/brokers/list-your-license",
   "/florida-liquor-license-broker",
