@@ -3,6 +3,19 @@
 import { FormEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
+export function BrokerContactLink({listingReference, label}: {listingReference:string; label:string}) {
+  const id = listingReference.toLowerCase() + "-request-information";
+  return <a className="marketplace-listing-primary" href={"#" + id} onClick={event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const form = document.getElementById(id);
+    const field = form?.querySelector<HTMLInputElement>('input[name="first_name"]');
+    if (!form || !field) return;
+    event.preventDefault();
+    field.focus({preventScroll:true});
+    field.scrollIntoView({block:"center", behavior:"instant"});
+  }}>{label}</a>;
+}
+
 type SubmitState = "idle" | "submitting" | "sent" | "error";
 
 function formatPhoneNumber(value: string) {
@@ -241,6 +254,7 @@ export default function ListingBrokerInquiryForm({
 }: Props) {
   const [status, setStatus] = useState<SubmitState>("idle");
   const [phone, setPhone] = useState("");
+  const [emailRequested, setEmailRequested] = useState(false);
   const [calculatorTarget, setCalculatorTarget] = useState<HTMLElement | null>(null);
   const isSeller = recipientKind === "seller";
   const isSpanish = locale === "es";
@@ -288,6 +302,7 @@ export default function ListingBrokerInquiryForm({
 
     if (directBrokerEmail) {
       const body = ["message", "first_name", "last_name", "phone", "email"].map(key => String(formData.get(key) ?? "").trim()).join("\n");
+      setEmailRequested(true);
       window.location.href = "mailto:" + directBrokerEmail + "?subject=" + encodeURIComponent(listingReference + " · " + listingCounty) + "&body=" + encodeURIComponent(body);
       return;
     }
@@ -415,6 +430,7 @@ export default function ListingBrokerInquiryForm({
         <button type="submit" disabled={status === "submitting"}>
           {directBrokerEmail ? tr("Open Email to Broker","Abrir correo al corredor") : status === "submitting" ? tr("Sending…", "Enviando…") : isSeller ? tr("Send Message to Seller", "Enviar mensaje al vendedor") : tr("Send Inquiry", "Enviar solicitud")}
         </button>
+        {directBrokerEmail && emailRequested && <p role="status" style={{color:"white",overflowWrap:"anywhere"}}>{tr("If your email app didn’t open, email the broker directly at ", "Si no se abrió su aplicación de correo, escriba al corredor a ")}{directBrokerEmail}</p>}
         {status === "sent" && (
           <p className="marketplace-listing-inquiry-status success" role="status">
             {previewCaptureOnly

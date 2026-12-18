@@ -3,7 +3,7 @@ import { countyListingDescription } from "@/lib/county-listing-descriptions";
 
 import FloridaCountyMap from "@/components/FloridaCountyMap";
 import HeaderNavMenus from "@/components/HeaderNavMenus";
-import ListingBrokerInquiryForm, { ListingSidebarLoanCalculator } from "@/components/ListingBrokerInquiryForm";
+import ListingBrokerInquiryForm, { BrokerContactLink, ListingSidebarLoanCalculator } from "@/components/ListingBrokerInquiryForm";
 import ListingViewCount from "@/components/ListingViewCount";
 import {
   FeaturedBrokerBusinessInteractions,
@@ -473,7 +473,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-{(quotaPreview || directQuota) ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
+{directQuota ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
