@@ -1067,7 +1067,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   <strong>
                     {config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
                   </strong>{" "}
-{quotaPreview ? tr("The broker has not assigned a separate asking price to the quota license.","El corredor no ha indicado un precio por separado para la licencia.") : is2copListing
+{quotaPreview ? tr("The quota license is included in the sale of the business.","La venta del negocio incluye la licencia de cupo limitado.") : is2copListing
                     ? tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
                     ? config.approvalPreview && config.previewLicenseNote
