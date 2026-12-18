@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "siteName": "Florida Liquor License Market",
     "images": [
       {
-        "url": "https://greenandco.biz/wp-content/uploads/2026/11/Richard-Headshot-11.02.26.jpeg",
+        "url": "https://www.floridaliquorlicensemarket.com/api/green-42655-photo",
         "alt": "Richard Green — Green & Co. Business Brokers"
       }
     ]
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   "twitter": {
     "card": "summary_large_image",
     "images": [
-      "https://greenandco.biz/wp-content/uploads/2026/11/Richard-Headshot-11.02.26.jpeg"
+      "https://www.floridaliquorlicensemarket.com/api/green-42655-photo"
     ],
     "title": "Pinellas County Restaurant & Bar Assets + 4COP SFS / SRX Full-Liquor License | Broker Preview",
     "description": "Broker approval preview for Green & Co. listing #42655, a $350,000 restaurant and bar asset sale in St. Petersburg."
@@ -97,7 +97,7 @@ const config = defineOfficial4CopSfsBusinessListing({
     "email": "info@greenandco.biz",
     "website": "https://greenandco.biz/richard-green-business-broker/",
     "listingUrl": "https://greenandco.biz/friendly-restaurant-and-bar/",
-    "photo": "https://greenandco.biz/wp-content/uploads/2026/11/Richard-Headshot-11.02.26.jpeg",
+    "photo": "https://www.floridaliquorlicensemarket.com/api/green-42655-photo",
     "credential": "Founder and business broker"
   },
   "additionalSellerIntro": "The current restaurant prepares brunch from scratch and serves craft cocktails. An adjoining pub gives the space a second service area. Green & Co. is offering the assets only under listing #42655.",

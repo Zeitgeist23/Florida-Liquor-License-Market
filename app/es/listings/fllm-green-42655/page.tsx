@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "siteName": "Florida Liquor License Market",
     "images": [
       {
-        "url": "https://greenandco.biz/wp-content/uploads/2026/11/Richard-Headshot-11.02.26.jpeg",
+        "url": "https://www.floridaliquorlicensemarket.com/api/green-42655-photo",
         "alt": "Richard Green — Green & Co. Business Brokers"
       }
     ]
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   "twitter": {
     "card": "summary_large_image",
     "images": [
-      "https://greenandco.biz/wp-content/uploads/2026/11/Richard-Headshot-11.02.26.jpeg"
+      "https://www.floridaliquorlicensemarket.com/api/green-42655-photo"
     ],
     "title": "Activos de restaurante y bar en Pinellas + licencia 4COP SFS / SRX | Broker Preview",
     "description": "Vista previa para aprobación del corredor. Venta de activos de restaurante y bar en St. Petersburg por $350,000, anuncio 42655 de Green & Co."
@@ -97,7 +97,7 @@ const config = defineOfficial4CopSfsBusinessListing({
     "email": "info@greenandco.biz",
     "website": "https://greenandco.biz/richard-green-business-broker/",
     "listingUrl": "https://greenandco.biz/friendly-restaurant-and-bar/",
-    "photo": "https://greenandco.biz/wp-content/uploads/2026/11/Richard-Headshot-11.02.26.jpeg",
+    "photo": "https://www.floridaliquorlicensemarket.com/api/green-42655-photo",
     "credential": "Fundador y corredor de negocios"
   },
   "additionalSellerIntro": "El restaurante actual prepara el brunch en su propia cocina y sirve cócteles artesanales. El pub contiguo añade otra zona de servicio. Green & Co. ofrece solo los activos en el anuncio 42655.",
