@@ -19,7 +19,7 @@ const canonicalUrl = `${siteUrl}/financing`;
 export const metadata: Metadata = {
   title: "Florida Liquor License Financing | 4COP & 3PS Loans",
   description:
-    "Explore Florida liquor license financing for qualifying 4COP and 3PS purchases and refinances, including lender diligence, ABT lien searches and lien-perfection controls.",
+    "Buying or refinancing a Florida 4COP or 3PS liquor license? Estimate monthly payments with our loan calculator and explore private financing options.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {

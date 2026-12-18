@@ -7,7 +7,7 @@ import "./abt-forms.css";
 export const metadata: Metadata = {
   title: "Florida ABT Forms | Florida Liquor License Market",
   description:
-    "Complete, review, download, and print commonly used Florida DBPR Division of Alcoholic Beverages and Tobacco forms without leaving Florida Liquor License Market.",
+    "Fill out and download Florida liquor license forms, including DBPR ABT-6001 for a new license and ABT-6002 for an ownership transfer.",
   alternates: { canonical: "https://www.floridaliquorlicensemarket.com/resources/forms" },
   robots: { index: true, follow: true },
 };

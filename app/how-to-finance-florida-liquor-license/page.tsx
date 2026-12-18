@@ -11,7 +11,7 @@ const canonicalUrl = `${siteUrl}/how-to-finance-florida-liquor-license`;
 export const metadata: Metadata = {
   title: "How to Finance a Florida Quota Liquor License | FLLM",
   description:
-    "Learn how Florida 4COP and 3PS quota-license financing works, including private lenders, ABT lien searches, lien perfection, ABT-6022 and five-year renewal controls.",
+    "How much can you borrow against a Florida quota liquor license? Compare private loans and seller financing, typical rates, loan terms and lender requirements.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   keywords: [
