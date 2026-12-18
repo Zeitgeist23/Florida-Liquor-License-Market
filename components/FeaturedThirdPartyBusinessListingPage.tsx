@@ -50,6 +50,7 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   licenseClass?: "quota" | "sfs" | "2cop";
   sellerDirect?: boolean;
   approvalPreview?: boolean;
+  previewLicenseNote?: string;
   showPreviewFinancingCalculator?: boolean;
   quotaLeaseOnly?: boolean;
   quotaLeaseSummary?: string;
@@ -438,7 +439,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 ) : is2copListing ? (
                   <>{tr("Beer-and-wine privileges only", "Solo cerveza y vino")} · <strong>{tr("No separate quota-license value", "Sin valor separado de licencia de cupo")}</strong></>
                 ) : isSfsListing ? (
-                  <>{tr("Business asking price", "Precio de venta del negocio")} · <strong>{tr("4COP SFS / SRX full-liquor license included", "Licencia completa de bebidas alcohólicas 4COP SFS / SRX incluida")}</strong></>
+                  <>{tr("Business asking price", "Precio de venta del negocio")} · <strong>{config.approvalPreview && config.previewLicenseNote ? config.previewLicenseNote : tr("4COP SFS / SRX full-liquor license included", "Licencia completa de bebidas alcohólicas 4COP SFS / SRX incluida")}</strong></>
                 ) : isQuotaLeaseOnly ? (
                   <><strong>{quotaLeaseSummary}</strong></>
                 ) : isSeparateQuotaOffer && usesFllmMedian ? (
