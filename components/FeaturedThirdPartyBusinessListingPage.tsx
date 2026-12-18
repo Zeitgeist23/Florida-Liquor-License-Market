@@ -51,6 +51,7 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   sellerDirect?: boolean;
   approvalPreview?: boolean;
   previewLicenseNote?: string;
+  directQuotaPreview?: boolean;
   showPreviewFinancingCalculator?: boolean;
   quotaLeaseOnly?: boolean;
   quotaLeaseSummary?: string;
@@ -231,6 +232,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
           : "3PS Quota";
   const isUnknownLicense = config.licenseType === "Liquor License Included";
   const quotaPreview = config.approvalPreview && isUnknownLicense && config.licenseClass === "quota";
+  const directQuota = config.approvalPreview && config.directQuotaPreview && config.licenseType === "4COP Quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
   const isNonQuotaBusiness = isSfsListing || is2copListing;
@@ -471,7 +473,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-{quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
+{(quotaPreview || directQuota) ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
@@ -625,9 +627,15 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   </>
                 ) : (
                   <>
+                  {directQuota && <>
+                    <div className="marketplace-listing-tooltip-card"><span>{tr("License Series","Serie de licencia")}</span><strong>4COP</strong></div>
+                    <div className="marketplace-listing-tooltip-card"><span>{tr("County","Condado")}</span><strong>{countyShort}</strong></div>
+                    <div className="marketplace-listing-tooltip-card"><span>{tr("Included License Value","Valor de licencia incluida")}</span><strong>{config.askingPrice}</strong></div>
+                    <div className="marketplace-listing-tooltip-card"><span>{tr("Sale Terms","Condiciones")}</span><strong>{tr("With business only","Solo con el negocio")}</strong></div>
+                  </>}
                     <div className="marketplace-listing-tooltip-card" tabIndex={0}>
                       <span>{tr("License Type", "Tipo de licencia")}</span>
-                      <strong>{shortLicenseType}</strong>
+                      <strong>{directQuota ? tr("Quota","Cupo limitado") : shortLicenseType}</strong>
                       <span className="marketplace-listing-card-tooltip" role="tooltip">
                         {tr("A Florida 4COP quota license is a county-limited transferable full-liquor license, subject to DBPR/ABT approval and applicable premises requirements.", "Una licencia de cupo 4COP de Florida es una licencia transferible de bebidas alcohólicas completas limitada por condado, sujeta a aprobación de DBPR/ABT y a los requisitos aplicables del local.")}
                       </span>
@@ -934,9 +942,10 @@ export default function FeaturedThirdPartyBusinessListingPage({
                       ? tr("The 4COP Quota license itself is not being offered for sale; it is available via lease.", "La licencia 4COP de cupo no se ofrece a la venta; está disponible mediante arrendamiento.")
                       : isSeparateQuotaOffer
                         ? tr("The 4COP Quota license is offered separately, with seller financing available subject to seller-approved terms.", "La licencia 4COP de cupo se ofrece por separado, con financiamiento del vendedor disponible sujeto a los términos aprobados por el vendedor.")
-                        : quotaPreview ? tr("The license is included in the sale.","La licencia está incluida en la venta.") : "The liquor license is not currently offered as a standalone sale."}
+                        : (quotaPreview || directQuota) ? tr("The license is included in the sale.","La licencia está incluida en la venta.") : "The liquor license is not currently offered as a standalone sale."}
                 </p>
-{quotaPreview ? null : !isNonQuotaBusiness ? <p>
+                {directQuota && <h3>{tr("4COP to 3PS Quota License Conversion","Conversión de licencia de cupo de 4COP a 3PS")}</h3>}
+                {directQuota && isSpanish ? <p>El titular de una licencia <Link href="/license-types/4cop-quota">4COP de cupo</Link> puede solicitar el cambio a la serie <Link href="/license-types/3ps-package-store">3PS de cupo</Link> para vender bebidas alcohólicas en envases cerrados exclusivamente para consumo fuera del local. El cambio requiere la aprobación del DBPR y el cumplimiento de los requisitos del solicitante, del local y de zonificación.</p> : quotaPreview ? null : !isNonQuotaBusiness ? <p>
                   A Florida quota license may generally be changed between the{" "}
                   <Link
                     className="featured-business-license-type-link featured-business-license-type-link--4cop"
@@ -953,7 +962,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   </Link>{" "}
                   series through a DBPR-approved change of license series,
                   subject to applicable premises, zoning, applicant, and
-                  regulatory requirements.
+                  regulatory requirements.{directQuota ? " The 3PS series allows package sales only, for consumption off the premises." : null}
                 </p> : is2copListing ? <p>{isSpanish ? <>La <Link href="/license-types/2cop-beer-wine">licencia 2COP de cerveza y vino</Link> de Florida es una serie sin cupo para cerveza y vino. No autoriza bebidas destiladas. Confirme el registro de la licencia, el local autorizado, los requisitos del comprador y los requisitos de la transacción con el DBPR.</> : <>Florida&apos;s <Link href="/license-types/2cop-beer-wine">2COP beer-and-wine license</Link> is a non-quota series for beer and wine privileges. It does not authorize spirits. Confirm the license record, licensed premises, buyer qualifications, and transaction requirements with DBPR.</>}</p> : <p>
                   {isSpanish ? (<>Una licencia completa de bebidas alcohólicas <Link className="featured-business-sfs-classification" href="/license-types/4cop-sfs-restaurant">4COP SFS / SRX</Link> se emite para un restaurante que cumple los requisitos y permanece vinculada a la operación de servicio de alimentos que cumple los requisitos, el local aprobado, la aprobación de cambios de propiedad o entidad y el cumplimiento continuo de los requisitos aplicables del DBPR, incluida la prueba de ventas de alimentos y bebidas no alcohólicas.</>) : (<>A <Link className="featured-business-sfs-classification" href="/license-types/4cop-sfs-restaurant">4COP SFS / SRX</Link> full-liquor license is issued to a qualifying restaurant and remains dependent on the qualifying food-service operation, approved premises, ownership or entity-change approval, and continuing compliance with applicable DBPR requirements, including the food-and-nonalcoholic-beverage sales test.</>)}
                 </p>}
@@ -1067,7 +1076,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   <strong>
                     {config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
                   </strong>{" "}
-{quotaPreview ? tr("The quota license is included in the sale of the business.","La venta del negocio incluye la licencia de cupo limitado.") : is2copListing
+{(quotaPreview || directQuota) ? tr("The quota license is included in the sale of the business.","La venta del negocio incluye la licencia de cupo limitado.") : is2copListing
                     ? tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
                     ? config.approvalPreview && config.previewLicenseNote
@@ -1305,7 +1314,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     {config.sourceListingLinkLabel || tr("View Original Listing →", "Ver anuncio original →")}
                   </a>
                 ) : null}
-{quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
+{(quotaPreview || directQuota) ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
                   listingReference={config.listingReference}
                   listingRequested={isNonQuotaBusiness
                     ? `${config.county} ${shortLicenseType} Restaurant Business`
