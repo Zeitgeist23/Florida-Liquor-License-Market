@@ -51,6 +51,7 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   sellerDirect?: boolean;
   approvalPreview?: boolean;
   previewLicenseNote?: string;
+  brokerBeerWinePreview?: boolean;
   directQuotaPreview?: boolean;
   showPreviewFinancingCalculator?: boolean;
   quotaLeaseOnly?: boolean;
@@ -235,6 +236,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
   const directQuota = config.approvalPreview && config.directQuotaPreview && config.licenseType === "4COP Quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
+  const beerWinePreview = is2copListing && config.approvalPreview && config.brokerBeerWinePreview;
   const isNonQuotaBusiness = isSfsListing || is2copListing;
   const isQuotaLeaseOnly = Boolean(config.quotaLeaseOnly && config.licenseType === "4COP Quota");
   const isSeparateQuotaOffer = Boolean(
@@ -473,7 +475,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-{directQuota ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
+{beerWinePreview ? <BrokerContactLink listingReference={config.listingReference} label={tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
@@ -1072,7 +1074,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     {config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
                   </strong>{" "}
 {(quotaPreview || directQuota) ? tr("The quota license is included in the sale of the business.","La venta del negocio incluye la licencia de cupo limitado.") : is2copListing
-                    ? tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
+                    ? beerWinePreview ? tr("FLLM assigns no separate value to the non-quota 2COP beer and wine license. The premises are leased.", "FLLM no asigna un valor independiente a la licencia 2COP de cerveza y vino sin cupo. El local es alquilado.") : tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
                     ? config.approvalPreview && config.previewLicenseNote
                       ? tr("A change of ownership is not automatic. A 4COP SFS / SRX liquor license has no independent transferable value and FLLM assigns no separate value to it.", "El cambio de titularidad no es automático. La licencia 4COP SFS / SRX no tiene valor transferible independiente y FLLM no le asigna un valor separado.")
@@ -1310,7 +1312,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   </a>
                 ) : null}
 {quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
-                  directBrokerEmail={directQuota ? config.broker.email : undefined}
+                  directBrokerEmail={directQuota || beerWinePreview ? config.broker.email : undefined}
                   listingReference={config.listingReference}
                   listingRequested={isNonQuotaBusiness
                     ? `${config.county} ${shortLicenseType} Restaurant Business`
@@ -1335,7 +1337,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   recipientKind={config.sellerDirect ? "seller" : "broker"}
                   inquiryTypeOverride={config.sellerDirect ? undefined : "Specific Buyer Featured Business Package Inquiry"}
                   locale={config.locale}
-                  previewCaptureOnly={Boolean(config.approvalPreview)}
+                  previewCaptureOnly={Boolean(config.approvalPreview && !beerWinePreview)}
                   showFinancingCalculator={usesBusinessFinancing && (!config.approvalPreview || Boolean(config.showPreviewFinancingCalculator))}
                   financingCalculatorMode={usesBusinessFinancing ? "sba-business" : "license"}
                   financingPurchasePrice={usesBusinessFinancing ? config.packagePriceNumber : quotaMarketReferenceNumber}
@@ -1415,7 +1417,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     {config.broker.phone}
                   </span>
                 </a>
-                {config.approvalPreview ? <a className="marketplace-listing-sticky-contact-request" href={config.broker.listingUrl} target="_blank" rel="noopener noreferrer">{tr("View Seller Advertisement", "Ver anuncio del vendedor")}</a> : <a
+                {beerWinePreview ? <a className="marketplace-listing-sticky-contact-request" href={"#"+config.listingReference.toLowerCase()+"-request-information"}>{tr("Request Information","Solicitar información")}</a> : config.approvalPreview ? <a className="marketplace-listing-sticky-contact-request" href={config.broker.listingUrl} target="_blank" rel="noopener noreferrer">{tr("View Seller Advertisement", "Ver anuncio del vendedor")}</a> : <a
                   className="marketplace-listing-sticky-contact-request"
                   href={`#${config.listingReference.toLowerCase()}-request-information`}
                 >
