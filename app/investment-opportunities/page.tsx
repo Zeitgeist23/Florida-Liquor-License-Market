@@ -12,17 +12,17 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonicalUrl = `${siteUrl}/investment-opportunities`;
 
 export const metadata: Metadata = {
-  title: "Private Liquor License Lending Opportunities | Florida Liquor License Market",
+  title: "Private Lending on Florida Liquor Licenses | Risks & Terms",
   description:
-    "Learn about privately negotiated Florida quota-license lending opportunities, collateral, risks, and lender-interest submissions.",
+    "Considering lending against a Florida quota license? Review collateral, interest payments and default risks before registering lender interest with FLLM.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "Private Liquor License Lending Opportunities | Florida Liquor License Market",
+    title: "Private Lending on Florida Liquor Licenses | Risks & Terms",
     description:
-      "Learn about privately negotiated Florida quota-license lending opportunities, collateral, risks, and lender-interest submissions.",
+      "Considering lending against a Florida quota license? Review collateral, interest payments and default risks before registering lender interest with FLLM.",
     siteName: "Florida Liquor License Market",
   },
 };

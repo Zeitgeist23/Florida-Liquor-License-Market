@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import LicenseTypeExplainerPage from "@/components/LicenseTypeExplainerPage";
 
 export const metadata: Metadata = {
-  title: "Florida 4COP Liquor Licenses for Gentlemen's Clubs | FLLM",
+  title: "Florida Gentlemen’s Clubs | 4COP Quota Licenses & Zoning",
   description:
-    "Learn how Florida 4COP quota liquor licenses are used by gentlemen's clubs and adult-entertainment venues, including full-liquor privileges, local zoning, school-distance rules, and license transfer considerations.",
+    "Review full liquor licensing, local zoning, school distance rules and transfer considerations for a Florida adult entertainment venue.",
   alternates: {
     canonical: "https://www.floridaliquorlicensemarket.com/license-types/gentlemens-clubs-4cop-quota",
   },
   openGraph: {
-    title: "Florida 4COP Liquor Licenses for Gentlemen's Clubs | FLLM",
+    title: "Florida Gentlemen’s Clubs | 4COP Quota Licenses & Zoning",
     description:
-      "A plain-English guide to the role of Florida 4COP quota liquor licenses in gentlemen's clubs and adult-entertainment venue transactions.",
+      "Review full liquor licensing, local zoning, school distance rules and transfer considerations for a Florida adult entertainment venue.",
     type: "article",
     url: "https://www.floridaliquorlicensemarket.com/license-types/gentlemens-clubs-4cop-quota",
   },

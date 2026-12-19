@@ -7,17 +7,17 @@ import "./resources.css";
 const canonicalUrl = "https://www.floridaliquorlicensemarket.com/resources";
 
 export const metadata: Metadata = {
-  title: "Florida Liquor License Resource Center | Guides, Forms, Laws & Market Tools",
+  title: "Florida Liquor License Guides, Forms & County Prices",
   description:
-    "Browse FLLM guides for opening, buying, selling, financing and valuing Florida liquor licenses, plus ABT forms, laws, county markets, lookup tools and professional resources.",
+    "Find Florida license types, application forms, county market data and financing guides in one place. Start with the resources for your business.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "Florida Liquor License Resource Center | FLLM",
+    title: "Florida Liquor License Guides, Forms & County Prices",
     description:
-      "A categorized library of Florida liquor-license guides, forms, laws, pricing, financing, county-market tools and transaction resources.",
+      "Find Florida license types, application forms, county market data and financing guides in one place. Start with the resources for your business.",
   },
 };
 

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import LicenseTypeExplainerPage from "@/components/LicenseTypeExplainerPage";
 
 export const metadata: Metadata = {
-  title: "What Is a Florida 2COP Beer & Wine License? | FLLM",
-  description: "Understand what a Florida 2COP beer and wine license is, what it allows, and what businesses commonly use it.",
+  title: "Florida 2COP Beer & Wine License | What Can You Serve?",
+  description: "See what a Florida 2COP license allows, which businesses use it and how it differs from a 4COP license for full liquor service.",
   alternates: { canonical: "https://www.floridaliquorlicensemarket.com/license-types/2cop-beer-wine" },
 };
 

@@ -9,9 +9,9 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonicalUrl = `${siteUrl}/resources/florida-liquor-license-laws`;
 
 export const metadata: Metadata = {
-  title: "Florida Liquor License Laws | Quota Statutes, Property Rights & Case Law | FLLM",
+  title: "Florida Liquor License Laws | Transfers, Liens & Quotas",
   description:
-    "Florida liquor license laws cited by FLLM, including quota limits, age and applicant qualifications, transfers, property rights, liens, case law, cocktails-to-go, enforcement, inactive status, and ABT administrative rules.",
+    "Find Florida statutes, ABT rules and court decisions on license transfers, quota limits, liens and ownership. Jump to the law behind each topic.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
 };

@@ -12,15 +12,15 @@ import "./buyer-match.css";
 const canonical = "https://www.floridaliquorlicensemarket.com/florida-business-buyer-match";
 
 export const metadata: Metadata = {
-  title: "Find a Business | Florida Buyer Match Dashboard | FLLM",
-  description: "Search Florida business-and-liquor-license opportunities by county, category, license class, asking price, cash flow, financing and lease preferences. Save your criteria for FLLM buyer alerts.",
+  title: "Florida Businesses for Sale With Liquor Licenses | FLLM",
+  description: "Filter by county, license type, asking price and cash flow. Save your criteria for buyer alerts and request business details through FLLM.",
   alternates: { canonical },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonical,
-    title: "Florida Business Buyer Match Dashboard | FLLM",
-    description: "Advanced Florida business search with liquor-license, county, price, earnings and financing filters."
+    title: "Florida Businesses for Sale With Liquor Licenses | FLLM",
+    description: "Filter by county, license type, asking price and cash flow. Save your criteria for buyer alerts and request business details through FLLM."
   }
 };
 

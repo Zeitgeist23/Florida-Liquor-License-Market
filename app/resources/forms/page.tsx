@@ -5,9 +5,9 @@ import { ABT_FORMS, ABT_FORMS_DISCLAIMER } from "@/data/abt-forms";
 import "./abt-forms.css";
 
 export const metadata: Metadata = {
-  title: "Florida ABT Forms | Florida Liquor License Market",
+  title: "Florida Liquor License Forms | ABT-6001 & ABT-6002",
   description:
-    "Fill out and download Florida liquor license forms, including DBPR ABT-6001 for a new license and ABT-6002 for an ownership transfer.",
+    "Applying for a new license or transferring ownership? Find, complete and download Florida ABT forms, including ABT-6001 and ABT-6002.",
   alternates: { canonical: "https://www.floridaliquorlicensemarket.com/resources/forms" },
   robots: { index: true, follow: true },
 };

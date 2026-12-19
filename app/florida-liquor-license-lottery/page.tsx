@@ -18,17 +18,17 @@ const canonicalUrl = `${siteUrl}/florida-liquor-license-lottery`;
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "2026 Florida Liquor License Lottery: 63 Licenses & Deadline",
+  title: "2026 Florida Liquor License Lottery | DBPR County List",
   description:
-    "Enter Florida's 2026 liquor license lottery by September 30. See all 63 quota licenses across 30 counties, the $100 fee, ABT-6033 and official DBPR links.",
+    "See the 2026 quota license breakdown by county, the entry period and ABT-6033 instructions. Follow official DBPR links for drawing updates.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "2026 Florida Liquor License Lottery: 63 Licenses Across 30 Counties",
+    title: "2026 Florida Liquor License Lottery | DBPR County List",
     description:
-      "Current 2026 Florida quota drawing counties, September 30 deadline, entry rules, $100 fee, ABT-6033 workspace and official DBPR links.",
+      "See the 2026 quota license breakdown by county, the entry period and ABT-6033 instructions. Follow official DBPR links for drawing updates.",
     siteName: "Florida Liquor License Market",
   },
 };

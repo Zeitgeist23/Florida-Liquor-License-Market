@@ -19,16 +19,16 @@ const majorCountyValueGuides = countyValuationGuideSlugs
   .filter((county): county is NonNullable<typeof county> => Boolean(county));
 
 export const metadata: Metadata = {
-  title: "Florida Liquor License Value | How Much Is My License Worth?",
+  title: "What Is My Florida Liquor License Worth? | County Values",
   description:
-    "Estimate the current Florida liquor license value for a 4COP or 3PS quota license using county-specific disclosed asking-price comparables from FLLM.",
+    "Estimate a 4COP or 3PS license’s value using disclosed asking prices in your county. Compare similar listings and request a valuation from FLLM.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "Florida Liquor License Value | How Much Is My License Worth?",
-    description: "Estimate a Florida quota liquor-license market range using current county-specific asking-price comparables.",
+    title: "What Is My Florida Liquor License Worth? | County Values",
+    description: "Estimate a 4COP or 3PS license’s value using disclosed asking prices in your county. Compare similar listings and request a valuation from FLLM.",
     siteName: "Florida Liquor License Market",
   },
 };

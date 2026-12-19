@@ -165,6 +165,30 @@ function countySearchCopy(
 ) {
   const { name, slug } = county;
   const { available, lowest, highest } = snapshot;
+  const targetMarkets: Record<string, string> = {
+    "indian-river": "Indian River County",
+    sarasota: "Sarasota County",
+    "st-johns": "St. Johns County",
+    hillsborough: "Tampa & Hillsborough County",
+  };
+  const localMarket = targetMarkets[slug];
+  if (localMarket) {
+    if (!available.length) {
+      return {
+        title: localMarket + " Liquor Licenses | 4COP & 3PS Alerts",
+        description: "FLLM has no active listings in " + name + " today. Get free alerts when a 4COP or 3PS license becomes available.",
+      };
+    }
+    const ask = lowest === null ? "" : lowest === highest && available.length === 1
+      ? " | " + money(lowest) : " | From " + money(lowest);
+    const pricing = lowest === null ? "Request asking prices" : highest !== null && highest !== lowest
+      ? "Compare asking prices from " + money(lowest) + " to " + money(highest)
+      : "See the listed asking price of " + money(lowest);
+    return {
+      title: localMarket + (ask ? " Liquor Licenses" + ask : " Liquor Licenses for Sale | FLLM"),
+      description: pricing + " in " + name + ". Contact FLLM to confirm availability or discuss an offer.",
+    };
+  }
   const markets: Record<string, string> = {
     collier: "Naples & Collier County", duval: "Jacksonville", sarasota: "Sarasota",
     monroe: "Key West & Monroe County", hillsborough: "Tampa & Hillsborough County",

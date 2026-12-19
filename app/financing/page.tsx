@@ -17,17 +17,17 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonicalUrl = `${siteUrl}/financing`;
 
 export const metadata: Metadata = {
-  title: "Florida Liquor License Financing | 4COP & 3PS Loans",
+  title: "Florida Liquor License Financing | Loan Calculator & Options",
   description:
-    "Buying or refinancing a Florida 4COP or 3PS liquor license? Estimate monthly payments with our loan calculator and explore private financing options.",
+    "Estimate monthly payments on a 4COP or 3PS license. Ask FLLM about purchase loans, refinancing and listings with seller financing.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "Florida Liquor License Financing | 4COP & 3PS",
+    title: "Florida Liquor License Financing | Loan Calculator & Options",
     description:
-      "Financing resources for qualifying Florida 4COP and 3PS liquor-license purchases and refinances.",
+      "Estimate monthly payments on a 4COP or 3PS license. Ask FLLM about purchase loans, refinancing and listings with seller financing.",
     siteName: "Florida Liquor License Market",
   },
 };

@@ -9,9 +9,9 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonicalUrl = `${siteUrl}/how-to-finance-florida-liquor-license`;
 
 export const metadata: Metadata = {
-  title: "How to Finance a Florida Quota Liquor License | FLLM",
+  title: "How to Finance a Florida Liquor License | Rates & Terms",
   description:
-    "How much can you borrow against a Florida quota liquor license? Compare private loans and seller financing, typical rates, loan terms and lender requirements.",
+    "How much can you borrow? Compare private loans with seller financing, review typical terms and see what lenders ask for before closing.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   keywords: [
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: canonicalUrl,
-    title: "How to Finance a Florida Quota Liquor License | FLLM",
+    title: "How to Finance a Florida Liquor License | Rates & Terms",
     description:
-      "A practical guide to 4COP and 3PS quota-license financing, including private lenders, seller financing, promissory notes, security interests and ABT-6022.",
+      "How much can you borrow? Compare private loans with seller financing, review typical terms and see what lenders ask for before closing.",
     siteName: "Florida Liquor License Market",
   },
 };

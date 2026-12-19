@@ -84,24 +84,24 @@ export async function generateMetadata(): Promise<Metadata> {
       : ` FLLM's current disclosed 4COP median asking price is ${money(market.median)}.`;
 
   const description =
-    "Are Florida quota liquor licenses worth it? Compare 4COP quota-license value with Florida 4COP-SFS/SRX restaurant licensing, the 51% food-and-nonalcoholic revenue test, current FLLM market data, and options for selling a quota license to free up equity." +
+    "Compare the cost of a 4COP quota license with the SFS restaurant option and its 51% revenue test." +
     marketText;
 
   return {
-    title: "Are Florida Quota Liquor Licenses Worth It? | FLLM",
+    title: "Is a Florida 4COP Quota License Worth It? | Quota vs. SFS",
     description,
     alternates: { canonical: canonicalUrl },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",
       url: canonicalUrl,
-      title: "Are Florida Quota Liquor Licenses Worth It? | FLLM",
+      title: "Is a Florida 4COP Quota License Worth It? | Quota vs. SFS",
       description,
       siteName: "Florida Liquor License Market",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Are Florida Quota Liquor Licenses Worth It?",
+      title: "Is a Florida 4COP Quota License Worth It? | Quota vs. SFS",
       description,
     },
   };

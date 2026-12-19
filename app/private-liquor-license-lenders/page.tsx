@@ -9,17 +9,17 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonicalUrl = `${siteUrl}/private-liquor-license-lenders`;
 
 export const metadata: Metadata = {
-  title: "Private Liquor License Lenders in Florida | FLLM Guide",
+  title: "Florida Liquor License Lenders | How Private Loans Work",
   description:
-    "Learn how private lenders finance Florida quota liquor licenses, what they underwrite, how license value affects loan size, and what borrowers should expect from rates, terms and closing requirements.",
+    "See how private lenders assess 4COP and 3PS license values, set loan amounts and review borrowers. Share your financing needs with FLLM.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",
     url: canonicalUrl,
-    title: "Private Liquor License Lenders in Florida | FLLM",
+    title: "Florida Liquor License Lenders | How Private Loans Work",
     description:
-      "A guide to specialty private lending for transferable Florida quota liquor licenses, including underwriting, collateral, rates, terms and lender introductions.",
+      "See how private lenders assess 4COP and 3PS license values, set loan amounts and review borrowers. Share your financing needs with FLLM.",
     siteName: "Florida Liquor License Market",
   },
 };

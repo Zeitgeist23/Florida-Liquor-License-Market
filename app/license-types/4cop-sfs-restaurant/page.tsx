@@ -3,8 +3,8 @@ import LicenseTypeExplainerPage from "@/components/LicenseTypeExplainerPage";
 import LicenseTypeCountyDirectory from "@/components/LicenseTypeCountyDirectory";
 
 export const metadata: Metadata = {
-  title: "What Is a Florida 4COP-SFS Restaurant License? | FLLM",
-  description: "Understand Florida's 4COP-SFS special restaurant liquor license, including full-liquor service, qualifying sealed cocktails-to-go, restaurant requirements, and how it differs from a quota license.",
+  title: "Florida 4COP-SFS Restaurant License | 51% Rule & Eligibility",
+  description: "Can your restaurant serve full liquor without buying a quota license? Review the 51% revenue test and compare 4COP-SFS with a transferable quota license.",
   alternates: { canonical: "https://www.floridaliquorlicensemarket.com/license-types/4cop-sfs-restaurant" },
 };
 

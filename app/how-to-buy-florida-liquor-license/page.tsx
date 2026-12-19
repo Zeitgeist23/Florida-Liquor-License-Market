@@ -9,17 +9,17 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonicalUrl = `${siteUrl}/how-to-buy-florida-liquor-license`;
 
 export const metadata: Metadata = {
-  title: "How to Buy a Florida Liquor License | 7-Step Buyer Guide",
+  title: "How to Buy a Florida Liquor License in 7 Steps | FLLM",
   description:
-    "Learn how to buy a Florida liquor license in 7 steps: choose the license type and county, find available licenses, compare market value and financing, verify the license and seller, negotiate a purchase agreement, prepare ABT-6002, and close the transfer.",
+    "From choosing a license to filing a transfer, follow seven steps to buy in Florida. Compare county prices and ask FLLM about available licenses.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",
     url: canonicalUrl,
-    title: "How to Buy a Florida Liquor License | 7-Step Buyer Guide",
+    title: "How to Buy a Florida Liquor License in 7 Steps | FLLM",
     description:
-      "A practical 7-step Florida liquor license buyer guide covering license type, county selection, listings, market value, financing, due diligence, purchase agreements, ABT-6002 and closing.",
+      "From choosing a license to filing a transfer, follow seven steps to buy in Florida. Compare county prices and ask FLLM about available licenses.",
     siteName: "Florida Liquor License Market",
   },
 };

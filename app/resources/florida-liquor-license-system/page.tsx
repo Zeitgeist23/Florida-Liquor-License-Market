@@ -8,9 +8,9 @@ const siteUrl = "https://www.floridaliquorlicensemarket.com";
 const canonical = `${siteUrl}/resources/florida-liquor-license-system`;
 
 export const metadata: Metadata = {
-  title: "How Florida Liquor Licenses Work | Quota, 4COP & 3PS Guide",
+  title: "How Florida Liquor Licenses Work | Quotas & Transfers",
   description:
-    "Learn how Florida liquor licensing works, including quota licenses, 4COP and 3PS series, county limits, transfers, inactive or escrow status, and investment ownership.",
+    "Learn how Florida’s county quota system works, why 4COP and 3PS licenses have market value and how they differ from restaurant licenses.",
   alternates: { canonical },
 };
 

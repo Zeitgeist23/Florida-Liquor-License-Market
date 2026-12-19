@@ -9,17 +9,17 @@ const canonicalUrl = `${siteUrl}/florida-liquor-store-license`;
 const storeImage = "https://images.pexels.com/photos/35474950/pexels-photo-35474950/free-photo-of-cozy-wine-shop-display-with-variety.jpeg?auto=compress&dpr=1&h=1000&w=1800";
 
 export const metadata: Metadata = {
-  title: "Florida Liquor Store License: Requirements, Application, Rules, Cost & Lookup | FLLM",
+  title: "Florida 3PS Liquor Store License | Cost & Requirements",
   description:
-    "Florida liquor store license guide covering 3PS requirements, application steps, package-store rules, license costs, lookup tools, 4COP comparisons, financing and county markets.",
+    "Opening a Florida liquor store? Review 3PS license costs, application steps and location rules. Ask FLLM about quota licenses in your county.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",
     url: canonicalUrl,
-    title: "Florida Liquor Store License: Requirements, Application, Rules, Cost & Lookup",
+    title: "Florida 3PS Liquor Store License | Cost & Requirements",
     description:
-      "A practical Florida liquor store licensing hub for 3PS requirements, application steps, package-store rules, costs, lookup resources and current market links.",
+      "Opening a Florida liquor store? Review 3PS license costs, application steps and location rules. Ask FLLM about quota licenses in your county.",
     siteName: "Florida Liquor License Market",
   },
 };

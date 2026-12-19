@@ -8,16 +8,16 @@ import "../forms/abt-forms.css";
 import "./florida-liquor-license-types.css";
 
 export const metadata: Metadata = {
-  title: "What Is a Florida Liquor License? 4COP, 3PS & SRX Guide | FLLM",
+  title: "Florida Liquor License Types | 2COP vs. 4COP, 3PS & SRX",
   description:
-    "What is a Florida liquor license? Learn what it authorizes and compare 4COP, 3PS, 2COP, 2APS and SRX license types, uses and requirements.",
+    "Which Florida license fits your business? Compare beer and wine, full liquor and package sales for restaurants, bars and retail stores.",
   alternates: {
     canonical: "https://www.floridaliquorlicensemarket.com/resources/florida-liquor-license-types",
   },
   openGraph: {
-    title: "What Is a Florida Liquor License? Types, Uses and Requirements",
+    title: "Florida Liquor License Types | 2COP vs. 4COP, 3PS & SRX",
     description:
-      "Learn what a Florida liquor license authorizes and compare common 4COP, 3PS, 2COP, 2APS and SRX license types.",
+      "Which Florida license fits your business? Compare beer and wine, full liquor and package sales for restaurants, bars and retail stores.",
     type: "article",
     url: "https://www.floridaliquorlicensemarket.com/resources/florida-liquor-license-types",
   },

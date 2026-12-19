@@ -8,16 +8,16 @@ import "../forms/abt-forms.css";
 const canonicalUrl = "https://www.floridaliquorlicensemarket.com/resources/application-center";
 
 export const metadata: Metadata = {
-  title: "Florida Alcohol License Application Center | FLLM",
+  title: "Florida Liquor License Application | DBPR & ABT Forms",
   description:
-    "Find the correct Florida alcohol-license application, complete the current official DBPR/ABT form, and generate an FLLM Application Preparation Packet.",
+    "Choose the right ABT application for a new Florida liquor license or ownership transfer. Complete the form and prepare your application packet with FLLM.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "Florida Alcohol License Application Center",
-    description: "Find the correct official ABT form and prepare a professional FLLM application packet.",
+    title: "Florida Liquor License Application | DBPR & ABT Forms",
+    description: "Choose the right ABT application for a new Florida liquor license or ownership transfer. Complete the form and prepare your application packet with FLLM.",
     siteName: "Florida Liquor License Market",
   },
 };
