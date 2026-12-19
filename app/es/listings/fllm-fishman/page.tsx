@@ -24,7 +24,7 @@ import "@/app/listings/third-party-business-listing-standard.css";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   "title": "Restaurante japonés en Boca Ratón + Licencia 2COP de cerveza y vino | Vista previa para la corredora",
-  "description": "Vista previa para aprobación de Hanna Fishman. Restaurante de sushi, sashimi y rollos especiales con 52 asientos interiores, terraza y cocina profesional equipada en Boca Ratón.",
+  "description": "Vista previa para aprobación de Hanna Fishman. Restaurante de sushi atendido por sus propietarios, con 52 asientos interiores, terraza y cocina profesional equipada. El precio de $170,000 incluye equipos e inventario.",
   "robots": {
     "index": false,
     "follow": false
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   "openGraph": {
     "title": "Restaurante japonés en Boca Ratón + Licencia 2COP de cerveza y vino | Vista previa para la corredora",
-    "description": "Vista previa para aprobación de Hanna Fishman. Restaurante de sushi, sashimi y rollos especiales con 52 asientos interiores, terraza y cocina profesional equipada en Boca Ratón.",
+    "description": "Vista previa para aprobación de Hanna Fishman. Restaurante de sushi atendido por sus propietarios, con 52 asientos interiores, terraza y cocina profesional equipada. El precio de $170,000 incluye equipos e inventario.",
     "url": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-fishman",
     "images": [
       "https://vrbocaraton.com/wp-content/uploads/sites/18/2026/05/IMG_1089-1-wpcf_280x372.jpg"
@@ -71,7 +71,7 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "singleExternalLinks": true,
   "businessLabel": "Restaurante japonés en Boca Ratón",
   "businessLabelLinkUrl": "https://www.businessbroker.net/business-for-sale/japanese-sushi-restaurant-boca-raton-florida/1020596.aspx",
-  "heroSummary": "Restaurante de sushi, sashimi y rollos especiales con 52 asientos interiores, terraza y cocina profesional equipada en Boca Ratón.",
+  "heroSummary": "Restaurante de sushi atendido por sus propietarios, con 52 asientos interiores, terraza y cocina profesional equipada. El precio de $170,000 incluye equipos e inventario.",
   "broker": {
     "name": "Hanna Fishman",
     "brokerage": "VR Business Brokers · Boca Raton",
@@ -82,55 +82,84 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
     "photo": "https://vrbocaraton.com/wp-content/uploads/sites/18/2026/05/IMG_1089-1-wpcf_280x372.jpg",
     "credential": "Intermediaria de negocios"
   },
-  "additionalSellerIntro": "Este local en un centro comercial de Boca Ratón lleva casi dos décadas dedicado a la cocina japonesa. El negocio cuenta con seis empleados, servicio en el salón y en la terraza, y entregas por Uber Eats y DoorDash.",
-  "packageIncludes": "La venta de activos incluye mobiliario, instalaciones, equipos e inventario. La cocina cuenta con campana industrial y trampa de grasa. Solicite a Hanna la lista de equipos y las condiciones de cesión del contrato de alquiler.",
+  "additionalSellerIntro": "Este local en un centro comercial de Boca Ratón alberga un restaurante japonés desde 2006. Los actuales propietarios asumieron la operación en 2026. El equipo de seis personas sirve sushi, sashimi y rollos especiales en el salón y la terraza. También se ofrecen pedidos para recoger y entregas por Uber Eats y DoorDash.",
+  "packageIncludes": "Los activos suman $230,500, con $193,000 en mobiliario, instalaciones y equipos, $30,000 en mejoras del local y $7,500 en inventario. El precio de venta incluye las tres partidas. Son valores estimados del anuncio y no constituyen una tasación independiente. La venta excluye el inmueble.",
   "businessMetrics": [
     {
-      "label": "Asientos interiores",
-      "value": "52"
+      "label": "Pago inicial",
+      "value": "$170,000",
+      "description": "El pago inicial anunciado equivale al precio total. No se anuncia financiación del vendedor."
     },
     {
-      "label": "Superficie",
-      "value": "1,492 pies²"
+      "label": "Total de activos",
+      "value": "$230,500",
+      "description": "Incluye las tres partidas que se detallan a continuación."
+    },
+    {
+      "label": "Mobiliario y equipos",
+      "value": "$193,000",
+      "description": "La venta incluye mobiliario, instalaciones y equipos."
+    },
+    {
+      "label": "Mejoras del local",
+      "value": "$30,000",
+      "description": "Confirme qué mejoras permanentes se transfieren según el contrato."
+    },
+    {
+      "label": "Inventario incluido",
+      "value": "$7,500",
+      "description": "Verifique el inventario al cierre."
     },
     {
       "label": "Alquiler mensual",
-      "value": "$5,933.60"
+      "value": "$5,933.60",
+      "description": "Pago mensual total del local."
     },
     {
       "label": "Fin del contrato",
       "value": "30 abr 2031"
     },
     {
-      "label": "Empleados",
-      "value": "6"
+      "label": "Superficie",
+      "value": "1,492 pies²"
     },
     {
-      "label": "Año de apertura",
+      "label": "Asientos interiores",
+      "value": "52",
+      "description": "Los asientos de la terraza son adicionales."
+    },
+    {
+      "label": "Equipo",
+      "value": "6 personas",
+      "description": "Incluye a los propietarios que trabajan en el negocio. Consulte con Hanna cómo se cubrirán los turnos de cocina tras la venta."
+    },
+    {
+      "label": "Cocina japonesa desde",
       "value": "2006"
     },
     {
-      "label": "Inventario incluido",
-      "value": "$7,500"
+      "label": "Propietarios actuales desde",
+      "value": "2026"
     },
     {
-      "label": "Mejoras del local",
-      "value": "$30,000"
+      "label": "Días de apertura",
+      "value": "6 días/semana"
     },
     {
-      "label": "Mobiliario y equipos",
-      "value": "Incluidos"
+      "label": "Capacitación incluida",
+      "value": "2 semanas"
     }
   ],
   "opportunitiesHeading": "Puntos destacados de la oferta",
   "opportunities": [
-    "Mantenga el menú de sushi o estudie otro concepto, sujeto al contrato de alquiler, los permisos y las obras necesarias.",
-    "Compare las ventas en el local y a domicilio para evaluar el efecto de las comisiones de reparto en los márgenes.",
-    "La persona propietaria dirige el restaurante y vende por mudanza."
+    "La cocina cuenta con campana industrial y trampa de grasa, dos elementos importantes para acondicionar un restaurante.",
+    "Abre de domingo a martes y los jueves de 11:30 a 21:30, y los viernes y sábados de 11:30 a 22:00. Cierra los miércoles.",
+    "El contrato de alquiler vence el 30 de abril de 2031. Consulte con Hanna las condiciones de cesión y renovación antes de presentar una oferta.",
+    "Los propietarios venden por mudanza. Pregunte a Hanna qué tareas realizan en la cocina y qué turnos tendría que cubrir el comprador."
   ],
-  "transitionText": "La parte vendedora ofrece dos semanas de apoyo durante la transición sin costo adicional.",
-  "confidentialityText": "Comuníquese con Hanna Fishman para firmar un acuerdo de confidencialidad antes de solicitar el nombre del restaurante, los estados financieros o una visita.",
-  "sourceDisclosure": "Referencia BBF-1256-47526. Confirme los activos, el inventario y las condiciones del alquiler antes del cierre.",
+  "transitionText": "Los vendedores ofrecen dos semanas de capacitación sin costo adicional.",
+  "confidentialityText": "Utilice el enlace anterior para firmar el acuerdo de confidencialidad y solicitar información. Coordine todas las visitas con Hanna Fishman.",
+  "sourceDisclosure": "BBF-1256-47526 · Verifique la lista de equipos, el inventario y la titularidad de las mejoras permanentes antes del cierre.",
   "countyContext": "Boca Ratón se encuentra al sur del condado de Palm Beach, entre Delray Beach y el límite con Broward. Para evaluar este local, compare la demanda al mediodía entre semana con los pedidos nocturnos y de fin de semana."
 };
 
