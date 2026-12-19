@@ -51,6 +51,7 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   sellerDirect?: boolean;
   approvalPreview?: boolean;
   previewLicenseNote?: string;
+  ndaHref?: string;
   brokerBeerWinePreview?: boolean;
   directQuotaPreview?: boolean;
   showPreviewFinancingCalculator?: boolean;
@@ -212,6 +213,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
 }) {
   const isSpanish = config.locale === "es";
   const tr = (english: string, spanish: string) => isSpanish ? spanish : english;
+  const ndaLink = config.ndaHref ? <a href={config.ndaHref} style={{display:"inline-block",color:"#6de4f7",fontWeight:750,textDecoration:"underline",textUnderlineOffset:4,padding:"10px 0",fontSize:16}}>{tr("Review & Sign NDA →","Revisar y firmar el acuerdo de confidencialidad →")}</a> : null;
   const statusLabel = config.approvalPreview
     ? config.sellerDirect
       ? tr("Seller review preview", "Vista previa para revisión de la vendedora")
@@ -493,6 +495,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   : <>{tr("View", "Ver mercado de licencias de")} {countyShort}</>}
               </Link>
             </div>
+            {ndaLink}
           </div>
 
           <div
@@ -1156,6 +1159,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   ))}
                 </ul>
                 {config.transitionText ? <p>{config.transitionText}</p> : null}
+                {ndaLink}
                 <p className="package-confidential">
                   <strong>{tr("Confidentiality:", "Confidencialidad:")}</strong>{" "}
                   {config.confidentialityText}
@@ -1301,6 +1305,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 >
                   {config.sellerDirect ? tr("View Original Seller Advertisement →", "Ver el anuncio original de la vendedora →") : tr("Visit Listing Broker Website →", "Visitar el sitio web del corredor →")}
                 </a>
+                {ndaLink}
                 {!config.sellerDirect && config.singleExternalLinks ? (
                   <a
                     className="marketplace-listing-text-link"

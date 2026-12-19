@@ -66,6 +66,7 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "licenseClass": "2cop",
   "approvalPreview": true,
   "brokerBeerWinePreview": true,
+  "ndaHref": "/listings/fllm-fishman/nda?lang=es",
   "showPreviewFinancingCalculator": true,
   "singleExternalLinks": true,
   "businessLabel": "Restaurante japonés en Boca Ratón",
