@@ -1,3 +1,4 @@
+import {brokerText} from "@/lib/broker-listing-languages";
 import Link from "next/link";
 import { countyListingDescription } from "@/lib/county-listing-descriptions";
 
@@ -32,8 +33,8 @@ type SbaFinancingDisclosure = {
 export type FeaturedThirdPartyBusinessListingConfig = {
   listingReference: string;
   canonicalPath: string;
-  locale?: "en" | "es";
-  languageAlternates?: { en: string; es: string };
+  locale?: "en" | "es" | "ja" | "zh";
+  languageAlternates?: { en: string; es: string; ja?:string; zh?:string };
   county: string;
   countyHref: string;
   countyValueHref: string;
@@ -212,7 +213,10 @@ export default function FeaturedThirdPartyBusinessListingPage({
   config: FeaturedThirdPartyBusinessListingConfig;
 }) {
   const isSpanish = config.locale === "es";
-  const tr = (english: string, spanish: string) => isSpanish ? spanish : english;
+  const tr = (english: string, spanish: string) => brokerText(config.locale,english,spanish);
+  const east = config.locale==="ja" || config.locale==="zh";
+  const local = (ja:string,zh:string)=>config.locale==="ja"?ja:zh;
+  const countyLabel = east ? local("パームビーチ郡","棕榈滩县") : config.county;
   const ndaLink = config.ndaHref ? <a href={config.ndaHref} style={{display:"inline-block",color:"#6de4f7",fontWeight:750,textDecoration:"underline",textUnderlineOffset:4,padding:"10px 0",fontSize:16}}>{tr("Review & Sign NDA →","Revisar y firmar el acuerdo de confidencialidad →")}</a> : null;
   const statusLabel = config.approvalPreview
     ? config.sellerDirect
@@ -315,7 +319,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
       data-listing-template={isSfsListing ? "fllm-4cop-sfs-business-listing-v1" : undefined}
       data-seller-direct={config.sellerDirect ? "true" : undefined}
       data-approval-preview={config.approvalPreview ? "true" : undefined}
-      lang={isSpanish ? "es" : "en"}
+      lang={config.locale==="zh"?"zh-Hans":config.locale||"en"}
     >
       {featuredImageStructuredData.length ? (
         <script
@@ -363,7 +367,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 {is2copListing ? tr("Businesses With 2COP Beer & Wine Licenses", "Negocios con licencias 2COP de cerveza y vino") : isSfsListing ? tr("Businesses With 4COP SFS / SRX Licenses", "Negocios con licencias 4COP SFS / SRX") : tr("Businesses With Quota Licenses", "Negocios con licencias de cupo")}
               </Link>
               <span>›</span>
-              <Link href={config.countyHref}>{config.county}</Link>
+              <Link href={config.countyHref}>{countyLabel}</Link>
               <span>›</span>
               <strong>{config.listingReference}</strong>
             </div>
@@ -394,14 +398,16 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   : tr("Featured Listing", "Anuncio destacado")}
               </span>
               {config.languageAlternates ? (
-                <nav className="featured-business-language-switch" aria-label={tr("Listing language", "Idioma del anuncio")}>
+                <nav className="featured-business-language-switch" style={config.languageAlternates.ja?{maxWidth:"100%",width:"auto",flexWrap:"wrap",height:"auto",whiteSpace:"nowrap",fontSize:12}:undefined} aria-label={tr("Listing language", "Idioma del anuncio")}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" />
                     <path d="M3 12h18M12 3c3 3.1 4.2 6.1 4.2 9S15 17.9 12 21M12 3C9 6.1 7.8 9.1 7.8 12S9 17.9 12 21" />
                   </svg>
-                  {isSpanish ? <Link href={config.languageAlternates.en}>EN</Link> : <span aria-current="page">EN</span>}
+                  {isSpanish || east ? <Link href={config.languageAlternates.en}>EN</Link> : <span aria-current="page">EN</span>}
                   <span className="featured-business-language-divider">|</span>
                   {isSpanish ? <span aria-current="page">ES</span> : <Link href={config.languageAlternates.es}>ES</Link>}
+                  {config.languageAlternates.ja && <><span aria-hidden="true">|</span>{config.locale==="ja"?<span aria-current="page">日本語</span>:<Link lang="ja" href={config.languageAlternates.ja}>日本語</Link>}</>}
+                  {config.languageAlternates.zh && <><span aria-hidden="true">|</span>{config.locale==="zh"?<span aria-current="page">简体中文</span>:<Link lang="zh-Hans" href={config.languageAlternates.zh}>简体中文</Link>}</>}
                 </nav>
               ) : null}
             </div>
@@ -410,7 +416,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </span>
             <h1>
               <span className="marketplace-listing-title-line">
-                {config.county}
+                {countyLabel}
               </span>
               <span className="marketplace-listing-title-line marketplace-listing-title-type">
                 {config.businessLabel}
@@ -427,7 +433,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 ) : isSpanish ? (
                   <>+ Licencia de cupo <span className="marketplace-license-series">{shortLicenseType.replace(" Quota", "")}</span></>
                 ) : (
-                  <>+ <span className="marketplace-license-series">{shortLicenseType.replace(" Quota", "")}</span>{" "}{is2copListing ? "Beer & Wine License" : isSfsListing ? "Full-Liquor License" : "Quota License"}</>
+                  <>+ <span className="marketplace-license-series">{shortLicenseType.replace(" Quota", "")}</span>{" "}{is2copListing ? tr("Beer & Wine License","Licencia de cerveza y vino") : isSfsListing ? "Full-Liquor License" : "Quota License"}</>
                 )}
               </span>
             </h1>
@@ -470,7 +476,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
               <span className="marketplace-listing-hero-reference">
                 {tr("Listing", "Anuncio")} {config.listingReference}
               </span>
-              {!config.approvalPreview ? <ListingViewCount listingRef={config.listingReference} locale={config.locale} /> : null}
+              {!config.approvalPreview ? <ListingViewCount listingRef={config.listingReference} locale={isSpanish?"es":"en"} /> : null}
               <span className="marketplace-listing-broker-badge">
                 {config.sellerDirect ? tr("Seller Direct · Business Sale", "Venta directa · Venta de negocio") : tr("Featured · Third-Party Broker", "Destacado · Corredor externo")}
               </span>
@@ -503,7 +509,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             aria-label={`${config.county} map`}
           >
             <FloridaCountyMap county={config.county} enlarged />
-            <strong>{config.county}</strong>
+            <strong>{countyLabel}</strong>
             <span>{config.countyCities}</span>
           </div>
         </div>
@@ -523,7 +529,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                       <span className="marketplace-license-series">
                         {shortLicenseType.replace(" Quota", "")}
                       </span>{" "}
-                      {is2copListing ? tr("Beer & Wine License", "Licencia de cerveza y vino") : isSfsListing ? tr("Full-Liquor License", "Licencia completa de bebidas alcohólicas") : tr("Quota", "Cupo")} {tr("in", "en")} {config.county}
+                      {is2copListing ? tr("Beer & Wine License", "Licencia de cerveza y vino") : isSfsListing ? tr("Full-Liquor License", "Licencia completa de bebidas alcohólicas") : tr("Quota", "Cupo")} {tr("in", "en")} {countyLabel}
                     </>
                   )}
                 </h2>
@@ -936,7 +942,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   ) : (
                     config.businessLabel
                   )}
-                  . {is2copListing ? tr("License status and any ownership-change requirements must be verified with DBPR; the license is not priced as a separate quota asset.", "El estado de la licencia y cualquier requisito de cambio de titularidad deben verificarse con el DBPR; la licencia no tiene un precio separado como activo de cupo.") : isSfsListing
+                  {east?"。":". "} {is2copListing ? tr("License status and any ownership-change requirements must be verified with DBPR; the license is not priced as a separate quota asset.", "El estado de la licencia y cualquier requisito de cambio de titularidad deben verificarse con el DBPR; la licencia no tiene un precio separado como activo de cupo.") : isSfsListing
                     ? tr("It is not an independently transferable quota license.", "No es una licencia de cupo transferible de forma independiente.")
                     : isQuotaLeaseOnly
                       ? tr("The 4COP Quota license itself is not being offered for sale; it is available via lease.", "La licencia 4COP de cupo no se ofrece a la venta; está disponible mediante arrendamiento.")
@@ -963,7 +969,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   series through a DBPR-approved change of license series,
                   subject to applicable premises, zoning, applicant, and
                   regulatory requirements.
-                </p> : is2copListing ? <p>{isSpanish ? <>La <Link href="/license-types/2cop-beer-wine">licencia 2COP de cerveza y vino</Link> de Florida es una serie sin cupo para cerveza y vino. No autoriza bebidas destiladas. Confirme el registro de la licencia, el local autorizado, los requisitos del comprador y los requisitos de la transacción con el DBPR.</> : <>Florida&apos;s <Link href="/license-types/2cop-beer-wine">2COP beer-and-wine license</Link> is a non-quota series for beer and wine privileges. It does not authorize spirits. Confirm the license record, licensed premises, buyer qualifications, and transaction requirements with DBPR.</>}</p> : <p>
+                </p> : is2copListing ? <p>{east ? <><Link href="/license-types/2cop-beer-wine">{tr("2COP Beer & Wine","")}</Link>{local("はフロリダ州の割当制対象外の免許です。蒸留酒は扱えません。免許記録、認可店舗、買主資格と手続きはDBPRにご確認ください。","是佛罗里达州的非配额许可证，不允许销售烈酒。请向 DBPR 核实许可记录、核准场所、买方资格及交易要求。")}</> : isSpanish ? <>La <Link href="/license-types/2cop-beer-wine">licencia 2COP de cerveza y vino</Link> de Florida es una serie sin cupo para cerveza y vino. No autoriza bebidas destiladas. Confirme el registro de la licencia, el local autorizado, los requisitos del comprador y los requisitos de la transacción con el DBPR.</> : <>Florida&apos;s <Link href="/license-types/2cop-beer-wine">2COP beer-and-wine license</Link> is a non-quota series for beer and wine privileges. It does not authorize spirits. Confirm the license record, licensed premises, buyer qualifications, and transaction requirements with DBPR.</>}</p> : <p>
                   {isSpanish ? (<>Una licencia completa de bebidas alcohólicas <Link className="featured-business-sfs-classification" href="/license-types/4cop-sfs-restaurant">4COP SFS / SRX</Link> se emite para un restaurante que cumple los requisitos y permanece vinculada a la operación de servicio de alimentos que cumple los requisitos, el local aprobado, la aprobación de cambios de propiedad o entidad y el cumplimiento continuo de los requisitos aplicables del DBPR, incluida la prueba de ventas de alimentos y bebidas no alcohólicas.</>) : (<>A <Link className="featured-business-sfs-classification" href="/license-types/4cop-sfs-restaurant">4COP SFS / SRX</Link> full-liquor license is issued to a qualifying restaurant and remains dependent on the qualifying food-service operation, approved premises, ownership or entity-change approval, and continuing compliance with applicable DBPR requirements, including the food-and-nonalcoholic-beverage sales test.</>)}
                 </p>}
 
@@ -1040,7 +1046,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                           {config.packagePrice}
                         </a>
                       )}
-                      . {config.packageIncludes}
+                      {east?"。":". "} {config.packageIncludes}
                     </>
                   ) : (
                     <>
@@ -1066,7 +1072,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                           {config.packagePricePhrase ?? tr("business and license package is", "paquete de negocio y licencia es")} {config.packagePrice}
                         </a>
                       )}
-                      . {config.packageIncludes}
+                      {east?"。":". "} {config.packageIncludes}
                     </>
                   )}
                 </p>
@@ -1113,11 +1119,11 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 >
                   {standardizedBusinessMetrics.map((metric, index) => {
                     const tooltipId = `${config.listingReference.toLowerCase()}-metric-${index}`;
-                    const tooltipDescription = businessMetricTooltipDescription(metric, isSpanish);
+                    const tooltipDescription = east ? (index===0?local("経費を差し引く前の売上総額です。","扣除经营开支前的销售总额。"):index===1?local("SDEはオーナー1人分の報酬や一時費用などを調整した利益の目安です。","SDE 为调整一名业主的薪酬及一次性支出等项目后的收益估算。"):metric.description) : businessMetricTooltipDescription(metric, isSpanish);
                     const metricContent = (
                       <>
-                        <span>{metric.label}</span>
-                        <strong>{metric.value}</strong>
+                        <span>{east && index<2 ? index===0?local("総売上高","营业总收入"):local("事業主利益（SDE）","卖方可支配收益（SDE）"):metric.label}</span>
+                        <strong>{east && index<2 ? local("非公開","未披露"):metric.value}</strong>
                         {tooltipDescription ? (
                           <span
                             id={tooltipId}
@@ -1172,8 +1178,8 @@ export default function FeaturedThirdPartyBusinessListingPage({
               </section>
 
               <section className="marketplace-listing-section">
-                <h2>{isSpanish ? `Contexto del mercado del ${config.county}` : `${config.county} Market Context`}</h2>
-                {!isSpanish ? <p>{countyListingDescription(config.county)}</p> : null}
+                <h2>{east? local("パームビーチ郡の市場","棕榈滩县市场概况") : isSpanish ? `Contexto del mercado del ${config.county}` : `${config.county} Market Context`}</h2>
+                {!isSpanish && !east ? <p>{countyListingDescription(config.county)}</p> : null}
                 <p>{config.countyContext}</p>
                 {config.countyPopulation ? (
                   <p>

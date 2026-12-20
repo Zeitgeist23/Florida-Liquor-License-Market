@@ -33,7 +33,9 @@ export const metadata: Metadata = {
     "canonical": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-fishman",
     "languages": {
       "en": "https://www.floridaliquorlicensemarket.com/listings/fllm-fishman",
-      "es": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-fishman"
+      "es": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-fishman",
+      "ja": "https://www.floridaliquorlicensemarket.com/listings/fllm-fishman/ja",
+      "zh-Hans": "https://www.floridaliquorlicensemarket.com/listings/fllm-fishman/zh"
     }
   },
   "openGraph": {
@@ -52,7 +54,9 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "locale": "es",
   "languageAlternates": {
     "en": "/listings/fllm-fishman",
-    "es": "/es/listings/fllm-fishman"
+    "es": "/es/listings/fllm-fishman",
+    "ja": "/listings/fllm-fishman/ja",
+    "zh": "/listings/fllm-fishman/zh"
   },
   "county": "Palm Beach County",
   "countyHref": "/counties/palm-beach",

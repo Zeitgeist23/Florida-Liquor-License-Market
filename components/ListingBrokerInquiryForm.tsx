@@ -1,4 +1,6 @@
 "use client";
+import {brokerText} from "@/lib/broker-listing-languages";
+
 
 import { FormEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -53,15 +55,14 @@ export function ListingSidebarLoanCalculator({
   initialPurchasePrice: number;
   initialDownPayment: number;
   mode: "license" | "sba-business";
-  locale?: "en" | "es";
+  locale?: "en" | "es" | "ja" | "zh";
 }) {
   const [purchasePriceInput, setPurchasePriceInput] = useState(String(initialPurchasePrice));
   const [downPaymentInput, setDownPaymentInput] = useState(String(initialDownPayment));
   const [annualRateInput, setAnnualRateInput] = useState("10");
   const [termYears, setTermYears] = useState(10);
   const isSbaBusiness = mode === "sba-business";
-  const isSpanish = locale === "es";
-  const tr = (english: string, spanish: string) => isSpanish ? spanish : english;
+  const tr = (english: string, spanish: string) => brokerText(locale,english,spanish);
 
   const purchasePrice = Math.max(0, Number(purchasePriceInput) || 0);
   const downPayment = Math.max(0, Number(downPaymentInput) || 0);
@@ -228,7 +229,7 @@ type Props = {
   financingCalculatorMode?: "license" | "sba-business";
   financingPurchasePrice?: number;
   financingDownPayment?: number;
-  locale?: "en" | "es";
+  locale?: "en" | "es" | "ja" | "zh";
   previewCaptureOnly?: boolean;
   directBrokerEmail?: string;
   inquiryTypeOverride?: string;
@@ -257,8 +258,7 @@ export default function ListingBrokerInquiryForm({
   const [emailRequested, setEmailRequested] = useState(false);
   const [calculatorTarget, setCalculatorTarget] = useState<HTMLElement | null>(null);
   const isSeller = recipientKind === "seller";
-  const isSpanish = locale === "es";
-  const tr = (english: string, spanish: string) => isSpanish ? spanish : english;
+  const tr = (english: string, spanish: string) => brokerText(locale,english,spanish);
 
   useEffect(() => {
     if (!showFinancingCalculator || financingPurchasePrice <= 0) return;
@@ -402,7 +402,7 @@ export default function ListingBrokerInquiryForm({
           </label>
           <label>
             <span>{tr("Email", "Correo electrónico")}</span>
-            <input name="email" type="email" placeholder="Email" autoComplete="email" required />
+            <input name="email" type="email" placeholder={tr("Email","Correo electrónico")} autoComplete="email" required />
           </label>
         </div>
         <label>

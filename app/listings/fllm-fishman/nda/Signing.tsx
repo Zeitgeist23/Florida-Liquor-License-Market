@@ -1,9 +1,11 @@
 "use client";
+import {brokerText} from "@/lib/broker-listing-languages";
+
 import {useEffect,useState,useRef,type FormEvent} from "react";
 import {fields,ref,recipient,version,clauses,capacity,intro,notice,readBuyer} from "@/lib/fishman-nda";
 import "./nda.css";
-export default function Signing({es}:{es:boolean}){
- const t=(a:string,b:string)=>es?b:a;
+export default function Signing({lang}:{lang:"es"|"en"|"ja"|"zh"}){
+ const t=(a:string,b:string)=>brokerText(lang,a,b);
  const [review,setReview]=useState<{proof:string;ts:number;url:string}|null>(null);
  const [receipt,setReceipt]=useState("");
  const [busy,setBusy]=useState(false);
@@ -38,8 +40,8 @@ export default function Signing({es}:{es:boolean}){
     setError(review?t("Delivery could not be confirmed. Contact Hanna before trying again.","No se pudo confirmar el envío. Consulte a Hanna antes de volver a intentarlo."):t("Cannot load your review. Try again or contact Hanna.","No se pudo generar el documento. Inténtelo de nuevo o contacte a Hanna."));
   }finally{setBusy(false);lock.current=false}
  }
- return <main className="fn" lang={es?"es":"en"}><div className="fnwrap">
- <div className="fnbar"><a href={(es?"/es":"")+"/listings/fllm-fishman"}>← {t("Back to listing","Volver al anuncio")}</a><span>FLLM · {ref}</span></div>
+ return <main className="fn" lang={lang==="zh"?"zh-Hans":lang}><div className="fnwrap">
+ <div className="fnbar"><a href={(lang==="es"?"/es":"")+"/listings/fllm-fishman"+(lang==="ja"||lang==="zh"?"/"+lang:"")}>← {t("Back to listing","Volver al anuncio")}</a><span>FLLM · {ref}</span></div>
  <h1>{t("Review & sign the NDA","Revisar y firmar el acuerdo de confidencialidad")}</h1>
  <p>Hanna Fishman · VR Business Brokers · Boca Raton<br/><a href={"mailto:"+recipient}>{recipient}</a></p>
  {receipt&&review?<section ref={section} tabIndex={-1}><h2>{t("Submitted for broker review","Enviado para revisión de la corredora")}</h2>
