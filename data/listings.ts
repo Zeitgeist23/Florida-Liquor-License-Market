@@ -231,8 +231,8 @@ export const listings: Listing[] = [
   {
     county: "Escambia County",
     type: "4COP Quota",
-    price: 575000,
-    priceLabel: "$575,000",
+    price: 525000,
+    priceLabel: "$525,000",
     sourceRef: "FLLM-022",
     sourceName: "BizBuySell",
     sourceUrl:

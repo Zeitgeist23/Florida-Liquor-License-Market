@@ -91,23 +91,18 @@ function listingToRow(listing: Listing) {
   };
 }
 
-async function refreshExistingRow(row: ExistingListingRow, listing: Listing): Promise<void> {
+async function refreshExistingRow(row: ExistingListingRow): Promise<void> {
   const now = new Date().toISOString();
   const update: Record<string, unknown> = {
-    status: "available",
+
     last_seen_at: now,
     updated_at: now
   };
 
-  // A short search result can omit a price. Never replace a known price with
-  // "undisclosed", but do apply a newly observed numeric asking price.
-  if (listing.price !== null) {
-    update.price = listing.price;
-    update.price_label = listing.priceLabel;
-  }
+  // Discovery snippets cannot reprice or reactivate existing inventory.
 
   const response = await fetch(
-    `${process.env.SUPABASE_URL}/rest/v1/listings?id=eq.${row.id}`,
+    `${process.env.SUPABASE_URL}/rest/v1/listings?id=eq.${row.id}&status=eq.available&inventory_class=eq.market&publication_hold=eq.false`,
     {
       method: "PATCH",
       headers: headers({ Prefer: "return=minimal" }),
@@ -168,8 +163,8 @@ export async function publishDiscoveredListings(input: Listing[]): Promise<Disco
   const accepted = new Map<string, Listing>();
   const refreshes = new Map<number, { row: ExistingListingRow; listing: Listing }>();
   let refreshedExisting = 0;
-  let priceUpdated = 0;
-  let statusUpdated = 0;
+  const priceUpdated = 0;
+  const statusUpdated = 0;
   const skippedExisting = 0;
   let skippedDuplicateCandidate = 0;
 
@@ -182,10 +177,7 @@ export async function publishDiscoveredListings(input: Listing[]): Promise<Disco
       if (!refreshes.has(existing.id)) {
         refreshes.set(existing.id, { row: existing, listing });
         refreshedExisting += 1;
-        if (listing.price !== null && (existing.price !== listing.price || existing.price_label !== listing.priceLabel)) {
-          priceUpdated += 1;
-        }
-        if (existing.status !== "available") statusUpdated += 1;
+
       } else {
         skippedDuplicateCandidate += 1;
       }
@@ -204,7 +196,7 @@ export async function publishDiscoveredListings(input: Listing[]): Promise<Disco
     accepted.set(key, listing);
   }
 
-  await Promise.all(Array.from(refreshes.values()).map(({ row, listing }) => refreshExistingRow(row, listing)));
+  await Promise.all(Array.from(refreshes.values()).map(({ row }) => refreshExistingRow(row)));
 
   const listings = Array.from(accepted.values());
   if (listings.length === 0) {

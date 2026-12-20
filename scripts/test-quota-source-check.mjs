@@ -15,4 +15,12 @@ assert.equal(test("Access denied","").state,"blocked");
 assert.equal(test(d,"Price upon request").state,"price removed");
 assert.equal(test(d,"Financing $200,000").state,"price unverified");
 assert.equal(adId("/asset-sales/foo/BW1234567/"),"1234567");
-console.log("12 checks passed");
+const ask="Asking price: $699,000 Ad#:2518985";
+assert.equal(test(d,ask).verified,true);
+for(const sample of [ask+" Pending",ask+" Ad#:1234567",ask+" $705,000",ask+" $199K","Asking price: $699,000","Asking price: $699,000.50 Ad#:2518985"])
+  assert.ok(!test(d,sample).verified);
+assert.ok(!test(d,ask,"Duval County different ad").verified);
+assert.ok(!test("Duval County 3PS quota",ask).verified);
+assert.ok(!inspectAd({...row,publication_hold:true},"<h1>"+d+"</h1>"+ask).verified);
+assert.ok(inspectAd({...row,source_url:"https://www.bizquest.com/asset-sales/foo/BW2518985/"},"<h1>"+d+"</h1>Asking Price: $699,000 Listing ID: 2518985").verified);
+console.log("23 checks passed");

@@ -131,17 +131,14 @@ async function updateListing(row: RefreshListingRow, content: string): Promise<{
       isConfidentlyUnavailable(primary)) {
     throw new Error("Source requires identity or availability review");
   }
-  const price = extractAskingPrice(primary);
+  // Extracted snippets lack a reliable ad ID. Leave pricing to detail checks.
   const nextStatus = row.status;
   const update: Record<string, unknown> = {
     last_seen_at: now,
     updated_at: now
   };
 
-  if (price !== null) {
-    update.price = price;
-    update.price_label = `$${price.toLocaleString("en-US")}`;
-  }
+
   if (nextStatus !== row.status) update.status = nextStatus;
 
   const response = await fetch(
@@ -159,7 +156,7 @@ async function updateListing(row: RefreshListingRow, content: string): Promise<{
   }
 
   return {
-    priceUpdated: price !== null && (row.price !== price || row.price_label !== update.price_label),
+    priceUpdated: false,
     statusUpdated: nextStatus !== row.status
   };
 }
