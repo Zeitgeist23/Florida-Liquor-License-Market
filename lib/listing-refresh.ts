@@ -5,6 +5,7 @@ import { extractLicensePrice } from "@/lib/florida-license-parser";
 
 type RefreshListingRow = {
   id: number;
+  county: string;
   price: number | null;
   price_label: string;
   source_url: string;
@@ -81,7 +82,10 @@ export function isConfidentlyUnavailable(content: string): boolean {
 
 async function loadRefreshBatch(): Promise<RefreshListingRow[]> {
   const url = new URL(`${process.env.SUPABASE_URL}/rest/v1/listings`);
-  url.searchParams.set("select", "id,price,price_label,source_url,status");
+  url.searchParams.set("select", "id,county,price,price_label,source_url,status");
+  url.searchParams.set("inventory_class","eq.market");
+  url.searchParams.set("publication_hold","eq.false");
+  url.searchParams.set("status","eq.available");
   url.searchParams.set("source_url", "not.is.null");
   url.searchParams.set("order", "last_seen_at.asc");
   url.searchParams.set("limit", String(batchSize()));
@@ -120,8 +124,15 @@ async function extractListings(apiKey: string, urls: string[]): Promise<TavilyEx
 
 async function updateListing(row: RefreshListingRow, content: string): Promise<{ priceUpdated: boolean; statusUpdated: boolean }> {
   const now = new Date().toISOString();
-  const price = extractAskingPrice(content);
-  const nextStatus = isConfidentlyUnavailable(content) ? "sold" : row.status;
+  const primary = content.split(/similar listings|related listings|you may also like/i)[0];
+  const normalized = (s:string) => s.toLowerCase().replace(/[^a-z0-9]/g,"");
+  if (!normalized(primary.slice(0,1600)).includes(normalized(row.county.replace(/ County$/i,""))) ||
+      /\/liquor-stores-for-sale\/|\/counties\/[^/]+\/types\//i.test(row.source_url) ||
+      isConfidentlyUnavailable(primary)) {
+    throw new Error("Source requires identity or availability review");
+  }
+  const price = extractAskingPrice(primary);
+  const nextStatus = row.status;
   const update: Record<string, unknown> = {
     last_seen_at: now,
     updated_at: now
@@ -134,7 +145,7 @@ async function updateListing(row: RefreshListingRow, content: string): Promise<{
   if (nextStatus !== row.status) update.status = nextStatus;
 
   const response = await fetch(
-    `${process.env.SUPABASE_URL}/rest/v1/listings?id=eq.${row.id}`,
+    `${process.env.SUPABASE_URL}/rest/v1/listings?id=eq.${row.id}&status=eq.available&inventory_class=eq.market&publication_hold=eq.false&source_url=eq.${encodeURIComponent(row.source_url)}`,
     {
       method: "PATCH",
       headers: headers({ Prefer: "return=minimal" }),
@@ -170,7 +181,7 @@ export async function refreshKnownListings(apiKey: string): Promise<ListingRefre
       .map((item) => [sourceUrlKey(item.url), item.raw_content])
   );
 
-  const settled = await Promise.allSettled(rows.map((row) => {
+  const settled = await Promise.allSettled(rows.map(async (row) => {
     const content = contentByUrl.get(sourceUrlKey(row.source_url));
     if (!content) throw new Error(`No extracted content for ${row.source_url}`);
     return updateListing(row, content);

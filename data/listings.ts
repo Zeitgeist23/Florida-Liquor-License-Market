@@ -297,8 +297,8 @@ export const listings: Listing[] = [
   {
     county: "Duval County",
     type: "4COP Quota",
-    price: 659000,
-    priceLabel: "$659,000",
+    price: 699000,
+    priceLabel: "$699,000",
     sourceRef: "FLLM-028",
     sourceName: "BizBuySell",
     sourceUrl:

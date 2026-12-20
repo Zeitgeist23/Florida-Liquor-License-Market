@@ -1,0 +1,18 @@
+import {inspectAd,adId} from "../lib/quota-source-check.ts";
+import assert from "node:assert/strict";
+const row={id:33,source_ref:"FLLM-028",county:"Duval County",source_url:"https://www.bizbuysell.com/business-asset/test/2518985/",price:659000,license_type:"4COP Quota",publication_hold:false};
+const test=(t,b,prev)=>inspectAd(row,"<html><h1>"+t+"</h1><p>"+b+"</p></html>",prev);
+const d="Duval County 4COP quota liquor license";
+assert.equal(test(d,"Asking Price: $699,000 Ad#:2518985").observed,699000);
+assert.equal(test("ORANGE County$510,000 -4COP Quota License","Asking Price: $510,000").state,"county changed");
+assert.equal(test(d,"Presently no auctions found for your search.").state,"empty auction inventory");
+assert.equal(test(d,"Under contract","other").state,"unavailable or pending");
+assert.equal(test(d,"This listing has been sold").state,"unavailable or pending");
+assert.equal(test(d,"Asking price: $659,000 Similar listings: Sold").state,"match");
+assert.equal(test(d,"Asking price: $659,000","Duval County 3PS package store").state,"title changed");
+assert.equal(test(d,"Asking price: $659,000 Ad#:1234567").state,"ad ID changed");
+assert.equal(test("Access denied","").state,"blocked");
+assert.equal(test(d,"Price upon request").state,"price removed");
+assert.equal(test(d,"Financing $200,000").state,"price unverified");
+assert.equal(adId("/asset-sales/foo/BW1234567/"),"1234567");
+console.log("12 checks passed");
