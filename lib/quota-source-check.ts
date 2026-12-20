@@ -55,7 +55,7 @@ export function inspectAd(row: MarketAd, html: string, previous?: string) {
         tokens(main).includes(tokens(url.pathname.split("/").filter(Boolean).pop()!));
       const amounts = Array.from(main.matchAll(/\$\s*([\d,.]+)\s*([km])?\b/gi),
         m=>Number(m[1].replace(/,/g,""))*(!m[2]?1:m[2].toLowerCase()==="k"?1000:1000000));
-      const product = (s:string)=>s.toLowerCase().replace(/[\s-]/g,"").match(/4cop|3ps/g)||[];
+      const product = (s:string):string[]=>s.toLowerCase().replace(/[\s-]/g,"").match(/4cop|3ps/g)||[];
       const types = product(row.license_type);
       const verified = !changed && !row.publication_hold && !!row.price && url.protocol==="https:" &&
         !url.search && !url.port && !url.username && !url.password &&
