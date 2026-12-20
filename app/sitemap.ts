@@ -1,3 +1,4 @@
+import {ad,isPublished} from "@/lib/fishman-publication";
 import type { MetadataRoute } from "next";
 import { ABT_FORMS } from "@/data/abt-forms";
 import { countyValuationGuideHref, countyValuationGuideSlugs } from "@/data/county-valuation-guides";
@@ -205,5 +206,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...listingPages,
     ...restaurantCuisinePages,
     ...businessMarketRecordPages,
+    ...((await isPublished()) ? [ad.href, "/es"+ad.href, ad.href+"/ja", ad.href+"/zh"].map(path=>({url:siteUrl+path,lastModified})) : []),
   ];
 }

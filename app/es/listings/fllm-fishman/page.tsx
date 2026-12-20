@@ -1,3 +1,4 @@
+import {isPublished} from "@/lib/fishman-publication";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage from "@/components/FeaturedThirdPartyBusinessListingPage";
@@ -22,7 +23,7 @@ import "@/app/listings/[slug]/listing-detail.css";
 import "@/app/listings/third-party-business-listing-standard.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const preview: Metadata = {
   "title": "Restaurante japonés en Boca Ratón + Licencia 2COP de cerveza y vino | Vista previa para la corredora",
   "description": "Vista previa para aprobación de Hanna Fishman. Restaurante de sushi atendido por sus propietarios, con 52 asientos interiores, terraza y cocina profesional equipada. El precio de $170,000 incluye equipos e inventario.",
   "robots": {
@@ -167,6 +168,11 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "countyContext": "Boca Ratón se encuentra al sur del condado de Palm Beach, entre Delray Beach y el límite con Broward. Para evaluar este local, compare la demanda al mediodía entre semana con los pedidos nocturnos y de fin de semana."
 };
 
-export default function FishmanPreview() {
-  return <FeaturedThirdPartyBusinessListingPage config={config} />;
+export async function generateMetadata():Promise<Metadata>{
+  if(!await isPublished()) return preview;
+  const title="Restaurante japonés en Boca Ratón + Licencia 2COP de cerveza y vino | FLLM";
+  return {...preview,title,description:config.heroSummary,robots:{index:true,follow:true},openGraph:{...preview.openGraph,title,description:config.heroSummary}};
+}
+export default async function FishmanPreview() {
+  return <FeaturedThirdPartyBusinessListingPage config={{...config,approvalPreview:!(await isPublished())}} />;
 }

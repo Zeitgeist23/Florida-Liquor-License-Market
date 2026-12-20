@@ -1,3 +1,4 @@
+import {isPublished} from "@/lib/fishman-publication";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage from "@/components/FeaturedThirdPartyBusinessListingPage";
@@ -22,7 +23,7 @@ import "@/app/listings/[slug]/listing-detail.css";
 import "@/app/listings/third-party-business-listing-standard.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const preview: Metadata = {
   "title": "博卡拉顿日本料理店及 2COP 啤酒和葡萄酒许可证 | 经纪人预览",
   "description": "经纪人审核预览。业主自营的寿司店，设有52个室内座位、户外露台和设备齐全的商用厨房。17万美元的要价已包含设备和库存。",
   "robots": {
@@ -167,6 +168,11 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "countyContext": "博卡拉顿位于棕榈滩县南部，介于德尔雷比奇和布劳沃德县界之间。评估该店时，可比较工作日午餐客流与晚间、周末订单量。"
 };
 
-export default function FishmanPreview() {
-  return <FeaturedThirdPartyBusinessListingPage config={config} />;
+export async function generateMetadata():Promise<Metadata>{
+  if(!await isPublished()) return preview;
+  const title="博卡拉顿日本料理店及 2COP 啤酒和葡萄酒许可证 | FLLM";
+  return {...preview,title,description:config.heroSummary,robots:{index:true,follow:true},openGraph:{...preview.openGraph,title,description:config.heroSummary}};
+}
+export default async function FishmanPreview() {
+  return <FeaturedThirdPartyBusinessListingPage config={{...config,approvalPreview:!(await isPublished())}} />;
 }

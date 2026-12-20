@@ -1,3 +1,4 @@
+import {isPublished} from "@/lib/fishman-publication";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage from "@/components/FeaturedThirdPartyBusinessListingPage";
@@ -22,7 +23,7 @@ import "@/app/listings/[slug]/listing-detail.css";
 import "@/app/listings/third-party-business-listing-standard.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const preview: Metadata = {
   "title": "ボカラトンの日本料理店・2COPビール・ワイン免許付き｜確認用",
   "description": "仲介担当者確認用。オーナー経営の寿司店。店内52席に加え、テラス席と設備の整った業務用厨房があります。希望価格170,000米ドルには設備と在庫が含まれます。",
   "robots": {
@@ -167,6 +168,11 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "countyContext": "ボカラトンはパームビーチ郡南部のデルレイビーチとブロワード郡境の間にあります。この立地では、平日の昼の客数と夜間・週末の注文状況を比較すると参考になります。"
 };
 
-export default function FishmanPreview() {
-  return <FeaturedThirdPartyBusinessListingPage config={config} />;
+export async function generateMetadata():Promise<Metadata>{
+  if(!await isPublished()) return preview;
+  const title="ボカラトンの日本料理店・2COPビール・ワイン免許付き | FLLM";
+  return {...preview,title,description:config.heroSummary,robots:{index:true,follow:true},openGraph:{...preview.openGraph,title,description:config.heroSummary}};
+}
+export default async function FishmanPreview() {
+  return <FeaturedThirdPartyBusinessListingPage config={{...config,approvalPreview:!(await isPublished())}} />;
 }

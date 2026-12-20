@@ -1,3 +1,4 @@
+import {isPublished} from "@/lib/fishman-publication";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage from "@/components/FeaturedThirdPartyBusinessListingPage";
@@ -22,7 +23,7 @@ import "../[slug]/listing-detail.css";
 import "../third-party-business-listing-standard.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const preview: Metadata = {
   "title": "Boca Raton Japanese Restaurant + 2COP Beer & Wine License | Broker Preview",
   "description": "Broker approval preview for Hanna Fishman. Owner-operated sushi restaurant with 52 indoor seats, a dining patio and a fully equipped commercial kitchen. The $170,000 asking price includes equipment and inventory.",
   "robots": {
@@ -167,6 +168,11 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   "countyContext": "Boca Raton sits at the southern end of Palm Beach County, between Delray Beach and the Broward County line. For this location, compare weekday lunch traffic with evening and weekend orders."
 };
 
-export default function FishmanPreview() {
-  return <FeaturedThirdPartyBusinessListingPage config={config} />;
+export async function generateMetadata():Promise<Metadata>{
+  if(!await isPublished()) return preview;
+  const title="Boca Raton Japanese Restaurant + 2COP Beer & Wine License | FLLM";
+  return {...preview,title,description:config.heroSummary,robots:{index:true,follow:true},openGraph:{...preview.openGraph,title,description:config.heroSummary}};
+}
+export default async function FishmanPreview() {
+  return <FeaturedThirdPartyBusinessListingPage config={{...config,approvalPreview:!(await isPublished())}} />;
 }

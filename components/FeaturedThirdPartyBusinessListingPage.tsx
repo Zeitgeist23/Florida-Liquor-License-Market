@@ -225,7 +225,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
     : config.sellerDirect
       ? tr("Available / Seller confirmation required", "Disponible / Confirmación de la vendedora requerida")
       : tr("Available / Broker confirmation required", "Disponible / Confirmación del corredor requerida");
-  const statusCardLabel = config.approvalPreview ? tr("Preview", "Vista previa") : tr("Available", "Disponible");
+  const statusCardLabel = config.approvalPreview ? tr("Preview", "Vista previa") : east ? local("売出中","在售") : tr("Available", "Disponible");
   const inquiryHref = buildInquiryHref(config);
   const shortLicenseType =
     config.licenseType === "2COP Beer & Wine"
@@ -242,7 +242,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
   const directQuota = config.approvalPreview && config.directQuotaPreview && config.licenseType === "4COP Quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
-  const beerWinePreview = is2copListing && config.approvalPreview && config.brokerBeerWinePreview;
+  const beerWinePreview = is2copListing && config.brokerBeerWinePreview;
   const isNonQuotaBusiness = isSfsListing || is2copListing;
   const isQuotaLeaseOnly = Boolean(config.quotaLeaseOnly && config.licenseType === "4COP Quota");
   const isSeparateQuotaOffer = Boolean(
@@ -395,7 +395,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   ? config.sellerDirect
                     ? tr("Seller Review Preview", "Vista previa del vendedor")
                     : tr("Broker Review Preview", "Vista previa del corredor")
-                  : tr("Featured Listing", "Anuncio destacado")}
+                  : east ? local("注目案件","精选项目") : tr("Featured Listing", "Anuncio destacado")}
               </span>
               {config.languageAlternates ? (
                 <nav className="featured-business-language-switch" style={config.languageAlternates.ja?{maxWidth:"100%",width:"auto",flexWrap:"wrap",height:"auto",whiteSpace:"nowrap",fontSize:12}:undefined} aria-label={tr("Listing language", "Idioma del anuncio")}>
@@ -471,7 +471,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             <div className="marketplace-listing-availability">
               <span className="availability-pill" title={statusLabel}>
                 <span className="availability-dot" aria-hidden="true" />
-                {config.approvalPreview ? tr("Preview", "Vista previa") : tr("Available", "Disponible")}
+                {config.approvalPreview ? tr("Preview", "Vista previa") : east ? local("売出中","在售") : tr("Available", "Disponible")}
               </span>
               <span className="marketplace-listing-hero-reference">
                 {tr("Listing", "Anuncio")} {config.listingReference}

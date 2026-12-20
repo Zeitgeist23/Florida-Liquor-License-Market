@@ -1,3 +1,4 @@
+import {ad,isPublished} from "@/lib/fishman-publication";
 import type { Metadata } from "next";
 import ListingsMarketMenuSync from "@/components/ListingsMarketMenuSync";
 import ListingsPage from "@/components/ListingsPage";
@@ -160,7 +161,7 @@ export default async function Page() {
     availableListings,
   );
   const business2copListingsWithValues = withMarketLicenseValues(
-    business2copListings,
+    (await isPublished()) ? [ad,...business2copListings] : business2copListings,
     availableListings,
   );
 
