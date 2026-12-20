@@ -1,6 +1,6 @@
 {
   "source": "Florida DBPR / ABT retail license extract + City of St. Augustine fee-distribution code 795",
-  "generatedAt": "2026-12-18T15:49:40.568Z",
+  "generatedAt": "2026-12-20T15:17:27.559Z",
   "county": "St. Johns County",
   "city": "Saint Augustine",
   "countyTotalRetailLicenses": 796,
@@ -5749,6 +5749,36 @@
       "category": "Liquor Store"
     },
     {
+      "licenseNumber": "BEV6502822",
+      "licensee": "WAL-MART STORES EAST LP",
+      "dba": "WALMART #3909",
+      "series": "2APS",
+      "modifier": "",
+      "city": "SAINT AUGUSTINE",
+      "address": "150 FOUNDRY LANE",
+      "zip": "32092",
+      "primaryStatus": "21",
+      "secondaryStatus": "37",
+      "active": false,
+      "quotaClass": null,
+      "category": "Other Hospitality"
+    },
+    {
+      "licenseNumber": "BEV6502823",
+      "licensee": "WAL-MART STORES EAST LP",
+      "dba": "WALMART FUEL STATION #3909",
+      "series": "2APS",
+      "modifier": "",
+      "city": "SAINT AUGUSTINE",
+      "address": "55 FOUNDRY DR",
+      "zip": "32092",
+      "primaryStatus": "21",
+      "secondaryStatus": "37",
+      "active": false,
+      "quotaClass": null,
+      "category": "Other Hospitality"
+    },
+    {
       "licenseNumber": "BEV6502717",
       "licensee": "WAL-MART STORES EAST, LP",
       "dba": "WALMART LIQUOR BOX #3909",
@@ -5758,7 +5788,7 @@
       "address": "150 FOUNDRY LANE STE 100",
       "zip": "32092",
       "primaryStatus": "21",
-      "secondaryStatus": "34",
+      "secondaryStatus": "37",
       "active": false,
       "quotaClass": "3PS Quota",
       "category": "Liquor Store"
