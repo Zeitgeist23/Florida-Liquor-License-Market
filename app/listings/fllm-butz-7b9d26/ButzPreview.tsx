@@ -9,7 +9,7 @@ export default function ButzPreview({locale}:{locale:"en"|"es"}){
  askingPrice:"$450,000",askingPriceNumber:450000,packagePrice:"$650,000",packagePriceNumber:650000,
  licenseType:"4COP Quota",directQuotaPreview:true,licenseClass:"quota",
  businessLabel:t("Historic Bar for Sale","Bar histórico en venta"),businessLabelLinkUrl:website,
- heroSummary:t("Established in 1994, this neighborhood bar has served Florida’s Space Coast for more than three decades. The price includes a Brevard County 4COP quota liquor license valued at $450,000, furnishings, equipment and inventory.","Desde 1994, este bar de barrio ha servido a la comunidad de la Costa Espacial de Florida. El precio incluye una licencia de licor 4COP de cupo limitado del condado de Brevard valorada en $450,000, además del mobiliario, los equipos y el inventario."),
+ heroSummary:t("This neighborhood bar has served Florida’s Space Coast for over 30 years. The price includes a Brevard County 4COP quota liquor license valued at $450,000, furnishings, equipment and inventory.","Este bar de barrio lleva más de 30 años al servicio de la comunidad de la Costa Espacial de Florida. El precio incluye una licencia de licor 4COP de cupo limitado del condado de Brevard valorada en $450,000, además del mobiliario, los equipos y el inventario."),
  broker:{name:"Jerry Butz",brokerage:"TREP Advisors",email:"jerry@trepadvisors.com",phone:"(321) 427-2155",website,listingUrl:website,photo:"https://trepadvisors.com/wp-content/uploads/2026/07/Jerry-Butz-1.png",credential:t("Director, M&A Services","Director de Fusiones y Adquisiciones")},
  singleExternalLinks:true,sourceListingLinkLabel:t("Visit Jerry at TREP Advisors →","Perfil de Jerry en TREP Advisors →"),
  additionalSellerIntro:t("Experienced staff cover most shifts. The current owner works limited hours.","El equipo cubre la mayoría de los turnos. El propietario actual trabaja pocas horas."),
@@ -18,7 +18,7 @@ export default function ButzPreview({locale}:{locale:"en"|"es"}){
  [t("Gross Revenue","Ingresos brutos"),"$500,000"],
  [t("Cash Flow (SDE)","Flujo de caja (SDE)"),"$225,000"],
  [t("Asking Price","Precio de venta"),"$650,000"],
- [t("Established","Año de apertura"),"1994"],
+ [t("Years in business","Años en actividad"),t("Over 30 years","Más de 30 años")],
  [t("Quota License Value","Valor de la licencia"),"$450,000"],
  [t("Furniture, Fixtures & Equipment","Mobiliario, instalaciones y equipos"),"$150,000"],
  [t("License + FF&E","Licencia + mobiliario y equipos"),"$600,000"],
@@ -26,10 +26,10 @@ export default function ButzPreview({locale}:{locale:"en"|"es"}){
  [t("Employees","Empleados"),t("5 full-time","5 a tiempo completo")],
  [t("Reason for Selling","Motivo de venta"),t("Retirement","Jubilación")],
  [t("Building Size","Superficie del edificio"),t("10,000 sq ft","10,000 pies²")],
- [t("Real Estate · Owned","Inmueble en propiedad"),t("$1,250,000 separately","$1,250,000 por separado")]
+ [t("Real Estate","Inmueble"),t("$1,250,000 separately","$1,250,000 por separado")]
  ].map(([label,value])=>({label,value})),
  opportunitiesHeading:t("Offering highlights","Puntos destacados"),
- opportunities:[t("The bar has served the community since 1994. The owner is retiring.","El bar lleva abierto desde 1994. El propietario se jubila."),t("Five full-time employees cover most shifts, allowing the owner to work limited hours.","Cinco empleados a tiempo completo cubren la mayoría de los turnos, lo que permite al propietario trabajar pocas horas."),t("The seller owns the 10,000-square-foot building. The real estate is excluded from the business price and available separately for $1,250,000.","El edificio de 10,000 pies cuadrados pertenece al vendedor. El inmueble queda excluido del precio del negocio y se ofrece por separado por $1,250,000.")],
+ opportunities:[t("The bar has served the community for over 30 years. The owner is retiring.","El bar lleva más de 30 años al servicio de la comunidad. El propietario se jubila."),t("Five full-time employees cover most shifts, allowing the owner to work limited hours.","Cinco empleados a tiempo completo cubren la mayoría de los turnos, lo que permite al propietario trabajar pocas horas."),t("The real estate is excluded from the business price and available separately for $1,250,000.","El inmueble queda excluido del precio del negocio y se ofrece por separado por $1,250,000.")],
  confidentialityText:t("the business name and street address are withheld. Contact Jerry Butz directly for details.","se reservan el nombre del negocio y la dirección. Para más información, contacte directamente a Jerry Butz."),
  sourceDisclosure:t("Verify the financial figures, transfer requirements and included assets before purchase.","Antes de comprar, verifique las cifras financieras, los requisitos de transferencia y los activos incluidos."),
  countyContext:t("Brevard County spans Florida’s Space Coast. The location of this bar is confidential.","El condado de Brevard abarca la Costa Espacial de Florida. La ubicación de este bar es confidencial.")
