@@ -187,6 +187,9 @@ export async function sendFllmEmail(input: {
   }>;
   preferGmail?: boolean;
 }) {
+  if (input.html.includes('href="https://www.franxplore.com/"') && input.html.includes("Considering franchise ownership?") && !input.text.includes("franxplore.com")) {
+    input = { ...input, text: input.text + "\n\nConsidering franchise ownership? Compare franchise opportunities at https://www.franxplore.com/" };
+  }
   const googleCredentialsConfigured = Boolean(
     process.env.GOOGLE_CLIENT_ID &&
       process.env.GOOGLE_CLIENT_SECRET &&
@@ -244,9 +247,7 @@ export async function sendFllmEmail(input: {
     'Content-Type: text/plain; charset="UTF-8"',
     "Content-Transfer-Encoding: 8bit",
     "",
-    html.includes('href="https://www.franxplore.com/"') && !input.text.includes("franxplore.com") && html.includes("Considering franchise ownership?")
-      ? input.text + "\n\nConsidering franchise ownership? Compare franchise opportunities at https://www.franxplore.com/"
-      : input.text,
+    input.text,
     "",
     `--${alternativeBoundary}`,
     'Content-Type: text/html; charset="UTF-8"',
