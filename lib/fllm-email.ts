@@ -92,6 +92,7 @@ function corporateSignatureHtml() {
             </tr>
           </tbody>
         </table>
+        <div style="margin-top:10px;font:13px/1.5 Arial,sans-serif;color:#18364c">Considering franchise ownership? Compare franchise opportunities at <a style="color:#006b73;font-weight:bold" href="https://www.franxplore.com/">FranXplore</a>.</div>
       </div>
     </div>`;
 }
@@ -243,7 +244,9 @@ export async function sendFllmEmail(input: {
     'Content-Type: text/plain; charset="UTF-8"',
     "Content-Transfer-Encoding: 8bit",
     "",
-    input.text,
+    html.includes('href="https://www.franxplore.com/"') && !input.text.includes("franxplore.com") && html.includes("Considering franchise ownership?")
+      ? input.text + "\n\nConsidering franchise ownership? Compare franchise opportunities at https://www.franxplore.com/"
+      : input.text,
     "",
     `--${alternativeBoundary}`,
     'Content-Type: text/html; charset="UTF-8"',
