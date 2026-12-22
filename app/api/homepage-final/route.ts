@@ -166,6 +166,14 @@ const footerPhoneInstallerScript = `<script id="home-footer-phone-installer">
   var HREF='tel:+14075895522';
   function install(){
     document.querySelectorAll('footer').forEach(function(footer){
+      var company=Array.from(footer.querySelectorAll('strong')).find(function(el){return el.textContent.trim().toLowerCase()==='company';});
+      if(company && !footer.querySelector('a[href="https://www.franxplore.com/"]')){
+        var fx=document.createElement('a');
+        fx.href='https://www.franxplore.com/';
+        fx.textContent='FranXplore · Franchise Consulting';
+        fx.dataset.fxpRelated='true';
+        company.parentElement.appendChild(fx);
+      }
       if(footer.querySelector('[data-fllm-footer-phone],a[href="tel:+14075895522"]')||(footer.textContent||'').indexOf(LABEL)!==-1)return;
       var a=document.createElement('a');
       a.href=HREF;
@@ -239,11 +247,10 @@ function injectEnhancement(html: string) {
   if (!updated.includes('id="home-footer-phone-installer"')) {
     updated = updated.replace("</body>", `${footerPhoneInstallerScript}</body>`);
   }
-  updated = updated.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i, (footer) => {
-    if (footer.includes("https://www.franxplore.com/")) return footer;
-    return footer.replace(/<strong[^>]*>\s*Company\s*<\/strong>(?:\s*<a\b[^>]*>[^<]*<\/a>)*/i,
-      (column) => column + '<a href="https://www.franxplore.com/" data-fxp-related="true">FranXplore · Franchise Consulting</a>');
-  });
+  if (!updated.includes('data-fxp-related="true"')) {
+    updated = updated.replace(/<strong>Company<\/strong>/i, (heading) =>
+      heading + '<a href="https://www.franxplore.com/" data-fxp-related="true">FranXplore · Franchise Consulting</a>');
+  }
   return updated;
 }
 
