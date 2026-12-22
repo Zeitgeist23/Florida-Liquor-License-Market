@@ -113,6 +113,23 @@ function installNationalMarketplaceFooterLink() {
 function installFooterEnhancements() {
   installFllmFooterPhone();
   installNationalMarketplaceFooterLink();
+  document.querySelectorAll<HTMLElement>("footer").forEach((footer) => {
+    if (footer.querySelector("[data-fxp-related]")) return;
+    const row = document.createElement("div");
+    row.className = "national-marketplace-footer-link";
+    row.dataset.fxpRelated = "true";
+    const label = document.createElement("span");
+    label.textContent = /^\/es(\/|$)/.test(location.pathname)
+      ? "Servicios relacionados · Consultoría de franquicias"
+      : "Related services · Franchise consulting";
+    const link = document.createElement("a");
+    link.href = "https://www.franxplore.com/";
+    link.textContent = "FranXplore";
+    row.append(label, link);
+    const national = footer.querySelector("[data-national-marketplace-footer-link]");
+    if (national) national.after(row);
+    else footer.appendChild(row);
+  });
 }
 
 export default function NationalMarketplaceFooterLink() {
