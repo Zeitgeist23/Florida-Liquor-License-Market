@@ -275,6 +275,11 @@ export default function BuyFloridaRestaurantPage() {
               and/or the independent business broker identified on an authorized Featured Listing. FLLM brokerage services
               are limited to standalone transferable 4COP Quota and 3PS liquor licenses.
             </FllmDisclosure>
+            <FllmDisclosure>
+              Comparing an independent restaurant with a franchise? Review{" "}
+              <a href="https://www.franxplore.com/industries/restaurants/" style={{ color: "inherit", textDecoration: "underline" }}>restaurant franchise costs on FranXplore</a>{" "}
+              and compare royalties and opening expenses with the asking price and operating costs of an existing restaurant.
+            </FllmDisclosure>
           </div>
         </section>
 
