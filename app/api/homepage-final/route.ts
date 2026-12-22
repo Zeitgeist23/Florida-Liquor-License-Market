@@ -239,6 +239,11 @@ function injectEnhancement(html: string) {
   if (!updated.includes('id="home-footer-phone-installer"')) {
     updated = updated.replace("</body>", `${footerPhoneInstallerScript}</body>`);
   }
+  updated = updated.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i, (footer) => {
+    if (footer.includes("https://www.franxplore.com/")) return footer;
+    return footer.replace(/<strong[^>]*>\s*Company\s*<\/strong>(?:\s*<a\b[^>]*>[^<]*<\/a>)*/i,
+      (column) => column + '<a href="https://www.franxplore.com/" data-fxp-related="true">FranXplore · Franchise Consulting</a>');
+  });
   return updated;
 }
 
