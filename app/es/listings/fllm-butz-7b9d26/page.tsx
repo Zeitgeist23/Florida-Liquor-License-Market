@@ -18,5 +18,27 @@ import "@/app/listings/[slug]/listing-detail.css";
 import "@/app/listings/third-party-business-listing-standard.css";
 
 
-export const metadata={title:"Vista previa | Bar en Brevard | FLLM",robots:{index:false,follow:false}};
+export const metadata = {
+  "title": {
+    "absolute": "Bar en venta en Brevard con licencia 4COP | FLLM"
+  },
+  "description": "Bar en la Costa Espacial de Florida por $650,000 con licencia 4COP, equipo e inventario incluidos. Inmueble disponible por separado por $1,250,000.",
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "alternates": {
+    "canonical": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-butz-7b9d26",
+    "languages": {
+      "en-US": "https://www.floridaliquorlicensemarket.com/listings/fllm-butz-7b9d26",
+      "es-US": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-butz-7b9d26"
+    }
+  },
+  "openGraph": {
+    "title": "Bar en venta en Brevard con licencia 4COP | FLLM",
+    "description": "Bar en la Costa Espacial de Florida por $650,000 con licencia 4COP, equipo e inventario incluidos. Inmueble disponible por separado por $1,250,000.",
+    "url": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-butz-7b9d26",
+    "locale": "es_US"
+  }
+};
 export default function Page(){return <ButzPreview locale="es"/>}

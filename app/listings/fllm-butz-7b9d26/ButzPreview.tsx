@@ -4,10 +4,10 @@ const website="https://trepadvisors.com/our_team/jerry-butz/";
 export default function ButzPreview({locale}:{locale:"en"|"es"}){
  const t=(en:string,es:string)=>locale==="es"?es:en;
  const config:FeaturedThirdPartyBusinessListingConfig={
- listingReference:"FLLM-BUTZ",approvalPreview:true,canonicalPath:links[locale],locale,languageAlternates:links,
+ listingReference:"FLLM-BUTZ",canonicalPath:links[locale],locale,languageAlternates:links,
  county:"Brevard County",countyHref:"/counties/brevard",countyValueHref:"/counties/brevard/liquor-license-value",countyCities:"Melbourne · Cocoa Beach · Titusville · Palm Bay",
  askingPrice:"$450,000",askingPriceNumber:450000,packagePrice:"$650,000",packagePriceNumber:650000,
- licenseType:"4COP Quota",directQuotaPreview:true,licenseClass:"quota",
+ licenseType:"4COP Quota",licenseClass:"quota",
  businessLabel:t("Historic Bar for Sale","Bar histórico en venta"),businessLabelLinkUrl:website,
  heroSummary:t("This neighborhood bar has served Florida’s Space Coast for over 30 years. The price includes a Brevard County 4COP quota liquor license valued at $450,000, furnishings, equipment and inventory.","Este bar de barrio lleva más de 30 años al servicio de la comunidad de la Costa Espacial de Florida. El precio incluye una licencia de licor 4COP de cupo limitado del condado de Brevard valorada en $450,000, además del mobiliario, los equipos y el inventario."),
  broker:{name:"Jerry Butz",brokerage:"TREP Advisors",email:"jerry@trepadvisors.com",phone:"(321) 427-2155",website,listingUrl:website,photo:"https://trepadvisors.com/wp-content/uploads/2026/07/Jerry-Butz-1.png",credential:t("Director, M&A Services","Director de Fusiones y Adquisiciones")},

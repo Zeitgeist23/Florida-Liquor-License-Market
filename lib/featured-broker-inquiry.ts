@@ -36,6 +36,13 @@ const STATIC_FEATURED_BROKERS: Record<string, FeaturedBrokerRecipient> = {
     email: "lawrence@gai.services",
     phone: "(850) 990-2328",
   },
+  "FLLM-BUTZ": {
+    listingReference: "FLLM-BUTZ",
+    brokerName: "Jerry Butz",
+    brokerage: "TREP Advisors",
+    email: "jerry@trepadvisors.com",
+    phone: "(321) 427-2155",
+  },
   "FLLM-ANTEZZA": {
     listingReference: "FLLM-ANTEZZA",
     brokerName: "Alessandro Antezza",

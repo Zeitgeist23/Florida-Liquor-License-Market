@@ -206,6 +206,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...listingPages,
     ...restaurantCuisinePages,
     ...businessMarketRecordPages,
+    { url: `${siteUrl}/listings/fllm-butz-7b9d26`, lastModified, priority: 0.85 },
+    { url: `${siteUrl}/es/listings/fllm-butz-7b9d26`, lastModified, priority: 0.85 },
     ...((await isPublished()) ? [ad.href, "/es"+ad.href, ad.href+"/ja", ad.href+"/zh"].map(path=>({url:siteUrl+path,lastModified})) : []),
   ];
 }

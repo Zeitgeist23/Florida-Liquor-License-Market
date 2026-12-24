@@ -18,5 +18,27 @@ import "@/app/listings/[slug]/listing-detail.css";
 import "@/app/listings/third-party-business-listing-standard.css";
 
 
-export const metadata={title:"Broker Preview | Brevard County Bar | FLLM",robots:{index:false,follow:false}};
+export const metadata = {
+  "title": {
+    "absolute": "Brevard County Bar for Sale with 4COP Quota License | FLLM"
+  },
+  "description": "Brevard County bar for sale for $650,000 including a 4COP quota license, equipment and inventory. Real estate available separately for $1,250,000.",
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "alternates": {
+    "canonical": "https://www.floridaliquorlicensemarket.com/listings/fllm-butz-7b9d26",
+    "languages": {
+      "en-US": "https://www.floridaliquorlicensemarket.com/listings/fllm-butz-7b9d26",
+      "es-US": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-butz-7b9d26"
+    }
+  },
+  "openGraph": {
+    "title": "Brevard County Bar for Sale with 4COP Quota License | FLLM",
+    "description": "Brevard County bar for sale for $650,000 including a 4COP quota license, equipment and inventory. Real estate available separately for $1,250,000.",
+    "url": "https://www.floridaliquorlicensemarket.com/listings/fllm-butz-7b9d26",
+    "locale": "en_US"
+  }
+};
 export default function Page(){return <ButzPreview locale="en"/>}
