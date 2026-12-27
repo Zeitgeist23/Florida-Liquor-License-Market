@@ -3557,29 +3557,242 @@ export const businessQuotaListingRecords: BusinessQuotaListing[] = [
 
 export const BUSINESS_LISTING_DISPLAY_LIMIT = 24;
 
-const MARKET_SOURCE_POLICY_EFFECTIVE_LIMITS = {
-  Q: 42,
-  SFS: 42,
-  "2COP": 32,
-} as const;
-
-function isLegacyPrePolicyMarketReference(reference: string) {
-  const match = reference.match(/^FLLM-MKT-(Q|SFS|2COP)-(\d+)$/i);
-  if (!match) return false;
-  const group = match[1].toUpperCase() as keyof typeof MARKET_SOURCE_POLICY_EFFECTIVE_LIMITS;
-  const sequence = Number(match[2]);
-  return Number.isInteger(sequence) && sequence <= MARKET_SOURCE_POLICY_EFFECTIVE_LIMITS[group];
-}
+// Reviewed Dec 26, 2026. No sequence-number or featured-tier exemptions.
+// Evidence must match the exact package, not a similarly named business or its license allocation.
+const reviewedOffers: Record<string, readonly [string,string,number,string,string]> = {
+ "FLLM-BUTZ": [
+  "Brevard County",
+  "4COP Quota",
+  650000,
+  "",
+  "broker"
+ ],
+ "FLLM-PAQUET": [
+  "Miami-Dade County",
+  "4COP Quota",
+  590000,
+  "https://www.bizbuysell.com/business-opportunity/prime-italian-restaurant-for-sale-miami-beach/2552485/",
+  "broker"
+ ],
+ "FLLM-ZOBERG": [
+  "Miami-Dade County",
+  "4COP SFS/SRX",
+  1200000,
+  "https://www.bizbuysell.com/business-opportunity/turnkey-mexican-latin-dining-and-entertainment-concept-with-full-liquor/2545461/",
+  "broker"
+ ],
+ "FLLM-RUMIJA": [
+  "Lee County",
+  "4COP SFS/SRX",
+  900000,
+  "https://www.bizbuysell.com/business-opportunity/semi-absentee-restaurant-for-sale/2524432/",
+  "broker"
+ ],
+ "FLLM-SOLANO": [
+  "Broward County",
+  "4COP SFS/SRX",
+  499000,
+  "https://www.bizbuysell.com/business-opportunity/restaurant-bar-with-outside-seating-on-main-boulevard-in-hollywood-fl/2543711/",
+  "broker"
+ ],
+ "FLLM-MKT-Q-003": [
+  "St. Lucie County",
+  "4COP Quota",
+  420000,
+  "https://www.bizquest.com/business-for-sale/turnkey-absentee-bar-4cop-long-lease/BW2199972/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-004": [
+  "St. Johns County",
+  "4COP Quota",
+  999000,
+  "https://www.bizbuysell.com/business-opportunity/st-augustine-bar-restaurant-with-quota-4cop-liquor-license/2414188/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-001": [
+  "Orange County",
+  "2COP Beer & Wine",
+  275000,
+  "https://www.wesellrestaurants.com/restaurant-for-sale/profitable-orlando-franchise-restaurant-133m-sales-2cop-license/43411",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-004": [
+  "Brevard County",
+  "2COP Beer & Wine",
+  315000,
+  "https://www.bizbuysell.com/business-opportunity/well-established-turnkey-restaurant-for-sale/2260711/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-005": [
+  "Duval County",
+  "4COP Quota",
+  950000,
+  "https://www.bizbuysell.com/business-opportunity/jacksonville-fl-bar-for-sale-4-500-sf-4cop-quota-license-in-duval/2530605/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-SFS-006": [
+  "Broward County",
+  "4COP SFS/SRX",
+  450000,
+  "https://www.bizbuysell.com/business-asset/brand-new-restaurant-and-bar-full-liquor-long-lease-oakland-park/2525191/?tab=Listings",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-SFS-009": [
+  "Broward County",
+  "4COP SFS/SRX",
+  75000,
+  "https://www.bizbuysell.com/business-opportunity/miramar-florida-entertainment-venue-and-restaurant-with-4cop/2514654/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-007": [
+  "Osceola County",
+  "2COP Beer & Wine",
+  159999,
+  "https://www.wesellrestaurants.com/restaurant-for-sale/restaurant-bar-in-greater-orlando-florida-ready-for-your-concept/35078",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-008": [
+  "Miami-Dade County",
+  "2COP Beer & Wine",
+  599000,
+  "https://www.bizquest.com/business-for-sale/50-year-cafe-bakery/BW2458879/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-SFS-015": [
+  "Sarasota County",
+  "4COP SFS/SRX",
+  1549000,
+  "https://www.bizbuysell.com/business-opportunity/sarasota-iconic-restaurant-with-real-estate/2362745/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-009": [
+  "Sarasota County",
+  "2COP Beer & Wine",
+  475000,
+  "https://www.bizquest.com/business-for-sale/popular-sarasota-pub-20-years-in-business-2cop-great-food/BW2472732/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-012": [
+  "Broward County",
+  "2COP Beer & Wine",
+  99000,
+  "https://www.wesellrestaurants.com/restaurant-for-sale/broward-county-florida-restaurant-can-convert-to-any-concept/44528",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-013": [
+  "St. Lucie County",
+  "2COP Beer & Wine",
+  375000,
+  "https://www.bizquest.com/business-for-sale/semi-absentee-breakfast-and-lunch-cafe/BW2474536/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-014": [
+  "Broward County",
+  "4COP Quota",
+  495000,
+  "https://www.bizbuysell.com/business-opportunity/s-florida-nationally-known-night-club-absentee-owner/2439105/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-018": [
+  "Broward County",
+  "4COP Quota",
+  1650000,
+  "https://www.bizquest.com/business-for-sale/beachside-restaurant-and-nightclub-with-liquor-license-and-steady-revenue/BW2397061/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-020": [
+  "Charlotte County",
+  "2COP Beer & Wine",
+  399000,
+  "https://www.bizbuysell.com/business-opportunity/family-friendly-sports-pub-strong-sales-low-rent-turnkey/2463973/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-021": [
+  "Okaloosa County",
+  "4COP Quota",
+  595000,
+  "https://us.businessesforsale.com/us/pub-style-restaurant-with-4-cop-quota-liquor-license.aspx",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-021": [
+  "Hillsborough County",
+  "2COP Beer & Wine",
+  79000,
+  "https://www.tworld.com/agents/billkelly/listings/premiere-hookah-lounge",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-023": [
+  "Hillsborough County",
+  "2COP Beer & Wine",
+  256500,
+  "https://www.bizbuysell.com/business-opportunity/look-at-this-family-owned-jamaican-restaurant-for-sale/2516038/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-029": [
+  "Miami-Dade County",
+  "3PS Quota / Package Store",
+  3200000,
+  "https://www.bizquest.com/business-for-sale/busy-north-miami-liquor-store-with-real-estate/BW2034916/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-025": [
+  "Polk County",
+  "2COP Beer & Wine",
+  100000,
+  "https://www.iprore.com/property-details/O6417979/33823",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-026": [
+  "Duval County",
+  "2COP Beer & Wine",
+  160000,
+  "https://www.bizbuysell.com/business-opportunity/established-sushi-restaurant-long-term-lease-liquor-license/2519606/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-033": [
+  "Seminole County",
+  "4COP Quota",
+  350000,
+  "https://www.bizbuysell.com/business-opportunity/popular-mexican-restaurant-and-lounge-in-downtown-sanford-area/2535289/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-2COP-028": [
+  "Seminole County",
+  "2COP Beer & Wine",
+  88000,
+  "https://www.wesellrestaurants.com/restaurant-for-sale/bring-all-offers-sanford-restaurant-for-sale-2cop-sfs-license/42062",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-046": [
+  "Miami-Dade County",
+  "4COP Quota",
+  3500000,
+  "https://www.bizbuysell.com/business-opportunity/premium-miami-adult-nightclub/2506980/",
+  "broker"
+ ],
+ "FLLM-MKT-Q-019": [
+  "Brevard County",
+  "4COP Quota",
+  2300000,
+  "https://www.bizbuysell.com/business-opportunity/adult-nightclub-in-palm-bay-florida/2443916/",
+  "2027-01-03T06:00:00Z"
+ ],
+ "FLLM-MKT-Q-045": [
+  "Pasco County",
+  "4COP Quota",
+  550000,
+  "https://www.bizquest.com/business-for-sale/20-year-established-adult-club/BW2551511/",
+  "2027-01-03T06:00:00Z"
+ ]
+};
 
 export function passesBusinessMarketSourcePolicy(listing: BusinessQuotaListing) {
-  if (listing.listingTier !== "market") return true;
-  if (listing.publicationStatus !== "published" || listing.duplicateOf) return false;
-  if (isLegacyPrePolicyMarketReference(listing.listingReference)) return true;
-  if (listing.sourceVerification === "broker_authorized") return true;
-  return (
-    listing.sourceVerification === "independently_verified" &&
-    Boolean(listing.independentVerificationUrls?.length)
-  );
+  if (listing.publicationStatus !== "published" || listing.duplicateOf || listing.availabilityStatus === "under_contract") return false;
+  const proof = reviewedOffers[listing.listingReference];
+  if (!proof || proof[0] !== listing.county || proof[1] !== listing.licenseType ||
+      proof[2] !== listing.packagePriceNumber || proof[3] !== (listing.sourceListingUrls?.[0] ?? "")) return false;
+  if (proof[4] === "broker") return true;
+  return /^https:\/\//.test(proof[3]) && Date.now() < Date.parse(proof[4]);
 }
 
 export function businessMarketDisplayTitle(
