@@ -4,7 +4,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
 export const ADMIN_COOKIE = "fllm_admin_session";
-const OWNER_CODE_HASH = "d669089fcd8e7f962c8c30f6d4df4b7919f90aa2cec96c51ed8196e7e9ca6266";
+const OWNER_CODE_HASH = "4a5c2359edef10e7f74927fc78a5f79dbc70a3307eee6c6993063c6f912edfd8";
 
 function adminKey() {
   return process.env.FLLM_ADMIN_KEY ?? "";
@@ -24,7 +24,7 @@ function adminSecret() {
 }
 
 function tokenFor(key: string) {
-  return createHash("sha256").update(`fllm-admin:${key}`, "utf8").digest("hex");
+  return createHash("sha256").update(`fllm-admin:${OWNER_CODE_HASH}:${key}`, "utf8").digest("hex");
 }
 
 export function configuredAdminToken() {
