@@ -182,13 +182,14 @@ const loadListingContext = cache(async (slug: string) => {
   const paidListing = paidSubmission ? paidSubmissionAsListing(paidSubmission) : null;
   if (!paidListing) return null;
 
-  const alreadyIncluded = rawListings.some(
-    (listing) => listing.sourceRef?.trim().toLowerCase() === paidListing.sourceRef?.trim().toLowerCase(),
+  // A payment or legacy URL must never restore an unverified or held listing.
+  const eligible = rawListings.find(
+    listing => listing.sourceRef?.trim().toLowerCase() === paidListing.sourceRef?.trim().toLowerCase(),
   );
-
+  if (!eligible) return null;
   return {
-    selected: paidListing,
-    listings: prepareListingsForDisplay(alreadyIncluded ? rawListings : [...rawListings, paidListing]),
+    selected: eligible,
+    listings: prepareListingsForDisplay(rawListings),
   };
 });
 
