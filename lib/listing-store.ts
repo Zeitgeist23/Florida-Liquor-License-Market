@@ -2,10 +2,7 @@ import "server-only";
 
 import { santaRosaFeaturedRef } from "@/lib/public-quota-details";
 
-import { listings, type Listing } from "@/data/listings";
-import { additionalListings } from "@/data/additional-listings";
-import { latestListings } from "@/data/latest-listings";
-import { marketAdditions } from "@/data/market-additions";
+import { type Listing } from "@/data/listings";
 import { standaloneQuotaListings } from "@/lib/business-quota-listings";
 import { canonicalFloridaCountyName } from "@/lib/county-normalization";
 import {
@@ -36,19 +33,6 @@ function normalizeListing(
 
 // These two seller-confirmed duplicate ads are superseded by the featured Santa Rosa listing.
 const supersededSantaRosaAds = new Set(["FLLM-026", "FLLM-100"]);
-
-const staticListings: ClassifiedListing[] = [
-  ...listings,
-  ...additionalListings,
-  ...latestListings,
-  ...marketAdditions,
-].map((listing) =>
-  normalizeListing(
-    listing.sourceRef === "FLLM-030"
-      ? { ...listing, price: 200000, priceLabel: "$200,000" }
-      : listing,
-  ),
-);
 
 function listingKey(listing: ListingWithInventoryClass) {
   const county = canonicalFloridaCountyName(listing.county);
@@ -114,6 +98,7 @@ type ListingRow = {
   image: string;
   status: "available" | "sold";
   publication_hold?: boolean;
+  verification_expires_at?: string | null;
   pinned_on_listings_page?: boolean;
   inventory_class?: ListingInventoryClass | null;
 };
@@ -324,16 +309,7 @@ function identityKeys(
   return keys;
 }
 
-function rowIdentityKeys(row: ListingRow): string[] {
-  return identityKeys({
-    county: row.county,
-    type: row.license_type,
-    price: row.price,
-    priceLabel: row.price_label,
-    sourceRef: row.source_ref ?? undefined,
-    sourceUrl: row.source_url ?? undefined,
-  });
-}
+
 
 function listingToRow(listing: ListingWithInventoryClass) {
   const classified = normalizeListing(listing);
@@ -410,7 +386,7 @@ async function upsertRows(input: ListingWithInventoryClass[]) {
 async function readListingRows(): Promise<ListingRow[]> {
   const baseFields =
     "county,license_type,price,price_label,source_ref,source_name,source_url,note,image,status";
-  const fields = baseFields + ",inventory_class,publication_hold";
+  const fields = baseFields + ",inventory_class,publication_hold,verification_expires_at";
   const endpoint = process.env.SUPABASE_URL + "/rest/v1/listings";
   let response = await fetch(
     `${endpoint}?select=${fields},pinned_on_listings_page&order=created_at.asc`,
@@ -427,58 +403,38 @@ async function readListingRows(): Promise<ListingRow[]> {
     if (response.ok) return (await response.json()) as ListingRow[];
     firstError = await response.text();
   }
-  if (!isMissingInventoryClassError(firstError) && !firstError.includes("publication_hold")) {
-    throw new Error(
-      `Listing database read failed: ${response.status} ${firstError}`,
-    );
+  throw new Error("Cannot verify listing publication eligibility: "+response.status);
+}
+
+// Approval/payment alone cannot substantiate a listing. Match the submitted terms,
+// require an actual seller submission or certified individual broker advertisement,
+// and never let an approved submission bypass a hold on its database record.
+function confirmedSubmission(s: ListingSubmission) {
+  if (s.status !== "approved" || !s.approvedAt || !s.liveListingRef ||
+      !s.county || !s.email || !s.approvedLicenseType || s.licenseType !== s.approvedLicenseType ||
+      !s.askingPrice || s.approvedAskingPrice !== s.askingPrice ||
+      !s.message || /manually reconstructed|not available|withdrawn|under contract|sale pending|\bsold\b/i.test(s.licenseStatus+" "+s.message.slice(0,80))) return false;
+  if (isThirdPartyBrokerSubmission(s)) {
+    return s.message.includes("Broker authority and accuracy certification: Accepted") &&
+      s.message.includes("Business purchase required: No") &&
+      /Business type: Not applicable/i.test(s.message);
   }
-
-  response = await fetch(
-    `${process.env.SUPABASE_URL}/rest/v1/listings?select=${baseFields}&order=created_at.asc`,
-    { headers: headers(), cache: "no-store" },
-  );
-
-  if (!response.ok) {
-    throw new Error(
-      `Listing database read failed: ${response.status} ${await response.text()}`,
-    );
-  }
-
-  return (await response.json()) as ListingRow[];
+  return s.message.includes("Sale method: Self-Directed Listing");
 }
 
 export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
-  // FLLM-033 was broker-confirmed under contract on 2026-12-09. Do not reintroduce its old static ad during a database outage; a subsequently verified, released database row may appear normally.
-  const fallback = dedupeListings(staticListings.filter((listing) => !supersededSantaRosaAds.has(listing.sourceRef ?? "") && !["FLLM-033","FLLM-148","FLLM-149","FLLM-150"].includes(listing.sourceRef ?? "")));
-  if (!databaseConfigured()) return standaloneQuotaListings(fallback);
-
+  if (!databaseConfigured()) return [];
   try {
-    const approvedSubmissions = await listApprovedMarketplaceSubmissions();
+    const rows = await readListingRows();
+    const databaseRefs = new Set(rows.flatMap(r => [r.source_ref, rowToListing(r).sourceRef]));
+    const approvedSubmissions = await listApprovedMarketplaceSubmissions().catch(() => []);
     const approvedListings = approvedSubmissions
+      .filter(s => confirmedSubmission(s) && !databaseRefs.has(publicListingReference(s)) &&
+        !databaseRefs.has(s.submissionRef) && !databaseRefs.has(s.liveListingRef || ""))
       .map(approvedSubmissionToListing)
       .filter((listing): listing is ClassifiedListing => Boolean(listing));
-
-    let rows: ListingRow[] = [];
-    let listingsTableAvailable = true;
-    try {
-      rows = await readListingRows();
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      if (/PGRST205|Could not find the table ['\"]public\.listings/i.test(message)) {
-        listingsTableAvailable = false;
-        console.warn(
-          "Supabase listings table is not installed; serving static inventory plus approved paid submissions.",
-        );
-      } else {
-        throw error;
-      }
-    }
-    const databaseIdentities = new Set(rows.flatMap(rowIdentityKeys));
-    const missingStaticListings = fallback.filter((listing) =>
-      identityKeys(listing).every((key) => !databaseIdentities.has(key)),
-    );
-    const approvedDetails = await getApprovedListingDetails();
-    const databaseListings: ClassifiedListing[] = rows.filter((row) => !row.publication_hold && !supersededSantaRosaAds.has(row.source_ref ?? "")).map((row) => {
+    const approvedDetails = await getApprovedListingDetails().catch(() => new Map<string, ApprovedListingDetailsRow>());
+    const databaseListings: ClassifiedListing[] = rows.filter((row) => row.publication_hold === false && row.status === "available" && !!row.source_ref && Date.parse(row.verification_expires_at || "") > Date.now() && !supersededSantaRosaAds.has(row.source_ref ?? "")).map((row) => {
       const listing = rowToListing(row);
       const details = row.source_ref
         ? approvedDetails.get(row.source_ref)
@@ -494,23 +450,14 @@ export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
       });
     });
     const mergedListings = dedupeListings([
-      ...missingStaticListings,
       ...databaseListings,
       ...approvedListings,
     ]);
 
-    // Seed only built-in records that do not already exist. Existing database
-    // rows remain authoritative for refreshed prices and availability status.
-    if (listingsTableAvailable) {
-      await upsertRows(missingStaticListings);
-    }
-    // The statewide quota-license inventory contains only licenses that may be
-    // purchased separately. Operating-business packages that include a quota
-    // license are published through the dedicated business inventory instead.
     return standaloneQuotaListings(mergedListings);
   } catch (error) {
     console.error(error);
-    return standaloneQuotaListings(fallback);
+    return [];
   }
 }
 
