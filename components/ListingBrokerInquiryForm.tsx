@@ -302,6 +302,7 @@ export default function ListingBrokerInquiryForm({
 
     if (directBrokerEmail) {
       const body = ["message", "first_name", "last_name", "phone", "email"].map(key => String(formData.get(key) ?? "").trim()).join("\n");
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setEmailRequested(true);
       window.location.href = "mailto:" + directBrokerEmail + "?subject=" + encodeURIComponent(listingReference + " · " + listingCounty) + "&body=" + encodeURIComponent(body);
       return;
@@ -332,6 +333,7 @@ export default function ListingBrokerInquiryForm({
         analytics.gtag?.("event", "generate_lead", { listing_reference: listingReference, listing_county: listingCounty });
       }
 
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setStatus("sent");
       form.reset();
       setPhone("");
@@ -427,7 +429,8 @@ export default function ListingBrokerInquiryForm({
             <a href="/terms-of-use" target="_blank" rel="noopener noreferrer">{tr("Terms of Use", "Términos de uso")}</a>
           </span>
         </label>}
-        <button type="submit" disabled={status === "submitting"}>
+        <div data-license-optin="" data-lang={tr("en","es")} style={{gridColumn:"1 / -1"}} />
+            <button type="submit" disabled={status === "submitting"}>
           {directBrokerEmail ? tr("Open Email to Broker","Abrir correo al corredor") : status === "submitting" ? tr("Sending…", "Enviando…") : isSeller ? tr("Send Message to Seller", "Enviar mensaje al vendedor") : tr("Send Inquiry", "Enviar solicitud")}
         </button>
         {directBrokerEmail && emailRequested && <p role="status" style={{color:"white",overflowWrap:"anywhere"}}>{tr("If your email app didn’t open, email the broker directly at ", "Si no se abrió su aplicación de correo, escriba al corredor a ")}{directBrokerEmail}</p>}

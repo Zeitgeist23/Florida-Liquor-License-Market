@@ -327,7 +327,8 @@ export default function MarketBuyerLeadForm({
 
   async function submitSpecificInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const inquiryForm = event.currentTarget;
+    const form = new FormData(inquiryForm);
     if (!String(form.get("message") || "").trim()) {
       setInquiryError("Please enter your own message before submitting your inquiry.");
       setInquiryStatus("error");
@@ -349,11 +350,13 @@ export default function MarketBuyerLeadForm({
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
         if (data.leadSaved) {
-          setInquiryStatus("saved");
+          inquiryForm.dispatchEvent(new Event("fllm-inquiry-accepted"));
+      setInquiryStatus("saved");
           return;
         }
         throw new Error(data.error || "Unable to submit inquiry.");
       }
+      inquiryForm.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setInquiryStatus("sent");
     } catch (error) {
       setInquiryError(error instanceof Error ? error.message : "Unable to submit inquiry.");
@@ -417,6 +420,7 @@ export default function MarketBuyerLeadForm({
       setSubmittedEmail(email);
       setCurrentMatches(payload.currentMatches ?? 0);
       setBuyerConfirmationSent(payload.confirmationSent === true);
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setStatus("sent");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to create buyer alert.");
@@ -444,7 +448,8 @@ export default function MarketBuyerLeadForm({
               </div>
               <label className="fllm-capture-county">County<select name="county" defaultValue={county}>{counties.map((item)=><option key={item} value={item}>{item}</option>)}</select></label>
               <label className="fllm-capture-message">Message<textarea name="message" rows={4} maxLength={5000} placeholder="Enter your questions, intended use, purchase timeline or financing needs." required /></label>
-              <button className="fllm-capture-submit" type="submit" disabled={inquiryStatus==="submitting"}>➤ &nbsp; {inquiryStatus==="submitting"?"Sending inquiry…":"Submit Buyer Inquiry"} &nbsp; →</button>
+              <div data-license-optin="" data-county={county} style={{gridColumn:"1 / -1"}} />
+            <button className="fllm-capture-submit" type="submit" disabled={inquiryStatus==="submitting"}>➤ &nbsp; {inquiryStatus==="submitting"?"Sending inquiry…":"Submit Buyer Inquiry"} &nbsp; →</button>
               {inquiryStatus==="error"&&<p className="fllm-capture-error" role="alert">{inquiryError}</p>}
             </form>
           )}
@@ -483,6 +488,7 @@ export default function MarketBuyerLeadForm({
               <label htmlFor="market-contact-message">What would you like to know?</label>
               <textarea id="market-contact-message" name="message" required maxLength={5000} rows={3} placeholder="Enter your questions, intended use, purchase timeline or financing needs." />
             </div>
+            <div data-license-optin="" data-county={county} style={{gridColumn:"1 / -1"}} />
             <button type="submit" disabled={inquiryStatus === "submitting"}>{inquiryStatus === "submitting" ? "Sending inquiry…" : horizontalMarketView ? "Request Information →" : "Request Info About This Opportunity →"}</button>
             {inquiryStatus === "error" && <p className="business-market-specific-inquiry-error" role="alert">{inquiryError}</p>}
           </form>
@@ -570,7 +576,7 @@ export default function MarketBuyerLeadForm({
                   </section>
                 </div>
                 {dashboardOnly && <div className="fllm-match-bottom-actions"><div className="fllm-match-right"><div className="fllm-match-metrics"><div className="green"><span className="fllm-match-inline-label">Matching Businesses</span><strong>{searchResults === null ? "—" : (searchResults.total + (searchResults.potentialCount ?? 0)).toLocaleString()}</strong></div></div><div className="fllm-match-actions"><button type="button" className="fllm-control-button" onClick={openBuyerContact}>♧ &nbsp; Activate Buyer Alerts</button><button type="button" className="fllm-control-button" onClick={()=>{searchSequence.current+=1;searchController.current?.abort();setSearching(false);setSelectedBusinessTypes([]);setSelectedLicenseTypes([]);setSelectedCounties(dashboardOnly ? ["Florida"] : []);setMaxPurchasePrice("");setMinGrossRevenue("");setMinSde("");setMinEbitda("");setExtraCriteria([]);setFranchise("Either");setSelectedFinancing(["Any"]);setRealEstate("Either");setLeaseYears("Any");setMonthlyRent("Any");setAvailableCash("");setFinancialTab("Asking Price");setCountyToAdd("");setSearchResults(null);setSearchError("");setInventoryCount(null);setPotentialCount(0);setAdvancedOpen(false);setConsent(false);setStatus("idle");setError("");}}>⟳ &nbsp; Reset Filters</button><button type="button" className="gold" onClick={findMatches} disabled={searching}>{searching?"Searching Listings…":"Show Matching Businesses"}</button></div></div></div>}
-                {advancedOpen&&<div className="fllm-match-contact" ref={buyerContactRef}><h3>Save Your Buyer Match Criteria</h3><p>Provide your contact details to receive matching opportunities and alerts.</p><div className="fllm-match-contact-grid"><label>Full Name<input ref={buyerNameRef} value={buyerName} onChange={e=>setBuyerName(e.target.value)} required placeholder="Full name"/></label><label>Email<input type="email" value={buyerEmail} onChange={e=>setBuyerEmail(e.target.value)} required placeholder="Email address"/></label><label>Phone<input type="tel" value={phone} onChange={e=>setPhone(formatPhoneNumber(e.target.value))} required placeholder="Phone number"/></label></div><input type="hidden" name="first_name" value={buyerName.trim().split(/\s+/)[0]||""}/><input type="hidden" name="last_name" value={buyerName.trim().split(/\s+/).slice(1).join(" ")||"-"}/><input type="hidden" name="email" value={buyerEmail}/><label className="fllm-match-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/> I agree to receive matching opportunity emails. I can unsubscribe at any time.</label><textarea name="buyer_notes" placeholder="Any other preferences (optional)" rows={2}/>{error&&<p role="alert">{error}</p>}<div className="fllm-match-contact-buttons"><button type="button" onClick={()=>setAdvancedOpen(false)}>Back to Criteria</button><button className="gold" type="submit" disabled={status==="submitting"}>{status==="submitting"?"Saving…":"Save Search & Activate Buyer Alerts →"}</button></div></div>}
+                {advancedOpen&&<div className="fllm-match-contact" ref={buyerContactRef}><h3>Save Your Buyer Match Criteria</h3><p>Provide your contact details to receive matching opportunities and alerts.</p><div className="fllm-match-contact-grid"><label>Full Name<input ref={buyerNameRef} value={buyerName} onChange={e=>setBuyerName(e.target.value)} required placeholder="Full name"/></label><label>Email<input type="email" value={buyerEmail} onChange={e=>setBuyerEmail(e.target.value)} required placeholder="Email address"/></label><label>Phone<input type="tel" value={phone} onChange={e=>setPhone(formatPhoneNumber(e.target.value))} required placeholder="Phone number"/></label></div><input type="hidden" name="first_name" value={buyerName.trim().split(/\s+/)[0]||""}/><input type="hidden" name="last_name" value={buyerName.trim().split(/\s+/).slice(1).join(" ")||"-"}/><input type="hidden" name="email" value={buyerEmail}/><label className="fllm-match-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/> I agree to receive matching opportunity emails. I can unsubscribe at any time.</label><textarea name="buyer_notes" placeholder="Any other preferences (optional)" rows={2}/>{error&&<p role="alert">{error}</p>}<div data-license-optin="" data-county={county} style={{gridColumn:"1 / -1"}} /><div className="fllm-match-contact-buttons"><button type="button" onClick={()=>setAdvancedOpen(false)}>Back to Criteria</button><button className="gold" type="submit" disabled={status==="submitting"}>{status==="submitting"?"Saving…":"Save Search & Activate Buyer Alerts →"}</button></div></div>}
               </form>
             )}
           </div>

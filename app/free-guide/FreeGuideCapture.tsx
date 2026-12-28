@@ -58,6 +58,7 @@ export default function FreeGuideCapture() {
     try {
       const response = await fetch("/api/inquiry", { method: "POST", body: formData });
       if (!response.ok) await fallbackSubmission(formData);
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setStatus("sent");
       form.reset();
 
@@ -127,7 +128,8 @@ export default function FreeGuideCapture() {
       <input className="guide-honey" name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       {status === "error" && <p className="guide-error" role="alert">{error}</p>}
-      <button type="submit" disabled={status === "sending"}>
+      <div data-license-optin="" style={{gridColumn:"1 / -1"}} />
+            <button type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Preparing your guide…" : "Get the free guide"}
       </button>
       <small>Your information is kept confidential and is not sold.</small>

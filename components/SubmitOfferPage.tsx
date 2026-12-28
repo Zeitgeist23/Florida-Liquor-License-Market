@@ -71,6 +71,7 @@ export default function SubmitOfferPage() {
 
       if (!response.ok) throw new Error("Unable to submit offer");
 
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setStatus("sent");
       form.reset();
       setOfferAmount("");
@@ -227,6 +228,7 @@ export default function SubmitOfferPage() {
               </span>
             </label>
 
+            <div data-license-optin="" style={{gridColumn:"1 / -1"}} />
             <button className="offer-submit" type="submit" disabled={status === "submitting"}>
               {status === "submitting" ? "Submitting Offer…" : "Submit Confidential Offer"}
             </button>

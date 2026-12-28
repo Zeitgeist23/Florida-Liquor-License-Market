@@ -173,6 +173,7 @@ export default function FllmExchangePanel(props: {
       };
       if (!response.ok) throw new Error(result.error || "Unable to submit bid.");
 
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setStatus(result.matched ? "matched" : "success");
       setMessage(
         result.matched
@@ -281,6 +282,7 @@ export default function FllmExchangePanel(props: {
             <label><span>Target Closing *</span><select name="targetClosing" required defaultValue=""><option value="" disabled>Select timeframe</option><option>Within 30 days</option><option>31–60 days</option><option>61–90 days</option><option>More than 90 days</option><option>Flexible</option></select></label>
             <label className="fllm-exchange-ack fllm-exchange-wide"><input name="accuracy" type="checkbox" required /><span>I certify that the buyer and financial information provided above is accurate to the best of my knowledge and may be retained by FLLM as a buyer lead associated with this listing.</span></label>
             <label className="fllm-exchange-ack fllm-exchange-wide"><input name="acknowledgment" type="checkbox" required /><span>I understand this bid and any FLLM price match are non-binding until final transaction terms are separately accepted.</span></label>
+            <div data-license-optin="" style={{gridColumn:"1 / -1"}} />
             <button type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Submitting Qualified Bid…" : "Submit Qualified Buyer Bid"}</button>
             {message && <p className={`fllm-exchange-status ${status}`} role="status">{message}</p>}
           </form>

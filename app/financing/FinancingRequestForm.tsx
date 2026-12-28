@@ -30,6 +30,7 @@ export default function FinancingRequestForm() {
         body: data,
       });
       if (!response.ok) throw new Error("Unable to submit financing request");
+      form.dispatchEvent(new Event("fllm-inquiry-accepted"));
       setStatus("sent");
       form.reset();
     } catch {
@@ -63,7 +64,8 @@ export default function FinancingRequestForm() {
         <label className="financing-native-notes"><span>Additional Details</span><textarea name="message" rows={5} placeholder="Share relevant details about the license, transaction, or financing request." /></label>
       </div>
       <p className="financing-native-disclosure">The 10%–12% range is indicative, not a commitment or guarantee. Rates, fees, loan-to-value requirements, collateral, repayment terms, and approval vary by lender and transaction. Florida Liquor License Market is not guaranteeing financing; all financing is subject to lender underwriting and final documentation. Review the <a href="/financing-disclosure">Financing Disclosure</a>.</p>
-      <button className="financing-native-submit" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending Request…" : "Submit Confidential Financing Request"}</button>
+      <div data-license-optin="" style={{gridColumn:"1 / -1"}} />
+            <button className="financing-native-submit" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending Request…" : "Submit Confidential Financing Request"}</button>
       <p className={`financing-native-status ${status}`} role="status" aria-live="polite">
         {status === "sent" && "Thank you. Your financing request has been submitted confidentially."}
         {status === "error" && <>We couldn&apos;t send your request. Please visit the <a href="/contact">Contact page</a> for assistance.</>}
