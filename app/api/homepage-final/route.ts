@@ -217,6 +217,10 @@ const calculatorLinkFixScript = `<script id="home-finance-calculator-link-fix">
 
 function injectEnhancement(html: string) {
   let updated = html;
+  // Publish the official seal as a crawlable square PNG, including for the mirrored homepage.
+  updated = updated.replace(/<link\b[^>]*\brel=["']icon["'][^>]*>/i,
+    '<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />');
+
   if (!updated.includes('class="home-buyer-match-link"')) {
     updated = updated.replace(/(<nav\b[^>]*class="[^"]*\bprimary-nav\b[^"]*"[^>]*>)/i,
       '$1<a class="home-buyer-match-link" href="/florida-business-buyer-match">Find a Business</a>');

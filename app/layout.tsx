@@ -108,6 +108,15 @@ export const metadata: Metadata = {
   title: "Florida Liquor License Market",
   description: marketplaceDescription,
   applicationName: "Florida Liquor License Market",
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     siteName: "Florida Liquor License Market",
