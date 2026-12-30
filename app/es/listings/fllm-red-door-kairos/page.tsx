@@ -26,8 +26,8 @@ import "@/app/listings/third-party-business-listing-standard.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  "title": "Inversor o socio operador desde $75,000 | The Red Door & Kairos | Vista previa",
-  "description": "El propietario de The Red Door & Kairos busca un inversor pasivo o socio operador activo con al menos $75,000 de capital líquido en Gainesville.",
+  "title": "The Red Door Restaurant & Kairos Events | Socio desde $75,000 | Vista previa",
+  "description": "Oportunidad de asociación con el propietario de The Red Door, restaurante y bar de cócteles, y Kairos Events & Catering en Gainesville. Capital mínimo: $75,000.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-red-door-kairos",
     "languages": {
@@ -65,18 +65,18 @@ const config = defineOfficial4CopSfsBusinessListing({
   "canonicalPath": "/es/listings/fllm-red-door-kairos",
   "locale": "es",
   "askingPrice": "Sin valor separado",
-  "businessLabel": "The Red Door & Kairos — Se busca inversor o socio operador",
-  "heroSummary": "El propietario de The Red Door & Kairos, un restaurante de apertura reciente junto a un salón de eventos en el centro de Gainesville, busca un último socio con un mínimo de $75,000 de capital líquido. Se contempla tanto un inversor pasivo como un socio operador activo. La licencia 4COP SFS / SRX ha sido indicada por el propietario.",
+  "businessLabel": "The Red Door Restaurant & Kairos Events — Se busca socio",
+  "heroSummary": "El propietario busca un último socio, inversor pasivo o socio operador activo, con al menos $75,000 de capital líquido. The Red Door es un restaurante de cocina creativa dirigida por chefs y bar de cócteles nocturno en el centro de Gainesville. Kairos Events & Catering es un espacio para bodas, celebraciones privadas y eventos corporativos, con servicios de catering y planificación de eventos. Licencia 4COP SFS / SRX indicada por el propietario.",
   "broker": {
     "name": "Propietario",
-    "brokerage": "The Red Door & Kairos",
+    "brokerage": "The Red Door Restaurant & Kairos Events",
     "phone": "(334) 332-2523",
     "email": "Jeff@thedooris.red",
     "website": "https://thedooris.red/",
     "listingUrl": "https://thedooris.red/",
     "credential": "Contacto directo del propietario"
   },
-  "additionalSellerIntro": "El propietario ofrece una oportunidad de incorporación como socio. Un inversor pasivo puede tratar una participación sin gestión diaria; un socio operador puede participar activamente en la dirección del restaurante y las operaciones de eventos. La estructura, la participación y las responsabilidades se acordarán directamente con el propietario.",
+  "additionalSellerIntro": "The Red Door combina una cocina creativa, un ambiente de restaurante contemporáneo y un bar nocturno de cócteles. Kairos Events & Catering ofrece espacios para recepciones, grandes celebraciones y reuniones privadas, además de catering y coordinación de eventos. El propietario busca un socio que aporte capital; las funciones de gestión diaria, participación y condiciones se acordarán directamente con el propietario.",
   "packageIncludes": "El alcance de la participación, derechos, obligaciones y condiciones de la asociación se tratará directamente con el propietario.",
   "businessMetrics": [
     {
@@ -95,6 +95,14 @@ const config = defineOfficial4CopSfsBusinessListing({
     {
       "label": "Modalidades de asociación",
       "value": "Inversor pasivo o socio operador"
+    },
+    {
+      "label": "Concepto del restaurante",
+      "value": "Cocina creativa y bar de cócteles"
+    },
+    {
+      "label": "Tipo de espacio para eventos",
+      "value": "Bodas, celebraciones privadas y eventos corporativos"
     },
     {
       "label": "Oportunidades disponibles",

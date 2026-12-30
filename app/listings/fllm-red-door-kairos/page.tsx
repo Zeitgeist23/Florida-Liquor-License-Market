@@ -26,8 +26,8 @@ import "../third-party-business-listing-standard.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  "title": "$75,000 Investor or Operating Partner Opportunity | The Red Door & Kairos | Seller Preview",
-  "description": "The owner of The Red Door & Kairos seeks a silent investor or active operating partner with at least $75,000 in liquid capital in Gainesville.",
+  "title": "The Red Door Restaurant & Kairos Events | $75,000 Partner Opportunity | Owner Preview",
+  "description": "Direct-owner $75,000 partnership opportunity at The Red Door, a chef-driven restaurant and cocktail bar, and Kairos Events & Catering in downtown Gainesville.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/listings/fllm-red-door-kairos",
     "languages": {
@@ -65,18 +65,18 @@ const config = defineOfficial4CopSfsBusinessListing({
   "canonicalPath": "/listings/fllm-red-door-kairos",
   "locale": "en",
   "askingPrice": "Not separately valued",
-  "businessLabel": "The Red Door & Kairos — Investor or Operating Partner Sought",
-  "heroSummary": "The owner of The Red Door & Kairos, a recently opened restaurant alongside a downtown Gainesville event venue, is seeking one remaining partner with a minimum of $75,000 in liquid capital. The opportunity is open to either a silent investor or an active operating partner. The owner reports a 4COP SFS / SRX full-liquor license.",
+  "businessLabel": "The Red Door Restaurant & Kairos Events — Partner Sought",
+  "heroSummary": "The principal seeks one remaining silent investor or active operating partner with at least $75,000 in liquid capital. The Red Door is a chef-driven restaurant and late-night cocktail bar in downtown Gainesville. Kairos Events & Catering is a wedding, private celebration and corporate event venue offering catering and event planning services. The owner reports a 4COP SFS / SRX full-liquor license.",
   "broker": {
     "name": "Owner / Principal",
-    "brokerage": "The Red Door & Kairos",
+    "brokerage": "The Red Door Restaurant & Kairos Events",
     "phone": "(334) 332-2523",
     "email": "Jeff@thedooris.red",
     "website": "https://thedooris.red/",
     "listingUrl": "https://thedooris.red/",
     "credential": "Direct owner contact"
   },
-  "additionalSellerIntro": "The principal is seeking a partner who can bring capital to the restaurant and event venue. A silent investor can discuss a passive role, while an operating partner can discuss hands-on management and event operations. Ownership structure, responsibilities and terms are to be agreed directly with the principal.",
+  "additionalSellerIntro": "The Red Door pairs creative, chef-led cuisine with a contemporary dining room and a late-night cocktail bar. Kairos Events & Catering offers flexible spaces for receptions, large celebrations and intimate gatherings, together with catering and event coordination. The principal seeks a partner who can bring capital. A silent investor can discuss a passive role; an operating partner can discuss hands-on management. Participation terms and responsibilities are to be agreed directly with the principal.",
   "packageIncludes": "The scope of participation, ownership rights, obligations and partnership terms are to be discussed directly with the principal.",
   "businessMetrics": [
     {
@@ -95,6 +95,14 @@ const config = defineOfficial4CopSfsBusinessListing({
     {
       "label": "Partner Options",
       "value": "Silent investor or operating partner"
+    },
+    {
+      "label": "Restaurant Concept",
+      "value": "Chef-driven dining & late-night cocktail bar"
+    },
+    {
+      "label": "Event Venue",
+      "value": "Weddings, private parties & corporate events"
     },
     {
       "label": "Partner Openings",
