@@ -457,7 +457,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 </span>
               )}
               <span>
-{partnerCapital ? <>{tr("Minimum liquid partner capital", "Capital líquido mínimo del socio")} · <strong>{tr("Silent investor or active operating partner", "Inversor pasivo o socio operador activo")}</strong></> : quotaPreview ? <strong>{tr("License included in package price","Licencia incluida en el precio")}</strong> : isUnknownLicense ? (
+{partnerCapital ? <>{tr("Minimum liquid cash investment capital sought", "Capital de inversión líquido mínimo requerido")} · <strong>{tr("Silent investor or active operating partner", "Inversor pasivo o socio operador activo")}</strong></> : quotaPreview ? <strong>{tr("License included in package price","Licencia incluida en el precio")}</strong> : isUnknownLicense ? (
                   <>Liquor license included with business · <strong>Exact license type not yet specified</strong></>
                 ) : is2copListing ? (
                   <>{tr("Beer-and-wine privileges only", "Solo cerveza y vino")} · <strong>{tr("No separate quota-license value", "Sin valor separado de licencia de cupo")}</strong></>
@@ -1341,7 +1341,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                       : `${config.county} ${shortLicenseType} Liquor License — Business Purchase Required`}
                   listingCounty={config.county}
                   licenseType={shortLicenseType}
-                  askingPrice={partnerCapital ? `${partnerCapital} ${tr("minimum liquid partner capital", "capital líquido mínimo del socio")}` : usesBusinessFinancing
+                  askingPrice={partnerCapital ? `${partnerCapital} ${tr("minimum liquid cash investment capital sought", "capital de inversión líquido mínimo requerido")}` : usesBusinessFinancing
                     ? isQuotaLeaseOnly
                       ? `${config.packagePrice} business asking price; 4COP Quota available via lease`
                       : `${config.packagePrice} business asking price; no separate quota-license value`

@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   "title": "The Red Door Restaurant & Kairos Events | $75,000 Partner Opportunity | Owner Preview",
-  "description": "Direct-owner $75,000 partnership opportunity at The Red Door, a chef-driven restaurant and cocktail bar, and Kairos Events & Catering in downtown Gainesville.",
+  "description": "Direct-owner partnership opportunity seeking at least $75,000 in liquid cash investment capital at The Red Door, a chef-driven restaurant and cocktail bar, and Kairos Events & Catering in downtown Gainesville.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/listings/fllm-red-door-kairos",
     "languages": {
@@ -66,7 +66,7 @@ const config = defineOfficial4CopSfsBusinessListing({
   "locale": "en",
   "askingPrice": "Not separately valued",
   "businessLabel": "The Red Door Restaurant & Kairos Events — Partner Sought",
-  "heroSummary": "The principal seeks one remaining silent investor or active operating partner with at least $75,000 in liquid capital. The Red Door is a chef-driven restaurant and late-night cocktail bar in downtown Gainesville. Kairos Events & Catering is a wedding, private celebration and corporate event venue offering catering and event planning services. The owner reports a 4COP SFS / SRX full-liquor license.",
+  "heroSummary": "The principal seeks one remaining silent investor or active operating partner with at least $75,000 in liquid cash investment capital. The Red Door is a chef-driven restaurant and late-night cocktail bar in downtown Gainesville. Kairos Events & Catering is a wedding, private celebration and corporate event venue offering catering and event planning services. The owner reports a 4COP SFS / SRX full-liquor license.",
   "broker": {
     "name": "Owner / Principal",
     "brokerage": "The Red Door Restaurant & Kairos Events",
@@ -76,21 +76,22 @@ const config = defineOfficial4CopSfsBusinessListing({
     "listingUrl": "https://thedooris.red/",
     "credential": "Direct owner contact"
   },
-  "additionalSellerIntro": "The Red Door pairs creative, chef-led cuisine with a contemporary dining room and a late-night cocktail bar. Kairos Events & Catering offers flexible spaces for receptions, large celebrations and intimate gatherings, together with catering and event coordination. The principal seeks a partner who can bring capital. A silent investor can discuss a passive role; an operating partner can discuss hands-on management. Participation terms and responsibilities are to be agreed directly with the principal.",
+  "additionalSellerIntro": "The Red Door pairs creative, chef-led cuisine with a contemporary dining room and a late-night cocktail bar. Kairos Events & Catering offers flexible spaces for receptions, large celebrations and intimate gatherings, together with catering and event coordination. The principal seeks a partner with at least $75,000 in liquid cash investment capital. A silent investor can discuss a passive role; an operating partner can discuss hands-on management. Participation terms and responsibilities are to be agreed directly with the principal.",
   "packageIncludes": "The scope of participation, ownership rights, obligations and partnership terms are to be discussed directly with the principal.",
   "businessMetrics": [
     {
-      "label": "Gross Revenue",
-      "value": "Inquire with owner"
+      "label": "Reported Gross Revenue",
+      "value": "$400,000",
+      "description": "Reported gross revenue; the reporting period and current financial figures are subject to confirmation directly with the principal."
     },
     {
       "label": "Cash Flow (SDE)",
       "value": "Inquire with owner"
     },
     {
-      "label": "Minimum Partner Capital",
+      "label": "Minimum Liquid Cash Investment Capital",
       "value": "$75,000",
-      "description": "Minimum liquid capital for either a silent investor or an active operating partner."
+      "description": "At least $75,000 in liquid cash investment capital is sought from either a silent investor or an active operating partner."
     },
     {
       "label": "Partner Options",
@@ -118,13 +119,14 @@ const config = defineOfficial4CopSfsBusinessListing({
   ],
   "opportunitiesHeading": "Partner Opportunity Highlights",
   "opportunities": [
-    "One remaining partner opportunity, as reported by the owner, with a minimum of $75,000 in liquid capital.",
+    "At least $75,000 in liquid cash investment capital sought for one remaining silent investor or active operating partner opportunity.",
+    "Reported gross revenue: $400,000. The reporting period and current financial figures are subject to confirmation directly with the principal.",
     "Silent investor: discuss a passive participation arrangement directly with the principal.",
     "Active operating partner: discuss hands-on restaurant management and event operations directly with the principal.",
     "Partnership structure, responsibilities and financial information are available for discussion directly with the owner."
   ],
   "transitionText": "Operating responsibilities, decision rights and support are subject to agreement directly with the principal.",
-  "confidentialityText": "Minimum partner capital is $75,000. Participation terms, financial documentation, license status and availability are subject to confirmation directly with the principal. FLLM provides advertising only and does not arrange investments, receive funds or act as an intermediary. No return or ownership percentage is represented.",
+  "confidentialityText": "At least $75,000 in liquid cash investment capital is required. Participation terms, financial documentation, license status and availability are subject to confirmation directly with the principal. FLLM provides advertising only and does not arrange investments, receive funds or act as an intermediary. No return or ownership percentage is represented.",
   "countyContext": "Alachua County includes Gainesville, the University of Florida, healthcare institutions, residential communities, and a downtown market supporting restaurants and event venues.",
   "partnerCapital": "$75,000"
 });

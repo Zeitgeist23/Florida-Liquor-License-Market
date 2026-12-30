@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   "title": "The Red Door Restaurant & Kairos Events | Socio desde $75,000 | Vista previa",
-  "description": "Oportunidad de asociación con el propietario de The Red Door, restaurante y bar de cócteles, y Kairos Events & Catering en Gainesville. Capital mínimo: $75,000.",
+  "description": "Oportunidad de asociación con el propietario de The Red Door, restaurante y bar de cócteles, y Kairos Events & Catering en Gainesville. Capital de inversión líquido mínimo requerido: $75,000.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-red-door-kairos",
     "languages": {
@@ -66,7 +66,7 @@ const config = defineOfficial4CopSfsBusinessListing({
   "locale": "es",
   "askingPrice": "Sin valor separado",
   "businessLabel": "The Red Door Restaurant & Kairos Events — Se busca socio",
-  "heroSummary": "El propietario busca un último socio, inversor pasivo o socio operador activo, con al menos $75,000 de capital líquido. The Red Door es un restaurante de cocina creativa dirigida por chefs y bar de cócteles nocturno en el centro de Gainesville. Kairos Events & Catering es un espacio para bodas, celebraciones privadas y eventos corporativos, con servicios de catering y planificación de eventos. Licencia 4COP SFS / SRX indicada por el propietario.",
+  "heroSummary": "El propietario busca un último socio, inversor pasivo o socio operador activo, con al menos $75,000 en capital de inversión líquido en efectivo. The Red Door es un restaurante de cocina creativa dirigida por chefs y bar de cócteles nocturno en el centro de Gainesville. Kairos Events & Catering es un espacio para bodas, celebraciones privadas y eventos corporativos, con servicios de catering y planificación de eventos. Licencia 4COP SFS / SRX indicada por el propietario.",
   "broker": {
     "name": "Propietario",
     "brokerage": "The Red Door Restaurant & Kairos Events",
@@ -76,21 +76,22 @@ const config = defineOfficial4CopSfsBusinessListing({
     "listingUrl": "https://thedooris.red/",
     "credential": "Contacto directo del propietario"
   },
-  "additionalSellerIntro": "The Red Door combina una cocina creativa, un ambiente de restaurante contemporáneo y un bar nocturno de cócteles. Kairos Events & Catering ofrece espacios para recepciones, grandes celebraciones y reuniones privadas, además de catering y coordinación de eventos. El propietario busca un socio que aporte capital; las funciones de gestión diaria, participación y condiciones se acordarán directamente con el propietario.",
+  "additionalSellerIntro": "The Red Door combina una cocina creativa, un ambiente de restaurante contemporáneo y un bar nocturno de cócteles. Kairos Events & Catering ofrece espacios para recepciones, grandes celebraciones y reuniones privadas, además de catering y coordinación de eventos. El propietario busca un socio que aporte al menos $75,000 en capital de inversión líquido en efectivo; las funciones de gestión diaria, participación y condiciones se acordarán directamente con el propietario.",
   "packageIncludes": "El alcance de la participación, derechos, obligaciones y condiciones de la asociación se tratará directamente con el propietario.",
   "businessMetrics": [
     {
-      "label": "Ingresos brutos",
-      "value": "Consultar al propietario"
+      "label": "Ingresos brutos reportados",
+      "value": "$400,000",
+      "description": "Ingresos brutos reportados; el período y las cifras financieras actuales deben confirmarse directamente con el propietario."
     },
     {
       "label": "Flujo de caja (SDE)",
       "value": "Consultar al propietario"
     },
     {
-      "label": "Capital mínimo del socio",
+      "label": "Capital de inversión líquido mínimo",
       "value": "$75,000",
-      "description": "Capital líquido mínimo para un inversor pasivo o un socio operador activo."
+      "description": "Se buscan al menos $75,000 en capital de inversión líquido en efectivo, de un inversor pasivo o socio operador activo."
     },
     {
       "label": "Modalidades de asociación",
@@ -118,13 +119,14 @@ const config = defineOfficial4CopSfsBusinessListing({
   ],
   "opportunitiesHeading": "Aspectos destacados de la oportunidad de asociación",
   "opportunities": [
-    "Una oportunidad de asociación restante, según el propietario, con un mínimo de $75,000 de capital líquido.",
+    "Se buscan al menos $75,000 en capital de inversión líquido en efectivo para la única oportunidad restante, como inversor pasivo o socio operador activo.",
+    "Ingresos brutos reportados: $400,000. El período y las cifras financieras actuales deben confirmarse directamente con el propietario.",
     "Inversor pasivo: tratar directamente con el propietario una posible participación sin gestión diaria.",
     "Socio operador activo: tratar directamente con el propietario las responsabilidades de gestión del restaurante y eventos.",
     "La estructura de participación, las condiciones y los documentos financieros se tratarán directamente con el propietario."
   ],
   "transitionText": "Las responsabilidades operativas, los derechos de decisión y el apoyo se acordarán directamente con el propietario.",
-  "confidentialityText": "La aportación mínima es de $75,000. Las condiciones de participación, documentación financiera, licencias y disponibilidad deben confirmarse con el propietario. FLLM ofrece únicamente publicidad y no organiza inversiones, recibe fondos ni actúa como intermediario. No se prometen rendimientos ni porcentajes de participación.",
+  "confidentialityText": "Se requiere un mínimo de $75,000 en capital de inversión líquido en efectivo. Las condiciones de participación, documentación financiera, licencias y disponibilidad deben confirmarse con el propietario. FLLM ofrece únicamente publicidad y no organiza inversiones, recibe fondos ni actúa como intermediario. No se prometen rendimientos ni porcentajes de participación.",
   "countyContext": "El condado de Alachua incluye Gainesville, la Universidad de Florida, centros de salud, comunidades residenciales y un mercado céntrico para restaurantes y salones de eventos.",
   "partnerCapital": "$75,000"
 });
