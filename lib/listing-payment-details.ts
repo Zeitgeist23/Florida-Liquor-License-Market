@@ -8,6 +8,7 @@ export type ListingPaymentDetails = {
 export function listingPaymentDetails(
   message: string | null | undefined,
 ): ListingPaymentDetails {
+  // Preserve historical amounts; new seller submissions record their exact fee.
   if (message?.includes("Listing option: Featured")) {
     return {
       tier: "featured",
@@ -17,10 +18,11 @@ export function listingPaymentDetails(
     };
   }
 
+  const isNewSellerPrice = /^Listing option: Standard Self-Directed Listing — \$24\.95\s*$/m.test(message || "");
   return {
     tier: "standard",
     tierLabel: "Standard Listing",
-    amount: 14.95,
-    amountLabel: "$14.95",
+    amount: isNewSellerPrice ? 24.95 : 14.95,
+    amountLabel: isNewSellerPrice ? "$24.95" : "$14.95",
   };
 }

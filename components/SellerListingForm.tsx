@@ -245,6 +245,7 @@ export default function SellerListingForm() {
           sale_method: saleMethod,
           seller_certification: Boolean(data.get("seller_certification")),
           fee_agreement: Boolean(data.get("fee_agreement")),
+          fee_version: "seller-2495-v1",
           honey: String(data.get("_honey") || ""),
         }),
       });
@@ -734,7 +735,7 @@ export default function SellerListingForm() {
                   {brokerAssisted ? (
                     <p>No payment is required or charged for this consultation request. Representation begins only under a separate written agreement accepted by the parties.</p>
                   ) : (
-                    <label><input type="checkbox" required name="fee_agreement" value="Accepted" /><span>I understand that $14.95 is a one-time listing-submission fee. Payment does not guarantee publication, and rejected submissions are eligible for a refund.</span></label>
+                    <label><input type="checkbox" required name="fee_agreement" value="Accepted" /><span>I understand that $24.95 is a one-time listing-submission fee, with no recurring base fee. Approved listings remain available until sold, withdrawn, or otherwise removed, subject to ongoing verification. Payment does not guarantee publication, and rejected submissions are eligible for a refund.</span></label>
                   )}
                 </div>
 
@@ -754,7 +755,7 @@ export default function SellerListingForm() {
                         : "Submit Consultation Request — No Charge"
                     : submitting
                       ? "Creating Secure Checkout…"
-                      : "Proceed to Secure Payment — $14.95"}
+                      : "Proceed to Secure Payment — $24.95"}
                 </button>
                 <p className={isError ? styles.errorStatus : styles.status} role="status" aria-live="polite">{status}</p>
               </section>

@@ -11,7 +11,7 @@ Another Vercel preview retry was triggered on July 28, 2026 after the Next.js se
 ## Workflow
 
 1. The seller form saves a private submission in Supabase.
-2. The server creates a new Stripe Checkout Session for $14.95 and attaches the FLLM submission reference as Stripe metadata.
+2. The server creates a new Stripe Checkout Session for $24.95 for new self-directed listings and attaches the FLLM submission reference as Stripe metadata.
 3. Stripe sends `checkout.session.completed` (or `checkout.session.async_payment_succeeded`) to the webhook.
 4. The submission is marked paid and the customer receives the payment-received email from `listings@floridaliquorlicensemarket.com`.
 5. An administrator opens `/admin/listing-submissions`, reviews the paid submission, and clicks **Approve & Publish**.
@@ -53,7 +53,7 @@ Optional:
 
 - `STRIPE_LISTING_PRICE_ID`
 
-When `STRIPE_LISTING_PRICE_ID` is omitted, the server creates the $14.95 one-time line item dynamically.
+New self-directed submissions always use a server-priced $24.95 one-time Checkout Session. Legacy $14.95 charges and broker checkout options are unchanged. Never redirect new self-directed submissions to the legacy $14.95 payment link. Optional monthly Featured requests are handled separately after approval.
 
 ## 3. Configure the Stripe webhook
 

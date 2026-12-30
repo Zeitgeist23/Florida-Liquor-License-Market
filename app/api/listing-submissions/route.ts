@@ -31,26 +31,14 @@ type RequestBody = {
   fee_agreement?: boolean | string;
   sale_method?: string;
   listing_tier?: string;
+  fee_version?: string;
   honey?: string;
 };
 
-const selfDirectedListingOptions = {
-  standard: {
-    label: "Standard Self-Directed Listing",
-    unitAmount: 1495,
-    description:
-      "Standard self-directed marketplace publication after FLLM review.",
-    paymentLink: "https://buy.stripe.com/5kQ7sD8vb8nHcWVdTvebu00",
-  },
-  featured: {
-    label: "Featured Self-Directed Listing",
-    unitAmount: 2495,
-    description:
-      "Featured badge and 30 days of priority marketplace placement after publication, followed by continued Standard listing status until sold or withdrawn.",
-    paymentLink:
-      process.env.STRIPE_FEATURED_LISTING_PAYMENT_LINK ||
-      "https://buy.stripe.com/5kQ00bdPv5bv4qpbLnebu05",
-  },
+const standardListing = {
+  label: "Standard Self-Directed Listing",
+  unitAmount: 2495,
+  description: "One-time self-directed marketplace listing-submission fee. Approved listings remain available until sold, withdrawn, or otherwise removed, subject to ongoing verification. No recurring base fee.",
 } as const;
 
 function accepted(value: boolean | string | undefined) {
@@ -91,8 +79,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const listingTierKey = body.listing_tier === "featured" ? "featured" : "standard";
-    const listingTier = selfDirectedListingOptions[listingTierKey];
+    if (!brokerAssisted && (body.fee_version !== "seller-2495-v1" || body.listing_tier === "featured")) {
+      return NextResponse.json({ error: "Our seller listing options have changed. Please reload the List Your License page to review and accept the new fee before checkout." }, { status: 409 });
+    }
+    const listingTierKey = "standard";
+    const listingTier = standardListing;
     const sellerMessage = brokerAssisted
       ? body.message
       : [
@@ -181,7 +172,8 @@ export async function POST(request: Request) {
         unitAmount: listingTier.unitAmount,
         productName: `FLLM ${listingTier.label}`,
         productDescription: listingTier.description,
-        paymentLink: databaseSaved ? listingTier.paymentLink : undefined,
+        // Do not redirect new sellers to a legacy $14.95 payment link.
+        // The server-priced Stripe Checkout Session is the only new seller checkout.
         metadata: {
           listing_tier: listingTierKey,
           listing_price: String(listingTier.unitAmount),

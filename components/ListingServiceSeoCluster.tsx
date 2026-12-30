@@ -58,7 +58,7 @@ const sellerFaqs = [
   },
   {
     q: "Is there a recurring marketplace fee?",
-    a: "FLLM listing options use one-time submission fees rather than a recurring marketplace subscription. Any separate broker-assisted representation is governed by its own written agreement.",
+    a: "A standard self-directed listing costs $24.95 one time, with no required monthly fee. Approved sellers may separately request optional Featured placement for $14.95 per month. Broker-assisted representation is governed by a separate written agreement.",
   },
 ];
 

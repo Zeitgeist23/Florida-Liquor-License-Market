@@ -84,7 +84,7 @@ const pathDetails = {
     copy:
       "Provide the license details, set your asking price, and receive buyer inquiries directly. You remain responsible for negotiations, professional advice, transfer documents, and closing coordination.",
     button: "Continue with Self-Directed Listing",
-    note: "$14.95 one-time listing-submission fee. No brokerage representation is included.",
+    note: "$24.95 one-time listing-submission fee. Approved listings remain available until sold or withdrawn, subject to ongoing verification. No recurring base fee or brokerage representation.",
   },
   broker: {
     eyebrow: "Standalone Quota License Broker Representation",

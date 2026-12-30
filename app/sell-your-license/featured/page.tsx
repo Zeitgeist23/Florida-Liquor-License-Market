@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import FormsSiteHeader from "@/components/FormsSiteHeader";
-import FeaturedSellerListingForm from "./FeaturedSellerListingForm";
 import styles from "@/app/brokers/list-your-license/broker-listing.module.css";
 
 const siteUrl = "https://www.floridaliquorlicensemarket.com";
@@ -12,7 +11,7 @@ const canonicalUrl = `${siteUrl}/sell-your-license/featured`;
 export const metadata: Metadata = {
   title: "Featured Self-Directed Liquor License Listing | FLLM",
   description:
-    "Create a Featured self-directed Florida liquor-license listing for a one-time $24.95 fee with 30 days of priority marketplace placement.",
+    "Request optional Featured placement for an approved Florida liquor-license listing for $14.95 per month, in addition to the $24.95 one-time base listing fee.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
@@ -20,18 +19,18 @@ export const metadata: Metadata = {
     url: canonicalUrl,
     title: "Featured Self-Directed Listing | Florida Liquor License Market",
     description:
-      "Receive a Featured badge and 30 days of priority marketplace placement while remaining the direct seller contact.",
+      "Receive a Featured badge and priority marketplace placement during the paid upgrade period while remaining the direct seller contact.",
     siteName: "Florida Liquor License Market",
   },
 };
 
 const benefits = [
-  "Featured badge for the first 30 days after publication",
-  "Priority marketplace placement for 30 days",
+  "Featured badge during the paid upgrade period",
+  "Priority marketplace placement during the paid upgrade period",
   "Buyer inquiries directed to the seller",
   "No brokerage representation or FLLM commission",
-  "Listing continues as Standard after the Featured period",
-  "One-time $24.95 listing-submission fee",
+  "Approved listing continues as Standard when the upgrade ends",
+  "Optional $14.95 monthly upgrade; $24.95 one-time base fee",
 ];
 
 export default function FeaturedSelfDirectedListingPage() {
@@ -47,7 +46,8 @@ export default function FeaturedSelfDirectedListingPage() {
     areaServed: { "@type": "State", name: "Florida" },
     offers: {
       "@type": "Offer",
-      price: "24.95",
+      price: "14.95",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: "14.95", priceCurrency: "USD", billingDuration: "P1M" },
       priceCurrency: "USD",
     },
     description:
@@ -66,7 +66,7 @@ export default function FeaturedSelfDirectedListingPage() {
       <div className={styles.headerWrap}>
         <FormsSiteHeader
           primaryActionHref="#featured-seller-form"
-          primaryActionLabel="Create Featured Listing"
+          primaryActionLabel="Request Featured Upgrade"
         />
       </div>
 
@@ -93,31 +93,31 @@ export default function FeaturedSelfDirectedListingPage() {
               <span className={styles.kicker}>Featured Seller Marketplace Listing</span>
               <h1>Give Your Florida Liquor License More Marketplace Visibility</h1>
               <p>
-                Remain the direct seller contact while your approved listing receives a Featured badge and priority placement for its first 30 days on Florida Liquor License Market.
+                Remain the direct seller contact while your approved listing receives a Featured badge and priority placement during each paid upgrade period. Monthly billing requires your separate consent.
               </p>
               <div className={styles.heroActions}>
                 <a className={styles.goldButton} href="#featured-seller-form">
-                  Create Featured Listing
+                  Request Featured Upgrade
                 </a>
                 <Link className={styles.outlineButton} href="/sell-your-license">
                   View Standard Option
                 </Link>
               </div>
-              <small>$24.95 one-time fee · No FLLM commission · Direct buyer inquiries</small>
+              <small>$14.95/month optional upgrade · $24.95 one-time base listing fee</small>
             </div>
             <aside className={styles.priceCard}>
               <span>Featured Self-Directed</span>
               <div className={styles.heroPlans}>
                 <div>
                   <b>Featured</b>
-                  <strong>$24.95</strong>
-                  <small>30-day priority placement</small>
+                  <strong>$14.95/mo</strong>
+                  <small>Priority marketplace placement</small>
                 </div>
               </div>
               <ul>
-                <li>Featured badge for 30 days</li>
-                <li>Priority placement for 30 days</li>
-                <li>Then continues as Standard</li>
+                <li>Featured badge during the paid period</li>
+                <li>Priority placement during the paid period</li>
+                <li>Continues as Standard if upgrade ends</li>
               </ul>
             </aside>
           </div>
@@ -147,13 +147,16 @@ export default function FeaturedSelfDirectedListingPage() {
       <section className={styles.formSection} id="featured-seller-form">
         <div className={styles.shell}>
           <div className={styles.formIntro}>
-            <span>Featured Seller Submission</span>
-            <h2>Create your Featured self-directed listing</h2>
+            <span>Featured Upgrade Request</span>
+            <h2>Request Featured placement for your approved listing</h2>
             <p>
-              Complete the seller and license information below. FLLM reviews submissions before publication. Payment does not guarantee publication; rejected submissions are eligible for a refund.
+              Already have an approved listing? Request the optional upgrade using your listing reference. FLLM will confirm eligibility, billing and cancellation before collecting a separate payment. No automatic charge or publication results from this request.
             </p>
           </div>
-          <FeaturedSellerListingForm />
+          <div className={styles.heroActions}>
+            <a className={styles.goldButton} href="mailto:listings@floridaliquorlicensemarket.com?subject=FLLM%20Featured%20listing%20upgrade%20request&body=Listing%20reference%3A%20%0A%0AI%20would%20like%20details%20on%20the%20optional%20%2414.95%20monthly%20Featured%20upgrade.">Request upgrade by email</a>
+            <Link className={styles.outlineButton} href="/sell-your-license#listing-options">Create a Standard listing</Link>
+          </div>
         </div>
       </section>
 

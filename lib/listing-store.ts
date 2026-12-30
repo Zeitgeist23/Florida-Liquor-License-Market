@@ -277,7 +277,7 @@ function activeFeaturedUntil(details: ApprovedListingDetailsRow | undefined) {
 
   if (
     !details.approved_at ||
-    !details.message?.includes("Listing option: Featured Broker Listing")
+    !/^Listing option: Featured (?:Broker|Self-Directed) Listing — \$24\.95\s*$/m.test(details.message || "")
   ) {
     return undefined;
   }

@@ -355,6 +355,7 @@ const LISTING_AUTOMATION_SCRIPT = `<script id="fllm-listing-automation-v3">
           message: combinedMessage,
           seller_certification: Boolean(data.get('seller_certification')),
           fee_agreement: Boolean(data.get('fee_agreement')),
+          fee_version: 'seller-2495-v1',
           honey: String(data.get('_honey') || '')
         };
 
@@ -372,7 +373,7 @@ const LISTING_AUTOMATION_SCRIPT = `<script id="fllm-listing-automation-v3">
         form.dataset.fllmSubmitting = 'false';
         if (button instanceof HTMLButtonElement) {
           button.disabled = false;
-          button.textContent = 'Continue to Secure Payment — $14.95';
+          button.textContent = 'Continue to Secure Payment — $24.95';
         }
         if (status) {
           status.className = 'seller-status error';

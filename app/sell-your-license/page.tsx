@@ -210,10 +210,10 @@ export default function SellYourLicensePage() {
               Self-Directed Marketplace Alternative
             </strong>
             <h2 style={{ margin: "0 0 8px", color: "#071d33", fontSize: 27 }}>
-              Prefer to manage the transaction yourself? Add 30 days of priority placement for $24.95
+              Want more exposure? Request Featured placement for $14.95 per month
             </h2>
             <p style={{ margin: 0, color: "#536373", lineHeight: 1.65, maxWidth: 760 }}>
-              Featured self-directed listings are designed for experienced sellers who want marketplace exposure while retaining direct control of buyer communications, negotiation and transaction management. They receive a Featured badge and priority placement for the first 30 days after publication, with no FLLM commission on the sale.
+              Featured self-directed listings are designed for experienced sellers who want marketplace exposure while retaining direct control of buyer communications, negotiation and transaction management. An optional monthly upgrade adds a Featured badge and priority marketplace placement during the paid period, with no FLLM commission on the sale. Request the upgrade after your $24.95 one-time listing is approved; no monthly charge starts without your separate agreement.
             </p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "stretch" }}>
@@ -233,10 +233,10 @@ export default function SellYourLicensePage() {
                 whiteSpace: "nowrap",
               }}
             >
-              Create Featured Self-Directed Listing — $24.95
+              Request Featured Upgrade — $14.95/mo
             </Link>
             <span style={{ textAlign: "center", fontSize: 12, color: "#677584" }}>
-              One-time fee · Secure Stripe checkout
+              Optional monthly upgrade · Approval required
             </span>
           </div>
         </div>
