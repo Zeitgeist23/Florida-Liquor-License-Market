@@ -26,8 +26,8 @@ import "../third-party-business-listing-standard.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  "title": "Alachua County Restaurant & Event Venue + 4COP SFS / SRX | Broker Preview",
-  "description": "Owner approval preview for the Gainesville restaurant and event venue business offering with a 4COP SFS / SRX full-liquor license.",
+  "title": "$75,000 Investor or Operating Partner Opportunity | The Red Door & Kairos | Seller Preview",
+  "description": "Seller review preview: Jeffrey Morton seeks one silent investor or active operating partner with at least $75,000 in liquid capital for a Gainesville restaurant and event venue with owner-reported 4COP SFS / SRX licensing.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/listings/fllm-red-door-kairos",
     "languages": {
@@ -61,13 +61,13 @@ const config = defineOfficial4CopSfsBusinessListing({
   "sellerDirect": true,
   "approvalPreview": true,
   "directSfsSellerPreview": true,
-  "showPreviewFinancingCalculator": true,
+  "showPreviewFinancingCalculator": false,
   "businessLabelLinkUrl": "https://www.bizbuysell.com/business-opportunity/restaurant-and-venue-in-the-heart-of-gainesville/2389408/",
   "canonicalPath": "/listings/fllm-red-door-kairos",
   "locale": "en",
   "askingPrice": "Not separately valued",
-  "businessLabel": "The Red Door & Kairos — restaurant and event venue",
-  "heroSummary": "Gainesville restaurant and event venue offered for purchase or an active operating partnership. The $175,000 advertised ask is for the business; the owner seeks an operating partner with at least $75,000 available. The premises are associated with a 4COP SFS / SRX full-liquor license.",
+  "businessLabel": "The Red Door & Kairos — Investor or Operating Partner Sought",
+  "heroSummary": "Jeffrey Morton is seeking one remaining partner with at least $75,000 in liquid capital for The Red Door & Kairos, a recently opened restaurant alongside a downtown Gainesville event venue. Consider either a silent investor role or an active operating partnership. The separate $175,000 business-sale asking price appears in the original advertisement; it is not the required partner contribution. Owner-reported 4COP SFS / SRX license.",
   "broker": {
     "name": "Jeffrey Morton",
     "brokerage": "The Red Door & Kairos",
@@ -77,8 +77,8 @@ const config = defineOfficial4CopSfsBusinessListing({
     "listingUrl": "https://www.bizbuysell.com/business-opportunity/restaurant-and-venue-in-the-heart-of-gainesville/2389408/",
     "credential": "Direct seller contact · public listing name"
   },
-  "additionalSellerIntro": "A recently opened dining concept next to an established downtown Gainesville event venue. The venue opened in January 2025; the restaurant opened in August 2026. An experienced operator can discuss an active management partnership or a business purchase directly with the seller.",
-  "packageIncludes": "The advertised package includes furniture, fixtures, equipment and inventory; it occupies leased premises with a separate restaurant kitchen and dedicated event facilities. Exact transaction assets, lease rights, and the scope of any purchase or operating partnership require seller confirmation.",
+  "additionalSellerIntro": "Jeffrey Morton reports one partner opportunity remaining. A silent investor may discuss a passive role with the owner, or an experienced operator may discuss active participation in day-to-day management. The downtown Gainesville event venue opened in January 2025 and the restaurant in August 2026. The precise ownership interest, responsibilities, investment structure and terms have not been finalized for this preview.",
+  "packageIncludes": "The original advertised business-sale package includes furniture, fixtures, equipment and inventory in leased premises with a separate restaurant kitchen and dedicated event facilities. Any partner's interest in these assets, lease rights, obligations and transaction scope must be confirmed directly with Jeffrey Morton.",
   "businessMetrics": [
     {
       "label": "Gross Revenue",
@@ -95,9 +95,14 @@ const config = defineOfficial4CopSfsBusinessListing({
       "description": "Advertised business purchase ask, not an independent license value."
     },
     {
-      "label": "Operating Partner Capital",
-      "value": "$75,000 minimum",
-      "description": "Capital available for an active operating partner; terms and role to be discussed with seller."
+      "label": "Minimum Partner Capital",
+      "value": "$75,000",
+      "description": "Liquid capital for either a silent investor or an active operating partner; terms to be confirmed."
+    },
+    {
+      "label": "Partner Options",
+      "value": "Silent investor or operating partner",
+      "description": "One remaining opportunity, as reported by the owner."
     },
     {
       "label": "License Classification",
@@ -140,17 +145,19 @@ const config = defineOfficial4CopSfsBusinessListing({
       "description": "Date shown in the business advertisement; event venue opened January 2025 and restaurant August 2026."
     }
   ],
-  "opportunitiesHeading": "Offering Highlights",
+  "opportunitiesHeading": "Partner Opportunity Highlights",
   "opportunities": [
-    "Lead day-to-day operations of a dining concept adjacent to an event venue, or discuss purchasing the business.",
-    "Use the separate kitchen and event facilities to support dining, weddings, private events and beverage service, subject to applicable licensing.",
-    "Consider the advertised included inventory and equipment, subject to due diligence and confirmation of the assets included.",
-    "Discuss operational responsibilities, lease terms and any seller financing directly with the owner; no financing approval or terms are guaranteed."
+    "One remaining partner opportunity, as reported by the owner; minimum $75,000 in liquid capital.",
+    "Silent investor: discuss a passive participation arrangement directly with Jeffrey Morton; no return, distribution, equity percentage or repayment terms are stated.",
+    "Active operating partner: discuss hands-on restaurant management and event operations, responsibilities and ownership terms directly with the owner.",
+    "Recently opened restaurant alongside an established event venue with separate kitchen and event facilities; review actual financial records, lease obligations and licensing before making any decision."
   ],
-  "transitionText": "Support and training depend on the transaction structure and are to be agreed directly with the seller.",
-  "confidentialityText": "Financial records, lease terms, the precise scope of the business offering, and license documentation should be reviewed directly with the seller. No independent valuation or verification of the financial figures or license status is represented.",
-  "sourceDisclosure": "Source: BizBuySell ad #2389408, reviewed December 30, 2026; figures shown are advertised amounts. License classification supplied by the owner-review notes. The seller's contact email is a public restaurant contact, subject to confirmation before publication.",
-  "countyContext": "Alachua County includes Gainesville, the University of Florida, healthcare institutions, residential communities, and a downtown market supporting restaurants and event venues."
+  "transitionText": "Operating responsibilities, decision rights, support and training are subject to agreement with Jeffrey Morton.",
+  "confidentialityText": "The $75,000 is the owner-reported minimum partner capital, not a purchase price, loan, guaranteed return or confirmed ownership percentage. Financial records, obligations, proposed partnership documents, lease and license status require independent review. FLLM provides advertising only and does not arrange investments, accept funds, or act as a transaction intermediary. All inquiries go directly to the owner.",
+  "sourceDisclosure": "Source: BizBuySell ad #2389408, reviewed December 30, 2026, for the original business-sale details and advertised figures. Partner options, minimum capital, one remaining opportunity and license classification are owner-reported through the conversation with James Wigg. Terms and availability remain subject to the owner's approval; contact email is a public restaurant address, subject to confirmation before publication.",
+  "countyContext": "Alachua County includes Gainesville, the University of Florida, healthcare institutions, residential communities, and a downtown market supporting restaurants and event venues.",
+  "packagePricePhrase": "business-sale price as",
+  "partnerCapital": "$75,000"
 });
 
 export default function RedDoorKairosOwnerReviewPage() {

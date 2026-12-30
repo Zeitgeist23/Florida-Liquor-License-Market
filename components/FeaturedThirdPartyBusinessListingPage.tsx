@@ -48,6 +48,8 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   marketMedianAskingPriceNumber?: number;
   packagePrice: string;
   packagePriceNumber: number;
+  /** Minimum partner capital for a direct-seller approval preview; separate from the business-sale asking price. */
+  partnerCapital?: string;
   licenseType: "4COP Quota" | "3PS Quota / Package Store" | "4COP SFS/SRX" | "2COP Beer & Wine" | "Liquor License Included";
   licenseClass?: "quota" | "sfs" | "2cop";
   sellerDirect?: boolean;
@@ -246,6 +248,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
   const directQuota = config.approvalPreview && config.directQuotaPreview && config.licenseType === "4COP Quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
   const directSfsSeller = Boolean(config.approvalPreview && config.sellerDirect && config.directSfsSellerPreview && isSfsListing && config.broker.email);
+  const partnerCapital = directSfsSeller ? config.partnerCapital : undefined;
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
   const beerWinePreview = is2copListing && config.brokerBeerWinePreview;
   const isNonQuotaBusiness = isSfsListing || is2copListing;
@@ -417,7 +420,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
               ) : null}
             </div>
             <span className="marketplace-listing-kicker">
-              {config.sellerDirect ? tr("Direct Seller Business Listing", "Anuncio de negocio de venta directa") : tr("Featured Third-Party Broker Listing", "Anuncio destacado de corredor externo")}
+              {partnerCapital ? tr("Direct Owner Partnership Opportunity", "Oportunidad de asociación directa con el propietario") : config.sellerDirect ? tr("Direct Seller Business Listing", "Anuncio de negocio de venta directa") : tr("Featured Third-Party Broker Listing", "Anuncio destacado de corredor externo")}
             </span>
             <h1>
               <span className="marketplace-listing-title-line">
@@ -442,7 +445,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 )}
               </span>
             </h1>
-            <p className="marketplace-listing-price">{config.packagePrice}</p>
+            <p className="marketplace-listing-price">{partnerCapital || config.packagePrice}</p>
             <div className="featured-business-package-alert">
               {!isSfsListing && (
                 <span className="featured-business-package-badge">
@@ -454,7 +457,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 </span>
               )}
               <span>
-{quotaPreview ? <strong>{tr("License included in package price","Licencia incluida en el precio")}</strong> : isUnknownLicense ? (
+{partnerCapital ? <>{tr("Minimum liquid partner capital", "Capital líquido mínimo del socio")} · <strong>{tr("Silent investor or active operating partner", "Inversor pasivo o socio operador activo")}</strong></> : quotaPreview ? <strong>{tr("License included in package price","Licencia incluida en el precio")}</strong> : isUnknownLicense ? (
                   <>Liquor license included with business · <strong>Exact license type not yet specified</strong></>
                 ) : is2copListing ? (
                   <>{tr("Beer-and-wine privileges only", "Solo cerveza y vino")} · <strong>{tr("No separate quota-license value", "Sin valor separado de licencia de cupo")}</strong></>
@@ -483,12 +486,12 @@ export default function FeaturedThirdPartyBusinessListingPage({
               </span>
               {!config.approvalPreview ? <ListingViewCount listingRef={config.listingReference} locale={isSpanish?"es":"en"} /> : null}
               <span className="marketplace-listing-broker-badge">
-                {config.sellerDirect ? tr("Seller Direct · Business Sale", "Venta directa · Venta de negocio") : tr("Featured · Third-Party Broker", "Destacado · Corredor externo")}
+                {partnerCapital ? tr("Owner Direct · Partner Sought", "Propietario directo · Se busca socio") : config.sellerDirect ? tr("Seller Direct · Business Sale", "Venta directa · Venta de negocio") : tr("Featured · Third-Party Broker", "Destacado · Corredor externo")}
               </span>
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-{beerWinePreview || directSfsSeller ? <BrokerContactLink listingReference={config.listingReference} label={tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota || brokerEmailForm ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
+{beerWinePreview || directSfsSeller ? <BrokerContactLink listingReference={config.listingReference} label={partnerCapital ? tr("Inquire About the Partnership", "Solicitar información sobre la asociación") : tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota || brokerEmailForm ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
@@ -932,7 +935,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
               </div>
 
               <section className="marketplace-listing-section">
-                <h2>{tr("About This Business & License Listing", "Acerca de este anuncio de negocio y licencia")}</h2>
+                <h2>{partnerCapital ? tr("About This Partnership Opportunity & License", "Acerca de esta oportunidad de asociación y licencia") : tr("About This Business & License Listing", "Acerca de este anuncio de negocio y licencia")}</h2>
                 <p>
                   <strong className={!is2copListing && !isSfsListing ? "featured-business-sfs-lead" : undefined}>{is2copListing ? tr("Business & 2COP Beer & Wine License:", "Negocio y licencia 2COP de cerveza y vino:") : isSfsListing ? tr("Business & 4COP SFS / SRX Full-Liquor License:", "Negocio y licencia completa de bebidas alcohólicas 4COP SFS / SRX:") : tr("Business purchase required:", "Compra del negocio requerida:")}</strong>{is2copListing ? tr(" the seller offers the 2COP beer-and-wine license with the operating ", " la vendedora ofrece la licencia 2COP de cerveza y vino junto con el ") : isSfsListing ? tr(" the license is tied to the qualifying restaurant operation and licensed premises associated with the ", " la licencia está vinculada a la operación del restaurante que cumple los requisitos y al local autorizado asociado con el ") : isQuotaLeaseOnly ? tr(" the operating business is offered for sale and a 4COP Quota license is available via lease for the associated ", " el negocio operativo se ofrece a la venta y una licencia 4COP de cupo está disponible mediante arrendamiento para el negocio asociado ") : isSeparateQuotaOffer ? tr(" the operating business is offered for sale, and the 4COP Quota license is also offered separately for the associated ", " el negocio operativo se ofrece a la venta y la licencia 4COP de cupo también se ofrece por separado para el negocio asociado ") : tr(" the license is being offered only in connection with the acquisition of the associated ", " la licencia se ofrece únicamente junto con la adquisición del negocio asociado ")}
                   {config.businessLabelLinkUrl && !config.singleExternalLinks ? (
@@ -1055,7 +1058,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     </>
                   ) : (
                     <>
-                      {tr("The total asking price for the", "El precio total solicitado por el")}{" "}
+                      {partnerCapital ? tr("Separately, the original advertisement lists the", "Por separado, el anuncio original indica que el") : tr("The total asking price for the", "El precio total solicitado por el")}{" "}
                       {config.packagePriceExternalLink ? (
                         <a
                           className="featured-business-seller-link featured-business-glimmer-link"
@@ -1085,9 +1088,9 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 {!isSeparateQuotaOffer ? (
                   <div className="package-total">
                   <strong>
-                    {config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
+                    {partnerCapital ? tr("Separate advertised business-sale price", "Precio de venta del negocio anunciado por separado") : config.approvalPreview && config.previewLicenseNote ? tr("Business assets", "Activos del negocio") : tr("Business + license package", "Paquete de negocio + licencia")}: {config.packagePrice}.
                   </strong>{" "}
-{(quotaPreview || directQuota) ? tr("The quota license is included in the sale of the business.","La venta del negocio incluye la licencia de cupo limitado.") : is2copListing
+{partnerCapital ? tr("This is not the partner capital requirement. The license is not a separately transferable quota asset; any ownership changes and licensing requirements must be independently reviewed.", "No corresponde al capital requerido al socio. La licencia no es un activo de cupo transferible por separado; los cambios de titularidad y requisitos de licencia deben revisarse de forma independiente.") : (quotaPreview || directQuota) ? tr("The quota license is included in the sale of the business.","La venta del negocio incluye la licencia de cupo limitado.") : is2copListing
                     ? beerWinePreview ? tr("FLLM assigns no separate value to the non-quota 2COP beer and wine license. The premises are leased.", "FLLM no asigna un valor independiente a la licencia 2COP de cerveza y vino sin cupo. El local es alquilado.") : tr("The 2COP beer-and-wine license is not a quota license. FLLM assigns it no separate license value. The business asking price excludes the separately advertised real estate and inventory unless the seller confirms otherwise.", "La licencia 2COP de cerveza y vino no es una licencia de cupo. FLLM no le asigna un valor separado. El precio solicitado del negocio excluye el inmueble y el inventario anunciados por separado, salvo confirmación distinta de la vendedora.")
                     : isSfsListing
                     ? config.approvalPreview && config.previewLicenseNote
@@ -1331,14 +1334,14 @@ export default function FeaturedThirdPartyBusinessListingPage({
 {quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
                   directBrokerEmail={directQuota || beerWinePreview || brokerEmailForm || directSfsSeller ? config.broker.email : undefined}
                   listingReference={config.listingReference}
-                  listingRequested={isNonQuotaBusiness
+                  listingRequested={partnerCapital ? `${config.county} — ${config.businessLabel}` : isNonQuotaBusiness
                     ? `${config.county} ${shortLicenseType} Restaurant Business`
                     : isSeparateQuotaOffer
                       ? `${config.county} ${shortLicenseType} Liquor License + ${config.businessLabel}`
                       : `${config.county} ${shortLicenseType} Liquor License — Business Purchase Required`}
                   listingCounty={config.county}
                   licenseType={shortLicenseType}
-                  askingPrice={usesBusinessFinancing
+                  askingPrice={partnerCapital ? `${partnerCapital} ${tr("minimum liquid partner capital", "capital líquido mínimo del socio")}; ${config.packagePrice} ${tr("separate advertised business-sale price", "precio de venta por separado")}` : usesBusinessFinancing
                     ? isQuotaLeaseOnly
                       ? `${config.packagePrice} business asking price; 4COP Quota available via lease`
                       : `${config.packagePrice} business asking price; no separate quota-license value`
@@ -1355,14 +1358,14 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   inquiryTypeOverride={config.sellerDirect ? undefined : "Specific Buyer Featured Business Package Inquiry"}
                   locale={config.locale}
                   previewCaptureOnly={Boolean(config.approvalPreview && !beerWinePreview)}
-                  showFinancingCalculator={usesBusinessFinancing && (!config.approvalPreview || Boolean(config.showPreviewFinancingCalculator))}
+                  showFinancingCalculator={!partnerCapital && usesBusinessFinancing && (!config.approvalPreview || Boolean(config.showPreviewFinancingCalculator))}
                   financingCalculatorMode={usesBusinessFinancing ? "sba-business" : "license"}
                   financingPurchasePrice={usesBusinessFinancing ? config.packagePriceNumber : quotaMarketReferenceNumber}
                   financingDownPayment={usesBusinessFinancing ? Math.round(config.packagePriceNumber * 0.1) : undefined}
 />}
               </div>
 
-              {isNonQuotaBusiness ? (
+              {partnerCapital ? null : isNonQuotaBusiness ? (
                 <section
                   className="marketplace-listing-finance-promo marketplace-listing-ira-promo"
                   aria-labelledby="listing-ira-rollover-title"

@@ -26,8 +26,8 @@ import "@/app/listings/third-party-business-listing-standard.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  "title": "Restaurante y salón de eventos en Alachua + 4COP SFS / SRX | Broker Preview",
-  "description": "Vista previa para aprobación del propietario de un restaurante y salón de eventos en Gainesville con licencia completa 4COP SFS / SRX.",
+  "title": "Inversor o socio operador desde $75,000 | The Red Door & Kairos | Vista previa",
+  "description": "Vista previa para aprobación: Jeffrey Morton busca un inversor pasivo o socio operador activo con al menos $75,000 en capital líquido para un restaurante y salón de eventos en Gainesville con licencia 4COP SFS / SRX declarada por el propietario.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/es/listings/fllm-red-door-kairos",
     "languages": {
@@ -61,13 +61,13 @@ const config = defineOfficial4CopSfsBusinessListing({
   "sellerDirect": true,
   "approvalPreview": true,
   "directSfsSellerPreview": true,
-  "showPreviewFinancingCalculator": true,
+  "showPreviewFinancingCalculator": false,
   "businessLabelLinkUrl": "https://www.bizbuysell.com/business-opportunity/restaurant-and-venue-in-the-heart-of-gainesville/2389408/",
   "canonicalPath": "/es/listings/fllm-red-door-kairos",
   "locale": "es",
   "askingPrice": "Sin valor separado",
-  "businessLabel": "The Red Door & Kairos — restaurante y salón de eventos",
-  "heroSummary": "Restaurante y salón de eventos en Gainesville ofrecidos en venta o para una sociedad operativa activa. Los $175,000 anunciados corresponden al negocio; el propietario busca un socio operador con al menos $75,000 disponibles. El local está asociado con una licencia completa 4COP SFS / SRX.",
+  "businessLabel": "The Red Door & Kairos — Se busca inversor o socio operador",
+  "heroSummary": "Jeffrey Morton busca un último socio con al menos $75,000 en capital líquido para The Red Door & Kairos, un restaurante de apertura reciente junto a un salón de eventos en el centro de Gainesville. Se contempla un inversor pasivo o un socio operador activo. El precio de venta del negocio de $175,000 figura por separado en el anuncio original; no es la aportación requerida al socio. Licencia 4COP SFS / SRX declarada por el propietario.",
   "broker": {
     "name": "Jeffrey Morton",
     "brokerage": "The Red Door & Kairos",
@@ -77,8 +77,8 @@ const config = defineOfficial4CopSfsBusinessListing({
     "listingUrl": "https://www.bizbuysell.com/business-opportunity/restaurant-and-venue-in-the-heart-of-gainesville/2389408/",
     "credential": "Contacto directo del vendedor · nombre del anuncio público"
   },
-  "additionalSellerIntro": "Un concepto gastronómico de apertura reciente junto a un salón de eventos establecido en el centro de Gainesville. El salón abrió en enero de 2025 y el restaurante en agosto de 2026. Un operador con experiencia puede consultar directamente con el vendedor sobre una sociedad de gestión activa o la compra del negocio.",
-  "packageIncludes": "La oferta anunciada incluye muebles, instalaciones, equipo e inventario. Ocupa un local arrendado con cocina independiente y espacios para eventos. Los activos exactos, derechos de arrendamiento y alcance de la compra o sociedad operativa requieren confirmación del vendedor.",
+  "additionalSellerIntro": "Jeffrey Morton indica que queda una oportunidad de incorporación como socio. Un inversor pasivo puede tratar su participación con el propietario; un operador experimentado puede conversar sobre la gestión diaria activa. El salón de eventos abrió en enero de 2025 y el restaurante en agosto de 2026. La participación, responsabilidades, estructura y condiciones aún no se han concretado para esta vista previa.",
+  "packageIncludes": "El paquete de venta anunciado incluye muebles, instalaciones, equipo e inventario en un local arrendado con cocina independiente y espacios para eventos. Toda participación del socio en los activos, derechos de arrendamiento, obligaciones y alcance de la operación requiere confirmación directa de Jeffrey Morton.",
   "businessMetrics": [
     {
       "label": "Ingresos brutos",
@@ -95,9 +95,14 @@ const config = defineOfficial4CopSfsBusinessListing({
       "description": "Precio de compra anunciado para el negocio, sin valor independiente de la licencia."
     },
     {
-      "label": "Capital para socio operador",
-      "value": "$75,000 mínimo",
-      "description": "Capital disponible para un socio operador activo; funciones y condiciones a tratar con el vendedor."
+      "label": "Capital mínimo del socio",
+      "value": "$75,000",
+      "description": "Capital líquido para un inversor pasivo o un socio operador activo; condiciones por confirmar."
+    },
+    {
+      "label": "Modalidades de asociación",
+      "value": "Inversor pasivo o socio operador",
+      "description": "Una oportunidad restante, según el propietario."
     },
     {
       "label": "Clasificación de la licencia",
@@ -140,17 +145,19 @@ const config = defineOfficial4CopSfsBusinessListing({
       "description": "Fecha del anuncio; el salón abrió en enero de 2025 y el restaurante en agosto de 2026."
     }
   ],
-  "opportunitiesHeading": "Aspectos destacados de la oferta",
+  "opportunitiesHeading": "Aspectos destacados de la oportunidad de asociación",
   "opportunities": [
-    "Dirigir las operaciones diarias de un concepto gastronómico junto a un salón de eventos o negociar la compra del negocio.",
-    "Aprovechar la cocina independiente y las instalaciones para eventos, bodas, reuniones privadas y servicio de bebidas, sujeto a las licencias aplicables.",
-    "Considerar el inventario y equipo anunciados como incluidos, sujetos a la debida diligencia y confirmación de los activos incluidos.",
-    "Tratar directamente con el vendedor las responsabilidades operativas, el arrendamiento y cualquier financiación del vendedor, sin garantía de aprobación o condiciones."
+    "Queda una oportunidad de incorporación como socio, según el propietario; mínimo de $75,000 en capital líquido.",
+    "Inversor pasivo: trate directamente con Jeffrey Morton una posible participación pasiva; no se indican rendimientos, distribuciones, porcentajes de participación ni condiciones de reembolso.",
+    "Socio operador activo: trate directamente con el propietario la gestión del restaurante y eventos, las responsabilidades y las condiciones de participación.",
+    "Restaurante de apertura reciente junto a un salón de eventos establecido, con cocina e instalaciones independientes; revise los estados financieros, obligaciones de arrendamiento y licencias antes de tomar cualquier decisión."
   ],
-  "transitionText": "El apoyo y la capacitación dependen de la estructura de la transacción y deben acordarse directamente con el vendedor.",
-  "confidentialityText": "Los estados financieros, términos de arrendamiento, alcance exacto de la oferta y documentos de licencia deben revisarse directamente con el vendedor. No se afirma una valoración ni verificación independiente de cifras financieras o estado de licencia.",
-  "sourceDisclosure": "Fuente: anuncio de BizBuySell n.º 2389408, revisado el 30 de diciembre de 2026. Las cifras son los importes anunciados. La clasificación de licencia procede de las notas de revisión del propietario. El correo es un contacto público del restaurante, sujeto a confirmación antes de publicar.",
-  "countyContext": "El condado de Alachua incluye Gainesville, la Universidad de Florida, centros de salud, comunidades residenciales y un mercado céntrico para restaurantes y salones de eventos."
+  "transitionText": "Las responsabilidades operativas, derechos de decisión, apoyo y capacitación están sujetos a acuerdo con Jeffrey Morton.",
+  "confidentialityText": "Los $75,000 son el capital mínimo para el socio declarado por el propietario, no un precio de compra, préstamo, rendimiento garantizado ni porcentaje de participación confirmado. Los estados financieros, obligaciones, documentos de asociación, arrendamiento y estado de la licencia requieren revisión independiente. FLLM solo ofrece publicidad y no organiza inversiones, recibe fondos ni actúa como intermediario. Todas las consultas se dirigen al propietario.",
+  "sourceDisclosure": "Fuente: anuncio de BizBuySell n.º 2389408, revisado el 30 de diciembre de 2026, para los detalles de venta y cifras anunciadas. Las modalidades de asociación, capital mínimo, una oportunidad restante y clasificación de licencia fueron comunicadas por el propietario a James Wigg. Condiciones y disponibilidad sujetas a aprobación del propietario; el correo es un contacto público del restaurante pendiente de confirmación antes de publicar.",
+  "countyContext": "El condado de Alachua incluye Gainesville, la Universidad de Florida, centros de salud, comunidades residenciales y un mercado céntrico para restaurantes y salones de eventos.",
+  "packagePricePhrase": "precio de venta del negocio es",
+  "partnerCapital": "$75,000"
 });
 
 export default function RedDoorKairosOwnerReviewPage() {
