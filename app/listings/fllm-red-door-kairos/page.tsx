@@ -69,7 +69,7 @@ const config = defineOfficial4CopSfsBusinessListing({
   "businessLabel": "The Red Door & Kairos — restaurant and event venue",
   "heroSummary": "Gainesville restaurant and event venue offered for purchase or an active operating partnership. The $175,000 advertised ask is for the business; the owner seeks an operating partner with at least $75,000 available. The premises are associated with a 4COP SFS / SRX full-liquor license.",
   "broker": {
-    "name": "Jefferey Morton",
+    "name": "Jeffrey Morton",
     "brokerage": "The Red Door & Kairos",
     "phone": "(334) 332-2523",
     "email": "Jeff@thedooris.red",
