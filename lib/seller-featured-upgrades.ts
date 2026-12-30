@@ -95,7 +95,7 @@ async function byId(id: string) {
   if (rows.length !== 1) throw new Error("Featured enrollment not found.");
   return rows[0];
 }
-async function current(submissionId: string) {
+async function current(submissionId: string): Promise<Upgrade | null> {
   const rows = await db<Upgrade>(TABLE,{submission_id:"eq."+submissionId,state:OPEN_STATES,select:"*",limit:"2"});
   if (rows.length > 1) throw new Error("Conflicting featured enrollments.");
   return rows[0] || null;
@@ -147,7 +147,7 @@ export async function createFeaturedCheckout(submissionId: string) {
   const listing = await eligible(s);
   const endpoint=await stripe<{status:string;url:string;enabled_events:string[]}>("webhook_endpoints/we_1UAYT51LFXNUhoXjMTTt7Akk");
   if(endpoint.status!=="enabled" || endpoint.url!==SITE+"/api/stripe/webhook" || (!endpoint.enabled_events.includes("*") && !REQUIRED_EVENTS.every(event=>endpoint.enabled_events.includes(event)))) throw new FeaturedUpgradeError("Featured billing is not ready: required Stripe webhooks are not enabled.");
-  let row = await current(submissionId);
+  let row: Upgrade | null = await current(submissionId);
   if(row && (row.listing_id!==listing.id || row.source_ref!==listing.source_ref || row.seller_email!==emailKey(s.email)))
     throw new FeaturedUpgradeError("Listing or seller identity changed; review the existing upgrade.");
   if(row?.risk_hold) throw new FeaturedUpgradeError("Payment review required before any additional billing.");
