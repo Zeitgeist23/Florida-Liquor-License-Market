@@ -51,6 +51,21 @@ async function processPaidCheckout(session: StripeCheckoutSession) {
     throw new Error("Stripe session is missing the submission reference.");
 
   let existing = await getSubmissionByRef(submissionRef);
+  // Legacy payment links and old in-flight sessions remain valid for their
+  // original submissions, but must never fulfill a new $24.95 seller order.
+  const newSellerOrder =
+    /^Listing option: Standard Self-Directed Listing — \$24\.95\s*$/m.test(existing?.message || "") ||
+    (session.metadata?.recovery_version === "self_v1" &&
+      session.metadata.listing_tier === "standard" &&
+      session.metadata.listing_price === "2495");
+  if (newSellerOrder && (
+    session.payment_status !== "paid" ||
+    session.amount_total !== 2495 ||
+    session.currency !== "usd" ||
+    session.mode !== "payment"
+  )) {
+    throw new Error("New self-directed listing payment does not match the expected one-time USD 24.95 fee.");
+  }
   if (!existing && session.metadata?.recovery_version === "self_v1") {
     const metadata = session.metadata;
     const featured = metadata.listing_tier === "featured";

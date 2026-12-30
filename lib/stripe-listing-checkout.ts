@@ -6,6 +6,9 @@ export type StripeCheckoutSession = {
   id: string;
   url: string | null;
   payment_status?: "paid" | "unpaid" | "no_payment_required";
+  amount_total?: number | null;
+  currency?: string | null;
+  mode?: "payment" | "setup" | "subscription";
   client_reference_id?: string | null;
   metadata?: Record<string, string> | null;
   payment_intent?: string | null;
