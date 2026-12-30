@@ -239,6 +239,8 @@ export default function FeaturedThirdPartyBusinessListingPage({
           : "3PS Quota";
   const isUnknownLicense = config.licenseType === "Liquor License Included";
   const quotaPreview = config.approvalPreview && isUnknownLicense && config.licenseClass === "quota";
+  const brokerEmailForm = ["FLLM-ANTEZZA", "FLLM-MELLO", "FLLM-DESAMOURS", "FLLM-RUMIJA"].includes(config.listingReference);
+  const includedOnly = config.listingReference === "FLLM-ANTEZZA";
   const directQuota = config.approvalPreview && config.directQuotaPreview && config.licenseType === "4COP Quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
@@ -268,7 +270,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
   );
   const quotaMarketReference = config.marketMedianAskingPrice ?? config.askingPrice;
   const quotaMarketReferenceNumber =
-    config.marketMedianAskingPriceNumber ?? config.askingPriceNumber;
+    config.marketMedianAskingPriceNumber ?? (includedOnly ? config.packagePriceNumber : config.askingPriceNumber);
   const usesFllmMedian = Boolean(
     config.marketMedianAskingPrice && config.marketMedianAskingPriceNumber,
   );
@@ -464,7 +466,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 ) : usesFllmMedian ? (
                   <>{tr("FLLM", "FLLM")} {countyShort} {tr("median disclosed 4COP ask", "mediana de precios publicados 4COP")} {quotaMarketReference} · <strong>{tr("License not offered separately", "La licencia no se ofrece por separado")}</strong></>
                 ) : (
-                  <>{tr("Included", "Incluida")} {shortLicenseType} {tr("allocated value", "valor asignado")} {config.askingPrice} · <strong>{tr("License not offered separately", "La licencia no se ofrece por separado")}</strong></>
+                  includedOnly ? <strong>{tr("4COP quota license included with the business only", "Licencia 4COP incluida solo con el negocio")}</strong> : <>{tr("Included", "Incluida")} {shortLicenseType} {tr("allocated value", "valor asignado")} {config.askingPrice} · <strong>{tr("License not offered separately", "La licencia no se ofrece por separado")}</strong></>
                 )}
               </span>
             </div>
@@ -483,7 +485,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-{beerWinePreview ? <BrokerContactLink listingReference={config.listingReference} label={tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
+{beerWinePreview ? <BrokerContactLink listingReference={config.listingReference} label={tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota || brokerEmailForm ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
@@ -1108,7 +1110,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                         `The included ${shortLicenseType} quota license is not being offered separately. For market context, FLLM's current ${config.county} median disclosed asking price for comparable standalone 4COP quota-license inventory is ${quotaMarketReference}. This county median is not an appraisal or an allocated value for the specific license included in this business package.`,
                         `La licencia de cupo ${shortLicenseType} incluida no se ofrece por separado. Como referencia de mercado, la mediana actual de precios publicados por FLLM para inventario comparable de licencias 4COP de cupo independientes en ${config.county} es ${quotaMarketReference}. Esta mediana del condado no es una tasación ni un valor asignado a la licencia específica incluida en este paquete comercial.`,
                       )
-                    : `The ${shortLicenseType} liquor license is displayed on FLLM at ${config.askingPrice}. Purchase of the associated business is required, and the license is not currently being offered separately.`}
+                    : includedOnly ? tr("The 4COP quota license is included with the business and is not offered separately.", "La licencia 4COP está incluida con el negocio y no se ofrece por separado.") : `The ${shortLicenseType} liquor license is displayed on FLLM at ${config.askingPrice}. Purchase of the associated business is required, and the license is not currently being offered separately.`}
                   </div>
                 ) : null}
 
@@ -1323,7 +1325,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   </a>
                 ) : null}
 {quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
-                  directBrokerEmail={directQuota || beerWinePreview ? config.broker.email : undefined}
+                  directBrokerEmail={directQuota || beerWinePreview || brokerEmailForm ? config.broker.email : undefined}
                   listingReference={config.listingReference}
                   listingRequested={isNonQuotaBusiness
                     ? `${config.county} ${shortLicenseType} Restaurant Business`
@@ -1342,7 +1344,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                         ? `${config.packagePrice} business asking price; 4COP Quota offered separately; seller financing available`
                         : usesFllmMedian
                           ? `${quotaMarketReference} FLLM county median disclosed ask; ${config.packagePrice} total business package`
-                          : `${config.askingPrice} license asking price; ${config.packagePrice} total business package`}
+                          : includedOnly ? config.packagePrice + " including the 4COP quota license" : `${config.askingPrice} license asking price; ${config.packagePrice} total business package`}
                   listingStatus={statusLabel}
                   listingUrl={config.canonicalPath}
                   recipientKind={config.sellerDirect ? "seller" : "broker"}

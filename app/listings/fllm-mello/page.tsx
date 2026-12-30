@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { businessQuotaListings } from "@/lib/business-quota-listings";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage, {
@@ -175,5 +177,6 @@ async function buildConfig(): Promise<FeaturedThirdPartyBusinessListingConfig> {
 
 export default async function LeonardMelloFeaturedListingPage() {
   const config = await buildConfig();
+  if (!businessQuotaListings.some(row => row.listingReference === "FLLM-MELLO" && row.packagePriceNumber === config.packagePriceNumber)) redirect("/listings");
   return <FeaturedThirdPartyBusinessListingPage config={config} />;
 }

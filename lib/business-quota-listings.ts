@@ -199,12 +199,12 @@ export const businessQuotaListingRecords: BusinessQuotaListing[] = [
     transactionType: "Asset Sale",
     realEstateStatus: "lease_only",
     realEstateEvidenceUrl: "https://sunshineagle.com/deal-listing/upscale-cocktail-lounge-with-4cop-quota-license/?back=https%3A%2F%2Fsunshineagle.com%2Fpremium-listings%2F&source&listing_button_text=Inquire%20About%20This%20Listing&listing_button_color&css_source=7799&json_url=https://sunshineagle.dealrelations.com/listings/upscale-cocktail-lounge-with-4cop-quota-license.json?item_id=5534",
-    packagePrice: "$899,000",
-    packagePriceNumber: 899_000,
+    packagePrice: "$799,000",
+    packagePriceNumber: 799_000,
     grossRevenueNumber: 897_270,
     sdeNumber: 224_862,
     ebitdaNumber: 172_862,
-    allocatedLicenseValue: "$460,000",
+    allocatedLicenseValue: "Included with business",
     brokerName: "Alessandro Antezza",
     brokerage: "SUNSHINEAGLE LLC",
     featured: true,
@@ -214,7 +214,7 @@ export const businessQuotaListingRecords: BusinessQuotaListing[] = [
   {
     listingReference: "FLLM-DESAMOURS",
     href: "/listings/fllm-desamours",
-    sourceListingUrls: ["https://www.bizbuysell.com/business-opportunity/iconic-jensen-beach-bar-for-sale-w-4-cop-license/2486902/", "https://myexitplan.com/listing/iconic-jensen-beach-bar-for-sale-w-4-cop-license/"],
+    sourceListingUrls: ["https://myexitplan.com/listing/iconic-jensen-beach-bar-for-sale-w-4-cop-license/","https://www.bizbuysell.com/business-opportunity/iconic-jensen-beach-bar-for-sale-w-4-cop-license/2486902/"],
     county: "Martin County",
     countyHref: "/counties/martin",
     licenseType: "4COP Quota",
@@ -226,8 +226,8 @@ export const businessQuotaListingRecords: BusinessQuotaListing[] = [
     transactionType: "Asset Sale",
     realEstateStatus: "lease_only",
     realEstateEvidenceUrl: "https://www.bizquest.com/business-for-sale/iconic-jensen-beach-bar-for-sale-w-4-cop-license/BW2486902/",
-    packagePrice: "$650,000",
-    packagePriceNumber: 650_000,
+    packagePrice: "$700,000",
+    packagePriceNumber: 700_000,
     allocatedLicenseValue: "$600,000 est.",
     brokerName: "JR DesAmours",
     brokerage: "Business Exit Advisors",
@@ -268,7 +268,7 @@ export const businessQuotaListingRecords: BusinessQuotaListing[] = [
     listingReference: "FLLM-MELLO",
     inventoryReferences: ["FLLM-265072"],
     href: "/listings/fllm-mello",
-    sourceListingUrls: ["https://www.bizbuysell.com/business-opportunity/delray-beach-restaurant-for-sale-steps-from-atlantic-ave/2543468/", "https://www.wesellrestaurants.com/restaurant-for-sale/delray-beach-restaurant-for-sale-steps-from-atlantic-ave/33116"],
+    sourceListingUrls: ["https://www.wesellrestaurants.com/restaurant-for-sale/delray-beach-restaurant-for-sale-steps-from-atlantic-ave/33116","https://www.bizbuysell.com/business-opportunity/delray-beach-restaurant-for-sale-steps-from-atlantic-ave/2543468/"],
     county: "Palm Beach County",
     countyHref: "/counties/palm-beach",
     licenseType: "4COP Quota",
@@ -3560,6 +3560,10 @@ export const BUSINESS_LISTING_DISPLAY_LIMIT = 24;
 // Reviewed Dec 26, 2026. No sequence-number or featured-tier exemptions.
 // Evidence must match the exact package, not a similarly named business or its license allocation.
 const reviewedOffers: Record<string, readonly [string,string,number,string,string]> = {
+ // Broker ads checked Dec 30, 2026. Package prices include the license.
+ "FLLM-ANTEZZA":["Pinellas County","4COP Quota",799000,"https://sunshineagle.com/deal-listing/upscale-cocktail-lounge-with-4cop-quota-license/?back=https%3A%2F%2Fsunshineagle.com%2Fpremium-listings%2F&source&listing_button_text=Inquire%20About%20This%20Listing&listing_button_color&css_source=7799&json_url=https://sunshineagle.dealrelations.com/listings/upscale-cocktail-lounge-with-4cop-quota-license.json?item_id=5534","broker"],
+ "FLLM-DESAMOURS":["Martin County","4COP Quota",700000,"https://myexitplan.com/listing/iconic-jensen-beach-bar-for-sale-w-4-cop-license/","broker"],
+ "FLLM-MELLO":["Palm Beach County","4COP Quota",359000,"https://www.wesellrestaurants.com/restaurant-for-sale/delray-beach-restaurant-for-sale-steps-from-atlantic-ave/33116","broker"],
  "FLLM-BUTZ": [
   "Brevard County",
   "4COP Quota",

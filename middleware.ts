@@ -11,7 +11,7 @@ export function middleware(request: NextRequest) {
 
   // Legacy static broker pages can otherwise bypass the inventory checks.
   const path = request.nextUrl.pathname.replace(/^\/es\//i,"/").toLowerCase();
-  if (/^\/listings\/(fllm-antezza|fllm-mello|fllm-265072|fllm-desamours|fllm-greene)(?:\/|$)/.test(path)) {
+  if (/^\/listings\/(fllm-greene)(?:\/|$)/.test(path)) {
     const destination = new URL("/listings", request.url);
     const response = NextResponse.redirect(destination, 307);
     response.headers.set("Cache-Control","no-store");

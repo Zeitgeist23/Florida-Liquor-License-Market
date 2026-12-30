@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { businessQuotaListings } from "@/lib/business-quota-listings";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage, {
@@ -30,24 +32,24 @@ const socialImageUrl = "https://sunshineagle.com/wp-content/uploads/2024/02/DSC0
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Pinellas Cocktail Lounge + 4COP Quota License | $899,000",
+  title: "Pinellas Cocktail Lounge + 4COP Quota License | $799,000",
   description:
-    "Buy an upscale Pinellas County cocktail lounge with its included 4COP quota liquor license for $899,000. The allocated license value is $460,000; the license is not offered separately.",
+    "Buy an upscale Pinellas County cocktail lounge with its included 4COP quota liquor license for $799,000. The license is included only with the business.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: canonicalUrl,
-    title: "Pinellas Cocktail Lounge + 4COP Quota License | $899,000",
+    title: "Pinellas Cocktail Lounge + 4COP Quota License | $799,000",
     description:
-      "Featured business package represented by Alessandro Antezza. The included 4COP quota license has a $460,000 allocated value and is not separately offered.",
+      "Featured business package represented by Alessandro Antezza. The included 4COP quota license is not separately offered.",
     siteName: "Florida Liquor License Market",
     images: [{ url: socialImageUrl, alt: "Alessandro Antezza — FLLM featured listing" }],
   },
   twitter: {
     card: "summary_large_image",
     images: [socialImageUrl],
-    title: "Pinellas Cocktail Lounge + 4COP Quota License | $899,000",
+    title: "Pinellas Cocktail Lounge + 4COP Quota License | $799,000",
     description:
       "Featured third-party broker listing represented by Alessandro Antezza of SUNSHINEAGLE LLC.",
   },
@@ -60,10 +62,10 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   countyHref: "/counties/pinellas",
   countyValueHref: "/counties/pinellas/liquor-license-value",
   countyCities: "St. Petersburg · Clearwater · Largo · Gulf Beaches",
-  askingPrice: "$460,000",
-  askingPriceNumber: 460000,
-  packagePrice: "$899,000",
-  packagePriceNumber: 899000,
+  askingPrice: "Included with business",
+  askingPriceNumber: 0,
+  packagePrice: "$799,000",
+  packagePriceNumber: 799000,
   licenseType: "4COP Quota",
   businessLabel: "cocktail lounge",
   heroSummary:
@@ -114,6 +116,7 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
 };
 
 export default function AlessandroAntezzaFeaturedListingPage() {
+  if (!businessQuotaListings.some(row => row.listingReference === "FLLM-ANTEZZA" && row.packagePriceNumber === config.packagePriceNumber)) redirect("/listings");
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -125,12 +128,11 @@ export default function AlessandroAntezzaFeaturedListingPage() {
     url: canonicalUrl,
     additionalProperty: [
       { "@type": "PropertyValue", name: "Included license", value: "Pinellas County 4COP Quota" },
-      { "@type": "PropertyValue", name: "Allocated license value", value: "$460,000" },
       { "@type": "PropertyValue", name: "Separate license purchase", value: "Not offered" },
     ],
     offers: {
       "@type": "Offer",
-      price: 899000,
+      price: 799000,
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: canonicalUrl,

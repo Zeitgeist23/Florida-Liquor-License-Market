@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { businessQuotaListings } from "@/lib/business-quota-listings";
 import type { Metadata } from "next";
 
 import FeaturedThirdPartyBusinessListingPage, {
@@ -32,7 +34,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Jensen Beach Bar for Sale + 4COP Liquor License | Martin County",
   description:
-    "Jensen Beach bar business for sale in Martin County, Florida, offered as a $650,000 asset-sale package with a 4COP quota liquor license. Approximate license value is $600,000; the license is not offered separately.",
+    "Jensen Beach bar business for sale in Martin County, Florida, offered as a $700,000 asset-sale package with a 4COP quota liquor license. Approximate license value is $600,000; the license is not offered separately.",
   alternates: { canonical: canonicalUrl },
   robots: { index: true, follow: true },
   openGraph: {
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
     url: canonicalUrl,
     title: "Jensen Beach Bar for Sale + 4COP Liquor License | Martin County",
     description:
-      "Featured Martin County, Florida bar business for sale in Jensen Beach with a 4COP quota liquor license, offered as a $650,000 asset-sale package. The license is not offered separately.",
+      "Featured Martin County, Florida bar business for sale in Jensen Beach with a 4COP quota liquor license, offered as a $700,000 asset-sale package. The license is not offered separately.",
     siteName: "Florida Liquor License Market",
     images: [{ url: socialImageUrl, alt: "JR DesAmours — FLLM featured listing" }],
   },
@@ -62,8 +64,8 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   countyCities: "Stuart · Palm City · Jensen Beach · Hobe Sound",
   askingPrice: "$600,000",
   askingPriceNumber: 600000,
-  packagePrice: "$650,000",
-  packagePriceNumber: 650000,
+  packagePrice: "$700,000",
+  packagePriceNumber: 700000,
   licenseType: "4COP Quota",
   businessLabel: "Iconic Jensen Beach bar",
   businessLabelLinkUrl: "https://myexitplan.com/listing/iconic-jensen-beach-bar-for-sale-w-4-cop-license/",
@@ -84,7 +86,7 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
   packageIncludes:
     "The broker-reported package includes the 4COP quota liquor license valued at approximately $600,000, approximately $100,000 in furniture, fixtures and equipment, $20,000 in leasehold improvements, $8,000 in inventory, the operating bar assets, and a fully equipped currently unused kitchen, subject to definitive transaction documents and broker confirmation.",
   businessMetrics: [
-    { label: "Package Price", value: "$650,000" },
+    { label: "Package Price", value: "$700,000" },
     { label: "Liquor License Component", value: "Approx. $600,000" },
     { label: "Gross Revenue", value: "$504,209" },
     { label: "Cash Flow (SDE)", value: "$44,372" },
@@ -116,5 +118,6 @@ const config: FeaturedThirdPartyBusinessListingConfig = {
 };
 
 export default function JRDesAmoursFeaturedListingPage() {
+  if (!businessQuotaListings.some(row => row.listingReference === "FLLM-DESAMOURS" && row.packagePriceNumber === config.packagePriceNumber)) redirect("/listings");
   return <FeaturedThirdPartyBusinessListingPage config={config} />;
 }
