@@ -40,6 +40,7 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   countyValueHref: string;
   countyCities: string;
   countyPopulation?: string;
+  countyPopulationEstimateYear?: string;
   annualLicenseFee?: string;
   askingPrice: string;
   askingPriceNumber: number;
@@ -55,6 +56,7 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   ndaHref?: string;
   brokerBeerWinePreview?: boolean;
   directQuotaPreview?: boolean;
+  directSfsSellerPreview?: boolean;
   showPreviewFinancingCalculator?: boolean;
   quotaLeaseOnly?: boolean;
   quotaLeaseSummary?: string;
@@ -243,6 +245,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
   const includedOnly = config.listingReference === "FLLM-ANTEZZA";
   const directQuota = config.approvalPreview && config.directQuotaPreview && config.licenseType === "4COP Quota";
   const isSfsListing = config.licenseClass === "sfs" || config.licenseType === "4COP SFS/SRX";
+  const directSfsSeller = Boolean(config.approvalPreview && config.sellerDirect && config.directSfsSellerPreview && isSfsListing && config.broker.email);
   const is2copListing = config.licenseClass === "2cop" || config.licenseType === "2COP Beer & Wine";
   const beerWinePreview = is2copListing && config.brokerBeerWinePreview;
   const isNonQuotaBusiness = isSfsListing || is2copListing;
@@ -485,7 +488,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
             </div>
             <p className="marketplace-listing-summary">{config.heroSummary}</p>
             <div className="marketplace-listing-actions">
-{beerWinePreview ? <BrokerContactLink listingReference={config.listingReference} label={tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota || brokerEmailForm ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
+{beerWinePreview || directSfsSeller ? <BrokerContactLink listingReference={config.listingReference} label={tr("Inquire About This Business Package", "Solicitar información sobre este negocio")} /> : directQuota || brokerEmailForm ? <BrokerContactLink listingReference={config.listingReference} label={`${tr("Contact","Contactar a")} ${config.broker.name}`} /> : quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Contact","Contactar a")} {config.broker.name}</a> : config.approvalPreview && config.sellerDirect ? (
                 <a className="marketplace-listing-primary" href={phoneHref(config.broker.phone)} aria-label={`Call seller ${config.broker.name} at ${config.broker.phone}`}>Call Seller · {config.broker.phone}</a>
               ) : (
                 <Link className="marketplace-listing-primary" href={inquiryHref} aria-label={`Inquire about the ${config.county} business and ${shortLicenseType} offer`}>
@@ -1186,7 +1189,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 {config.countyPopulation ? (
                   <p>
                     <strong>{tr("Total county population:", "Población total del condado:")}</strong>{" "}
-                    {config.countyPopulation} — {tr("U.S. Census Vintage 2024 estimate", "estimación Vintage 2024 del Censo de EE. UU.")}
+                    {config.countyPopulation} — {tr(`U.S. Census Vintage ${config.countyPopulationEstimateYear ?? "2024"} estimate`, `estimación Vintage ${config.countyPopulationEstimateYear ?? "2024"} del Censo de EE. UU.`)}
                   </p>
                 ) : null}
                 {!isNonQuotaBusiness ? (
@@ -1313,6 +1316,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 >
                   {config.sellerDirect ? tr("View Original Seller Advertisement →", "Ver el anuncio original de la vendedora →") : tr("Visit Listing Broker Website →", "Visitar el sitio web del corredor →")}
                 </a>
+                {directSfsSeller ? <a className="marketplace-listing-text-link" href={config.broker.website} target="_blank" rel="noopener noreferrer">{tr("Visit Seller Website →", "Visitar el sitio web del vendedor →")}</a> : null}
                 {ndaLink}
                 {!config.sellerDirect && config.singleExternalLinks ? (
                   <a
@@ -1325,7 +1329,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                   </a>
                 ) : null}
 {quotaPreview ? <a className="marketplace-listing-primary" href={`mailto:${config.broker.email}`}>{tr("Email","Escribir a")} {config.broker.name}</a> : <ListingBrokerInquiryForm
-                  directBrokerEmail={directQuota || beerWinePreview || brokerEmailForm ? config.broker.email : undefined}
+                  directBrokerEmail={directQuota || beerWinePreview || brokerEmailForm || directSfsSeller ? config.broker.email : undefined}
                   listingReference={config.listingReference}
                   listingRequested={isNonQuotaBusiness
                     ? `${config.county} ${shortLicenseType} Restaurant Business`
@@ -1430,7 +1434,7 @@ export default function FeaturedThirdPartyBusinessListingPage({
                     {config.broker.phone}
                   </span>
                 </a>
-                {beerWinePreview ? <a className="marketplace-listing-sticky-contact-request" href={"#"+config.listingReference.toLowerCase()+"-request-information"}>{tr("Request Information","Solicitar información")}</a> : config.approvalPreview ? <a className="marketplace-listing-sticky-contact-request" href={config.broker.listingUrl} target="_blank" rel="noopener noreferrer">{tr("View Seller Advertisement", "Ver anuncio del vendedor")}</a> : <a
+                {beerWinePreview || directSfsSeller ? <a className="marketplace-listing-sticky-contact-request" href={"#"+config.listingReference.toLowerCase()+"-request-information"}>{tr("Request Information","Solicitar información")}</a> : config.approvalPreview ? <a className="marketplace-listing-sticky-contact-request" href={config.broker.listingUrl} target="_blank" rel="noopener noreferrer">{tr("View Seller Advertisement", "Ver anuncio del vendedor")}</a> : <a
                   className="marketplace-listing-sticky-contact-request"
                   href={`#${config.listingReference.toLowerCase()}-request-information`}
                 >
