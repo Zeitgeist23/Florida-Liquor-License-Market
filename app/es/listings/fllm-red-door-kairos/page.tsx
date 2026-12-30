@@ -128,7 +128,8 @@ const config = defineOfficial4CopSfsBusinessListing({
   "transitionText": "Las responsabilidades operativas, los derechos de decisión y el apoyo se acordarán directamente con el propietario.",
   "confidentialityText": "Se requiere un mínimo de $75,000 en capital de inversión líquido en efectivo. Las condiciones de participación, documentación financiera, licencias y disponibilidad deben confirmarse con el propietario. FLLM ofrece únicamente publicidad y no organiza inversiones, recibe fondos ni actúa como intermediario. No se prometen rendimientos ni porcentajes de participación.",
   "countyContext": "El condado de Alachua incluye Gainesville, la Universidad de Florida, centros de salud, comunidades residenciales y un mercado céntrico para restaurantes y salones de eventos.",
-  "partnerCapital": "$75,000"
+  "partnerCapital": "$75,000",
+  "partnerVenueWebsite": "https://eventsbykairos.com/"
 });
 
 export default function RedDoorKairosOwnerReviewPage() {

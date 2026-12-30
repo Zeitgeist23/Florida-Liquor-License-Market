@@ -128,7 +128,8 @@ const config = defineOfficial4CopSfsBusinessListing({
   "transitionText": "Operating responsibilities, decision rights and support are subject to agreement directly with the principal.",
   "confidentialityText": "At least $75,000 in liquid cash investment capital is required. Participation terms, financial documentation, license status and availability are subject to confirmation directly with the principal. FLLM provides advertising only and does not arrange investments, receive funds or act as an intermediary. No return or ownership percentage is represented.",
   "countyContext": "Alachua County includes Gainesville, the University of Florida, healthcare institutions, residential communities, and a downtown market supporting restaurants and event venues.",
-  "partnerCapital": "$75,000"
+  "partnerCapital": "$75,000",
+  "partnerVenueWebsite": "https://eventsbykairos.com/"
 });
 
 export default function RedDoorKairosOwnerReviewPage() {

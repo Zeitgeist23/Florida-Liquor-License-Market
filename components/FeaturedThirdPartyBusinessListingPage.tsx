@@ -50,6 +50,8 @@ export type FeaturedThirdPartyBusinessListingConfig = {
   packagePriceNumber: number;
   /** Minimum partner capital for a direct-seller approval preview; separate from the business-sale asking price. */
   partnerCapital?: string;
+  /** Separate event venue website for an owner partnership preview. */
+  partnerVenueWebsite?: string;
   licenseType: "4COP Quota" | "3PS Quota / Package Store" | "4COP SFS/SRX" | "2COP Beer & Wine" | "Liquor License Included";
   licenseClass?: "quota" | "sfs" | "2cop";
   sellerDirect?: boolean;
@@ -1319,7 +1321,8 @@ export default function FeaturedThirdPartyBusinessListingPage({
                 >
                   {config.sellerDirect ? tr("View Original Seller Advertisement →", "Ver el anuncio original de la vendedora →") : tr("Visit Listing Broker Website →", "Visitar el sitio web del corredor →")}
                 </a> : null}
-                {directSfsSeller ? <a className="marketplace-listing-text-link" href={config.broker.website} target="_blank" rel="noopener noreferrer">{partnerCapital ? tr("Visit Owner Website →", "Visitar el sitio web del propietario →") : tr("Visit Seller Website →", "Visitar el sitio web del vendedor →")}</a> : null}
+                {directSfsSeller ? <a className="marketplace-listing-text-link" href={config.broker.website} target="_blank" rel="noopener noreferrer">{partnerCapital ? (config.partnerVenueWebsite ? tr("Visit The Red Door Restaurant Website →", "Visitar el sitio web de The Red Door Restaurant →") : tr("Visit Owner Website →", "Visitar el sitio web del propietario →")) : tr("Visit Seller Website →", "Visitar el sitio web del vendedor →")}</a> : null}
+                {partnerCapital && config.partnerVenueWebsite ? <a className="marketplace-listing-text-link" href={config.partnerVenueWebsite} target="_blank" rel="noopener noreferrer">{tr("Visit Kairos Events & Catering Website →", "Visitar el sitio web de Kairos Events & Catering →")}</a> : null}
                 {ndaLink}
                 {!config.sellerDirect && config.singleExternalLinks ? (
                   <a
