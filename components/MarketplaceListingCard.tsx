@@ -90,9 +90,7 @@ export default function MarketplaceListingCard({
   const fullDescription = isFeaturedSantaRosa
     ? `License only · Asking ${normalizedListing.priceLabel}. Request details or submit an offer.`
     : countyListingDescription(county);
-  const statusTitle = normalizedListing.licenseStatus
-    ? sellerReportedStatusLabel(normalizedListing.licenseStatus)
-    : "Status to confirm";
+  const licenseStatus = sellerReportedStatusLabel(normalizedListing.licenseStatus);
   const brokerContact =
     normalizedListing.featuredUntil && !isAntezzaListing
       ? featuredBrokerContact(normalizedListing.note)
@@ -100,6 +98,9 @@ export default function MarketplaceListingCard({
   const brokerAssisted = available && normalizedListing.inventoryClass === "broker_assisted";
   const selfDirected =
     !normalizedListing.featuredUntil && isSelfDirectedListing(normalizedListing);
+  const marketplaceStatus = normalizedListing.featuredUntil ? "Available"
+    : selfDirected ? "Active listing" : "Advertised";
+  const statusTitle = `Marketplace: ${marketplaceStatus}. Seller-reported license status: ${licenseStatus}. Availability subject to confirmation.`;
 
   return (
     <article
@@ -163,7 +164,7 @@ export default function MarketplaceListingCard({
           {available ? (
             <span className="availability-pill" title={statusTitle}>
               <span className="availability-dot" aria-hidden="true" />
-              {normalizedListing.featuredUntil ? "Available" : "Advertised"}
+              {marketplaceStatus}
             </span>
           ) : (
             <span className="sold-status-inline">Sold</span>

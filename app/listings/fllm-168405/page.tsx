@@ -114,9 +114,8 @@ export default async function FeaturedSarasota3PsListingPage() {
   const county = getCountyBySlug(countySlug(selected.county));
   const countyHref = `/counties/${countySlug(selected.county)}`;
   const filteredCountyHref = `/listings?county=${encodeURIComponent(selected.county)}&status=available`;
-  const statusLabel = selected.licenseStatus
-    ? `${sellerReportedStatusLabel(selected.licenseStatus)} / Available`
-    : "Available / Status to confirm";
+  const statusLabel = "Available";
+  const licenseStatusLabel = sellerReportedStatusLabel(selected.licenseStatus);
   const descriptionParts = marketplaceListingDescriptionParts({
     county: selected.county,
     licenseType: selected.type,
@@ -203,6 +202,7 @@ export default async function FeaturedSarasota3PsListingPage() {
         { "@type": "PropertyValue", name: "County", value: selected.county },
         { "@type": "PropertyValue", name: "License type", value: selected.type },
         { "@type": "PropertyValue", name: "Marketplace status", value: statusLabel },
+        { "@type": "PropertyValue", name: "Seller-reported license status", value: licenseStatusLabel },
         { "@type": "PropertyValue", name: "Featured listing", value: "Yes" },
       ],
       offers:
@@ -327,6 +327,7 @@ export default async function FeaturedSarasota3PsListingPage() {
                 <div><span>License Type</span><strong>{selected.type}</strong></div>
                 <div><span>County</span><strong>Sarasota County</strong></div>
                 <div><span>Marketplace Status</span><strong>{statusLabel}</strong></div>
+                <div><span>License Status (Seller-Reported)</span><strong>{licenseStatusLabel}</strong></div>
               </div>
 
               <div className="marketplace-listing-reference marketplace-listing-reference-inline">

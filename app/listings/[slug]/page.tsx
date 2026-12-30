@@ -313,9 +313,11 @@ export default async function Page({ params }: PageProps) {
     licenseStatus: selected.licenseStatus,
     preferredTiming: selected.preferredTiming,
   });
-  const statusLabel = selected.licenseStatus
-    ? `${sellerReportedStatusLabel(selected.licenseStatus)} / ${selected.featuredUntil ? "Available" : "Advertised"}`
-    : selected.featuredUntil ? "Available / Status to confirm" : "Advertised / Availability subject to confirmation";
+  // Marketplace publication and regulatory license status are separate facts.
+  // Only already-eligible listings reach this page; this label does not change eligibility.
+  const statusLabel = selected.featuredUntil ? "Available"
+    : selected.inventoryClass === "direct_seller" ? "Active listing" : "Advertised";
+  const licenseStatusLabel = sellerReportedStatusLabel(selected.licenseStatus);
   const inquiryParams = new URLSearchParams({
     source: "specific-license",
     listing: `${selectedReference} — ${selected.county} — ${selected.type} — ${selected.priceLabel}`,
@@ -405,6 +407,7 @@ export default async function Page({ params }: PageProps) {
         { "@type": "PropertyValue", name: "County", value: selected.county },
         { "@type": "PropertyValue", name: "License type", value: selected.type },
         { "@type": "PropertyValue", name: "Marketplace status", value: statusLabel },
+        { "@type": "PropertyValue", name: "Seller-reported license status", value: licenseStatusLabel },
       ],
       offers: selected.price === null ? undefined : {
         "@type": "Offer",
@@ -486,7 +489,7 @@ export default async function Page({ params }: PageProps) {
             <div className="marketplace-listing-availability">
               <span className="availability-pill" title={statusLabel}>
                 <span className="availability-dot" aria-hidden="true" />
-                {selected.featuredUntil ? "Available" : "Advertised"}
+                {statusLabel}
               </span>
               <span className="marketplace-listing-hero-reference">Listing {selectedReference}</span>
               <ListingViewCount listingRef={selectedReference} />
@@ -529,6 +532,7 @@ export default async function Page({ params }: PageProps) {
                 <div><span>License Type</span><strong>{publicQuotaType(selected)}</strong></div>
                 <div><span>County</span><strong>{selected.county}</strong></div>
                 <div><span>Marketplace Status</span><strong>{statusLabel}</strong></div>
+                <div><span>License Status (Seller-Reported)</span><strong>{licenseStatusLabel}</strong></div>
               </div>
 
               {isThirdPartyBrokerListing ? (

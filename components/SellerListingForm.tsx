@@ -555,7 +555,8 @@ export default function SellerListingForm() {
                       <h2>{askingPrice ? `$${askingPrice}` : "Asking price"}</h2>
                       <div className={styles.previewFacts}>
                         <span>{licenseType || previewCategory}</span>
-                        <span>{sellerReportedStatusLabel(selfLicenseStatus)} / Available</span>
+                        <span>License status: {sellerReportedStatusLabel(selfLicenseStatus)}</span>
+                        <span>Listing: Pending review</span>
                       </div>
                       <div className={styles.previewDescription}>
                         <p>{previewDescription.license}</p>
@@ -601,7 +602,8 @@ export default function SellerListingForm() {
                     <h2>{askingPrice ? `$${askingPrice}` : "Asking price"}</h2>
                     <div className={styles.previewFacts}>
                       <span>{licenseType || previewCategory}</span>
-                      <span>{sellerReportedStatusLabel(selfLicenseStatus)} / Available</span>
+                      <span>License status: {sellerReportedStatusLabel(selfLicenseStatus)}</span>
+                        <span>Listing: Pending review</span>
                     </div>
                     <div className={styles.previewDescription}>
                       <p>{previewDescription.license}</p>
