@@ -1,0 +1,14 @@
+# Optional monthly Featured listing billing
+New standard self-directed listings cost $24.95 once. The optional upgrade is $14.95 USD per month for one confirmed, verified, unheld, approved direct-seller listing. Stripe product prod_fllm_featured_monthly_v1, price price_1UsQwZ1LFXNUhoXjpJ0sFCXx. Automatic tax is disabled in this separate Checkout as directed; assess any future tax registration obligations separately.
+
+Admin workflow:
+1. Verify the seller requested the recurring upgrade and is the approved listing contact. Do not charge or create enrollment if the seller has not expressly opted in.
+2. Open /admin/listing-submissions; use Create seller Checkout link. The server matches an exact paid, approved seller submission to an available direct-seller database row with unexpired verification, no hold, and matching price and license series. Review any rejected eligibility separately; never release a hold to collect a fee.
+3. Share the unique Stripe Checkout link only with the confirmed seller. No charge is created before they complete Checkout. Never reuse a shared or base-listing payment link.
+4. Signed Stripe events reconcile the subscription, price, invoice, PaymentIntent and charge. Only exact payment grants placement up to the verified invoice service period. The marketplace still filters holds and expired verification before displaying it. Failed payments, canceled subscriptions, refunded/disputed/fraud-warning charges withhold Featured placement. Risk holds require manual review; payment does not renew verification.
+5. On seller cancellation or confirmed sale/withdrawal, use Cancel next renewal / expire link. The base listing and its independent verification rules remain unchanged. A cancellation at period end stops future recurring charges. Do not republish or change listing inventory here.
+6. Use Check upgrade status to inspect entitlement. Review any webhook errors through Stripe Dashboard; never manually mark an unconfirmed payment as paid. No customers are enrolled by default.
+
+Webhook endpoint: /api/stripe/webhook. Preserve checkout.session.completed and checkout.session.async_payment_succeeded; also handle checkout.session.async_payment_failed, checkout.session.expired, customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, customer.subscription.paused, customer.subscription.resumed, invoice.paid, invoice.payment_failed, charge.refunded, charge.dispute.created, radar.early_fraud_warning.created. All other one-time workflows untouched.
+
+The service-role-only seller_featured_upgrades table stores separate enrollment state and paid-through dates. No live listing columns are written by the billing integration. Do not expose service keys. Use restricted server credentials with required Stripe API permissions.

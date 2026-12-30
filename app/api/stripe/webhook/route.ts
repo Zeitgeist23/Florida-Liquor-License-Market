@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { handleFeaturedStripeEvent } from "@/lib/seller-featured-upgrades";
 
 import { sendPaymentReceivedEmail } from "@/lib/fllm-email";
 import {
@@ -185,6 +186,11 @@ export async function POST(request: Request) {
     }
 
     const event = JSON.parse(payload) as StripeEvent;
+    // The monthly upgrade is a separate advertising entitlement. Dispatch it
+    // before any base-listing payment or email side effect.
+    if(await handleFeaturedStripeEvent(event as unknown as Parameters<typeof handleFeaturedStripeEvent>[0])) {
+      return NextResponse.json({ received: true });
+    }
     const session = event.data.object;
 
     if (

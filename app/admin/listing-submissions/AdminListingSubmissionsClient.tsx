@@ -62,6 +62,32 @@ function SubmissionCard({ submission, reload }: { submission: Submission; reload
   const [phone, setPhone] = useState(submission.phone);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
+  const [featuredLink, setFeaturedLink] = useState("");
+  const [featuredStatus, setFeaturedStatus] = useState("");
+  const [featuredBusy, setFeaturedBusy] = useState(false);
+  const canFeature = submission.status==="approved" && !!submission.paidAt &&
+    submission.message?.includes("Sale method: Self-Directed Listing");
+
+  async function featured(action:"status"|"create_checkout"|"cancel_renewal") {
+    if(action==="create_checkout" && !window.confirm("Confirm the seller explicitly requested the separate $14.95/month Featured upgrade. This generates a Stripe Checkout link but charges nothing until the seller completes it.")) return;
+    if(action==="cancel_renewal" && !window.confirm("Confirm the seller requested cancellation or the listing is no longer for sale. Stop the next renewal, without changing the underlying listing.")) return;
+    setFeaturedBusy(true);setError("");setFeaturedLink("");
+    try {
+      const response=await fetch("/api/admin/listing-submissions/"+submission.id+"/featured",action==="status"?{cache:"no-store"}:{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,confirmed:true})
+      });
+      const result=await response.json() as {error?:string;checkoutUrl?:string;state?:string;upgrade?:{state:string;paidThrough?:string;cancelAtPeriodEnd?:boolean;riskHold?:boolean}|null};
+      if(!response.ok) throw new Error(result.error||"Featured billing request failed.");
+      if(result.checkoutUrl) {
+        setFeaturedLink(result.checkoutUrl);
+        setFeaturedStatus("Checkout link ready — share only with the confirmed listing seller. No charge yet.");
+      } else if(result.upgrade) {
+        const up=result.upgrade;
+        setFeaturedStatus(up.state+(up.paidThrough?" · paid until "+new Date(up.paidThrough).toLocaleString():"")+(up.cancelAtPeriodEnd?" · renewal canceled":"")+(up.riskHold?" · payment review hold":""));
+      } else setFeaturedStatus("No current monthly upgrade.");
+    }catch(cause){setError(cause instanceof Error?cause.message:"Featured billing request failed.");}
+    finally{setFeaturedBusy(false);}
+  }
 
   async function approve() {
     setWorking(true);
@@ -151,6 +177,19 @@ function SubmissionCard({ submission, reload }: { submission: Submission; reload
         </button>
         {submission.liveListingUrl && <a href={submission.liveListingUrl} target="_blank" rel="noreferrer">Open Live Listing</a>}
       </div>
+      {(canFeature || submission.status==="approved") && (
+        <div className="admin-notes">
+          <strong>Optional Featured Upgrade — $14.95/month</strong>
+          <p>Separate opt-in subscription; only exact verified, unheld self-directed listings qualify. No effect on base advertising, asking price, publication or verification.</p>
+          <div className="admin-actions">
+            <button type="button" onClick={()=>void featured("status")} disabled={featuredBusy}>Check upgrade status</button>
+            {canFeature && <button type="button" onClick={()=>void featured("create_checkout")} disabled={featuredBusy}>Create seller Checkout link</button>}
+            <button type="button" onClick={()=>void featured("cancel_renewal")} disabled={featuredBusy}>Cancel next renewal / expire link</button>
+          </div>
+          {featuredStatus && <p>{featuredStatus}</p>}
+          {featuredLink && <p><a href={featuredLink} target="_blank" rel="noreferrer">Open Stripe Checkout</a> · <button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(featuredLink);setFeaturedStatus("Checkout link copied.");}catch{setFeaturedStatus("Copy the link manually.");}}}>Copy seller link</button></p>}
+        </div>
+      )}
       {!canApprove && (
         <p className="admin-warning">
           {consultationRequested

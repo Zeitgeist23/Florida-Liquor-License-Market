@@ -150,11 +150,11 @@ export default function FeaturedSelfDirectedListingPage() {
             <span>Featured Upgrade Request</span>
             <h2>Request Featured placement for your approved listing</h2>
             <p>
-              Already have an approved listing? Request the optional upgrade using your listing reference. FLLM will confirm eligibility, billing and cancellation before collecting a separate payment. No automatic charge or publication results from this request.
+              Already have an approved listing? Request the optional upgrade using your listing reference. FLLM will confirm eligibility and provide a secure Stripe Checkout link. Your separate $14.95 monthly subscription starts only when you complete that checkout and renews until canceled. The Featured badge and priority placement apply to an approved, currently verified listing during the paid period. Request cancellation by contacting FLLM before the next renewal; the base listing continues under its normal verification rules. No automatic charge or publication results from this request.
             </p>
           </div>
           <div className={styles.heroActions}>
-            <a className={styles.goldButton} href="mailto:listings@floridaliquorlicensemarket.com?subject=FLLM%20Featured%20listing%20upgrade%20request&body=Listing%20reference%3A%20%0A%0AI%20would%20like%20details%20on%20the%20optional%20%2414.95%20monthly%20Featured%20upgrade.">Request upgrade by email</a>
+            <a className={styles.goldButton} href="mailto:listings@floridaliquorlicensemarket.com?subject=FLLM%20Featured%20listing%20upgrade%20request&body=Listing%20reference%3A%20%0A%0AI%20would%20like%20details%20on%20the%20optional%20%2414.95%20monthly%20Featured%20upgrade.">Request secure monthly checkout</a>
             <Link className={styles.outlineButton} href="/sell-your-license#listing-options">Create a Standard listing</Link>
           </div>
         </div>

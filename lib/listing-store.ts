@@ -1,6 +1,7 @@
 import "server-only";
 
 import { santaRosaFeaturedRef } from "@/lib/public-quota-details";
+import { getMonthlyFeaturedEntitlements } from "@/lib/seller-featured-upgrades";
 
 import { type Listing } from "@/data/listings";
 import { standaloneQuotaListings } from "@/lib/business-quota-listings";
@@ -87,6 +88,7 @@ function headers(extra: HeadersInit = {}): HeadersInit {
 }
 
 type ListingRow = {
+  id: number;
   county: string;
   license_type: Listing["type"];
   price: number | null;
@@ -385,7 +387,7 @@ async function upsertRows(input: ListingWithInventoryClass[]) {
 
 async function readListingRows(): Promise<ListingRow[]> {
   const baseFields =
-    "county,license_type,price,price_label,source_ref,source_name,source_url,note,image,status";
+    "id,county,license_type,price,price_label,source_ref,source_name,source_url,note,image,status";
   const fields = baseFields + ",inventory_class,publication_hold,verification_expires_at";
   const endpoint = process.env.SUPABASE_URL + "/rest/v1/listings";
   let response = await fetch(
@@ -434,11 +436,18 @@ export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
       .map(approvedSubmissionToListing)
       .filter((listing): listing is ClassifiedListing => Boolean(listing));
     const approvedDetails = await getApprovedListingDetails().catch(() => new Map<string, ApprovedListingDetailsRow>());
+    const monthlyFeatured = await getMonthlyFeaturedEntitlements().catch(error => {
+      console.error("Monthly Featured entitlements unavailable:",error);
+      return new Map<number,{listing_id:number;source_ref:string;paid_through:string|null}>();
+    });
     const databaseListings: ClassifiedListing[] = rows.filter((row) => row.publication_hold === false && row.status === "available" && !!row.source_ref && Date.parse(row.verification_expires_at || "") > Date.now() && !supersededSantaRosaAds.has(row.source_ref ?? "")).map((row) => {
       const listing = rowToListing(row);
       const details = row.source_ref
         ? approvedDetails.get(row.source_ref)
         : undefined;
+      const entitlement = monthlyFeatured.get(row.id);
+      const monthlyExpiry = row.inventory_class==="direct_seller" && entitlement && entitlement.source_ref===row.source_ref &&
+        Date.parse(entitlement.paid_through||"")>Date.now() ? entitlement.paid_through||undefined : undefined;
       return normalizeListing({
         ...listing,
         inventoryClass:
@@ -446,7 +455,7 @@ export async function getMarketplaceListings(): Promise<ClassifiedListing[]> {
         licenseStatus: details?.license_status ?? undefined,
         preferredTiming: details?.preferred_timing ?? undefined,
         publishedAt: details?.approved_at ?? undefined,
-        featuredUntil: activeFeaturedUntil(details),
+        featuredUntil: monthlyExpiry || activeFeaturedUntil(details),
       });
     });
     const mergedListings = dedupeListings([
