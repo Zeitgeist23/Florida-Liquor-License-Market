@@ -224,7 +224,7 @@ type Props = {
   askingPrice: string;
   listingStatus: string;
   listingUrl: string;
-  recipientKind?: "broker" | "seller";
+  recipientKind?: "broker" | "seller" | "owner";
   showFinancingCalculator?: boolean;
   financingCalculatorMode?: "license" | "sba-business";
   financingPurchasePrice?: number;
@@ -257,7 +257,8 @@ export default function ListingBrokerInquiryForm({
   const [phone, setPhone] = useState("");
   const [emailRequested, setEmailRequested] = useState(false);
   const [calculatorTarget, setCalculatorTarget] = useState<HTMLElement | null>(null);
-  const isSeller = recipientKind === "seller";
+  const isOwner = recipientKind === "owner";
+  const isSeller = isOwner || recipientKind === "seller";
   const tr = (english: string, spanish: string) => brokerText(locale,english,spanish);
 
   useEffect(() => {
@@ -356,7 +357,7 @@ export default function ListingBrokerInquiryForm({
             : tr("Request Information", "Solicitar información")}</h3>
         {isSeller && (
           <p className="marketplace-listing-inquiry-intro">
-            {directBrokerEmail ? tr("Review and send your message directly to the seller using your email app.", "Revise y envíe su mensaje directamente al vendedor mediante su aplicación de correo.") : tr("Send your contact information and message directly to the seller through FLLM.", "Envíe su información de contacto y mensaje directamente al vendedor a través de FLLM.")}
+            {directBrokerEmail ? (isOwner ? tr("Review and send your partnership inquiry directly to the owner using your email app.", "Revise y envíe su consulta directamente al propietario mediante su aplicación de correo.") : tr("Review and send your message directly to the seller using your email app.", "Revise y envíe su mensaje directamente al vendedor mediante su aplicación de correo.")) : tr("Send your contact information and message directly to the seller through FLLM.", "Envíe su información de contacto y mensaje directamente al vendedor a través de FLLM.")}
           </p>
         )}
         <input
@@ -411,7 +412,7 @@ export default function ListingBrokerInquiryForm({
           <span>{tr("Message", "Mensaje")}</span>
           <textarea
             name="message"
-            placeholder={isSeller ? tr("Enter your own message to the seller", "Escriba su propio mensaje al vendedor") : tr("Enter your questions, purchase timeline or financing needs.", "Escriba sus preguntas, plazo de compra o necesidades de financiación.")}
+            placeholder={isSeller ? (isOwner ? tr("Enter your partnership inquiry to the principal", "Escriba su consulta al propietario") : tr("Enter your own message to the seller", "Escriba su propio mensaje al vendedor")) : tr("Enter your questions, purchase timeline or financing needs.", "Escriba sus preguntas, plazo de compra o necesidades de financiación.")}
             rows={6}
             onInput={(event) => event.currentTarget.setCustomValidity("")}
             required
@@ -431,9 +432,9 @@ export default function ListingBrokerInquiryForm({
         </label>}
         {!(directBrokerEmail && isSeller) && <div data-license-optin="" data-lang={tr("en","es")} style={{gridColumn:"1 / -1"}} />}
             <button type="submit" disabled={status === "submitting"}>
-          {directBrokerEmail ? (isSeller ? tr("Open Email to Seller","Abrir correo al vendedor") : tr("Open Email to Broker","Abrir correo al corredor")) : status === "submitting" ? tr("Sending…", "Enviando…") : isSeller ? tr("Send Message to Seller", "Enviar mensaje al vendedor") : tr("Send Inquiry", "Enviar solicitud")}
+          {directBrokerEmail ? (isSeller ? (isOwner ? tr("Open Email to Owner","Abrir correo al propietario") : tr("Open Email to Seller","Abrir correo al vendedor")) : tr("Open Email to Broker","Abrir correo al corredor")) : status === "submitting" ? tr("Sending…", "Enviando…") : isSeller ? tr("Send Message to Seller", "Enviar mensaje al vendedor") : tr("Send Inquiry", "Enviar solicitud")}
         </button>
-        {directBrokerEmail && emailRequested && <p role="status" style={{color:"white",overflowWrap:"anywhere"}}>{isSeller ? tr("If your email app didn’t open, email the seller directly at ", "Si no se abrió su aplicación de correo, escriba al vendedor a ") : tr("If your email app didn’t open, email the broker directly at ", "Si no se abrió su aplicación de correo, escriba al corredor a ")}{directBrokerEmail}</p>}
+        {directBrokerEmail && emailRequested && <p role="status" style={{color:"white",overflowWrap:"anywhere"}}>{isSeller ? (isOwner ? tr("If your email app didn’t open, email the owner directly at ", "Si no se abrió su aplicación de correo, escriba al propietario a ") : tr("If your email app didn’t open, email the seller directly at ", "Si no se abrió su aplicación de correo, escriba al vendedor a ")) : tr("If your email app didn’t open, email the broker directly at ", "Si no se abrió su aplicación de correo, escriba al corredor a ")}{directBrokerEmail}</p>}
         {status === "sent" && (
           <p className="marketplace-listing-inquiry-status success" role="status">
             {previewCaptureOnly
@@ -453,7 +454,7 @@ export default function ListingBrokerInquiryForm({
           </p>
         )}
         <small>
-          {directBrokerEmail ? (isSeller ? tr("Review and send your message in your email app. It goes directly to the seller.","Revise y envíe el mensaje desde su aplicación de correo. Se dirige directamente al vendedor.") : tr("Review and send your message in your email app. It goes directly to the listing broker.","Revise y envíe el mensaje desde su aplicación de correo. Se dirige directamente al corredor.")) : previewCaptureOnly
+          {directBrokerEmail ? (isSeller ? (isOwner ? tr("Review and send your message in your email app. It goes directly to the owner.","Revise y envíe el mensaje desde su aplicación de correo. Se dirige directamente al propietario.") : tr("Review and send your message in your email app. It goes directly to the seller.","Revise y envíe el mensaje desde su aplicación de correo. Se dirige directamente al vendedor.")) : tr("Review and send your message in your email app. It goes directly to the listing broker.","Revise y envíe el mensaje desde su aplicación de correo. Se dirige directamente al corredor.")) : previewCaptureOnly
             ? tr("By submitting this form, you agree that FLLM may contact you regarding this preview listing. FLLM records the inquiry for marketplace lead tracking.", "Al enviar este formulario, acepta que FLLM pueda comunicarse con usted sobre este anuncio en vista previa. FLLM registra la solicitud para el seguimiento de contactos del mercado.")
             : isSeller
               ? tr("By submitting this form, you agree to be contacted by the seller and FLLM regarding this license. FLLM records the inquiry for marketplace lead tracking.", "Al enviar este formulario, acepta que el vendedor y FLLM se comuniquen con usted sobre esta licencia. FLLM registra la solicitud para el seguimiento de contactos del mercado.")

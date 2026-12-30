@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   "title": "$75,000 Investor or Operating Partner Opportunity | The Red Door & Kairos | Seller Preview",
-  "description": "Seller review preview: Jeffrey Morton seeks one silent investor or active operating partner with at least $75,000 in liquid capital for a Gainesville restaurant and event venue with owner-reported 4COP SFS / SRX licensing.",
+  "description": "The owner of The Red Door & Kairos seeks a silent investor or active operating partner with at least $75,000 in liquid capital in Gainesville.",
   "alternates": {
     "canonical": "https://www.floridaliquorlicensemarket.com/listings/fllm-red-door-kairos",
     "languages": {
@@ -56,107 +56,68 @@ const config = defineOfficial4CopSfsBusinessListing({
   "countyPopulationEstimateYear": "2025",
   "annualLicenseFee": "$1,820",
   "askingPriceNumber": 0,
-  "packagePrice": "$175,000",
-  "packagePriceNumber": 175000,
+  "packagePrice": "Not applicable",
+  "packagePriceNumber": 0,
   "sellerDirect": true,
   "approvalPreview": true,
   "directSfsSellerPreview": true,
   "showPreviewFinancingCalculator": false,
-  "businessLabelLinkUrl": "https://www.bizbuysell.com/business-opportunity/restaurant-and-venue-in-the-heart-of-gainesville/2389408/",
   "canonicalPath": "/listings/fllm-red-door-kairos",
   "locale": "en",
   "askingPrice": "Not separately valued",
   "businessLabel": "The Red Door & Kairos — Investor or Operating Partner Sought",
-  "heroSummary": "Jeffrey Morton is seeking one remaining partner with at least $75,000 in liquid capital for The Red Door & Kairos, a recently opened restaurant alongside a downtown Gainesville event venue. Consider either a silent investor role or an active operating partnership. The separate $175,000 business-sale asking price appears in the original advertisement; it is not the required partner contribution. Owner-reported 4COP SFS / SRX license.",
+  "heroSummary": "The owner of The Red Door & Kairos, a recently opened restaurant alongside a downtown Gainesville event venue, is seeking one remaining partner with a minimum of $75,000 in liquid capital. The opportunity is open to either a silent investor or an active operating partner. The owner reports a 4COP SFS / SRX full-liquor license.",
   "broker": {
-    "name": "Jeffrey Morton",
+    "name": "Owner / Principal",
     "brokerage": "The Red Door & Kairos",
     "phone": "(334) 332-2523",
     "email": "Jeff@thedooris.red",
     "website": "https://thedooris.red/",
-    "listingUrl": "https://www.bizbuysell.com/business-opportunity/restaurant-and-venue-in-the-heart-of-gainesville/2389408/",
-    "credential": "Direct seller contact · public listing name"
+    "listingUrl": "https://thedooris.red/",
+    "credential": "Direct owner contact"
   },
-  "additionalSellerIntro": "Jeffrey Morton reports one partner opportunity remaining. A silent investor may discuss a passive role with the owner, or an experienced operator may discuss active participation in day-to-day management. The downtown Gainesville event venue opened in January 2025 and the restaurant in August 2026. The precise ownership interest, responsibilities, investment structure and terms have not been finalized for this preview.",
-  "packageIncludes": "The original advertised business-sale package includes furniture, fixtures, equipment and inventory in leased premises with a separate restaurant kitchen and dedicated event facilities. Any partner's interest in these assets, lease rights, obligations and transaction scope must be confirmed directly with Jeffrey Morton.",
+  "additionalSellerIntro": "The principal is seeking a partner who can bring capital to the restaurant and event venue. A silent investor can discuss a passive role, while an operating partner can discuss hands-on management and event operations. Ownership structure, responsibilities and terms are to be agreed directly with the principal.",
+  "packageIncludes": "The scope of participation, ownership rights, obligations and partnership terms are to be discussed directly with the principal.",
   "businessMetrics": [
     {
       "label": "Gross Revenue",
-      "value": "$400,000",
-      "description": "Advertised amount; the period and allocation between the restaurant and venue are not specified. Request current financial statements; not a forecast."
+      "value": "Inquire with owner"
     },
     {
       "label": "Cash Flow (SDE)",
-      "value": "Not disclosed"
-    },
-    {
-      "label": "Business Asking Price",
-      "value": "$175,000",
-      "description": "Advertised business purchase ask, not an independent license value."
+      "value": "Inquire with owner"
     },
     {
       "label": "Minimum Partner Capital",
       "value": "$75,000",
-      "description": "Liquid capital for either a silent investor or an active operating partner; terms to be confirmed."
+      "description": "Minimum liquid capital for either a silent investor or an active operating partner."
     },
     {
       "label": "Partner Options",
-      "value": "Silent investor or operating partner",
-      "description": "One remaining opportunity, as reported by the owner."
+      "value": "Silent investor or operating partner"
+    },
+    {
+      "label": "Partner Openings",
+      "value": "One",
+      "description": "As reported by the owner."
     },
     {
       "label": "License Classification",
       "value": "4COP SFS / SRX",
       "href": "/license-types/4cop-sfs-restaurant",
-      "description": "Owner-supplied classification; independent DBPR license status and eligibility remain to be checked."
-    },
-    {
-      "label": "Premises",
-      "value": "15,000 SF leased",
-      "description": "Advertised building area; exact premises included in the purchase or partnership require confirmation."
-    },
-    {
-      "label": "Monthly Rent",
-      "value": "$16,300",
-      "description": "Advertised monthly rent; lease allocation and additional charges require confirmation."
-    },
-    {
-      "label": "Lease Expiration",
-      "value": "March 3, 2032"
-    },
-    {
-      "label": "Furniture, Fixtures & Equipment",
-      "value": "$300,000",
-      "description": "Advertised value, stated as included; not independently appraised and not additive to the asking price."
-    },
-    {
-      "label": "Inventory",
-      "value": "$20,000",
-      "description": "Advertised amount, stated as included in the asking price; confirm quantity, valuation and transaction scope."
-    },
-    {
-      "label": "Employees",
-      "value": "3 full-time · 2 contractors",
-      "description": "Advertised staffing; verify current employment and contractor arrangements."
-    },
-    {
-      "label": "Established",
-      "value": "2024",
-      "description": "Date shown in the business advertisement; event venue opened January 2025 and restaurant August 2026."
+      "description": "Owner-reported classification; status remains subject to confirmation."
     }
   ],
   "opportunitiesHeading": "Partner Opportunity Highlights",
   "opportunities": [
-    "One remaining partner opportunity, as reported by the owner; minimum $75,000 in liquid capital.",
-    "Silent investor: discuss a passive participation arrangement directly with Jeffrey Morton; no return, distribution, equity percentage or repayment terms are stated.",
-    "Active operating partner: discuss hands-on restaurant management and event operations, responsibilities and ownership terms directly with the owner.",
-    "Recently opened restaurant alongside an established event venue with separate kitchen and event facilities; review actual financial records, lease obligations and licensing before making any decision."
+    "One remaining partner opportunity, as reported by the owner, with a minimum of $75,000 in liquid capital.",
+    "Silent investor: discuss a passive participation arrangement directly with the principal.",
+    "Active operating partner: discuss hands-on restaurant management and event operations directly with the principal.",
+    "Partnership structure, responsibilities and financial information are available for discussion directly with the owner."
   ],
-  "transitionText": "Operating responsibilities, decision rights, support and training are subject to agreement with Jeffrey Morton.",
-  "confidentialityText": "The $75,000 is the owner-reported minimum partner capital, not a purchase price, loan, guaranteed return or confirmed ownership percentage. Financial records, obligations, proposed partnership documents, lease and license status require independent review. FLLM provides advertising only and does not arrange investments, accept funds, or act as a transaction intermediary. All inquiries go directly to the owner.",
-  "sourceDisclosure": "Source: BizBuySell ad #2389408, reviewed December 30, 2026, for the original business-sale details and advertised figures. Partner options, minimum capital, one remaining opportunity and license classification are owner-reported through the conversation with James Wigg. Terms and availability remain subject to the owner's approval; contact email is a public restaurant address, subject to confirmation before publication.",
+  "transitionText": "Operating responsibilities, decision rights and support are subject to agreement directly with the principal.",
+  "confidentialityText": "Minimum partner capital is $75,000. Participation terms, financial documentation, license status and availability are subject to confirmation directly with the principal. FLLM provides advertising only and does not arrange investments, receive funds or act as an intermediary. No return or ownership percentage is represented.",
   "countyContext": "Alachua County includes Gainesville, the University of Florida, healthcare institutions, residential communities, and a downtown market supporting restaurants and event venues.",
-  "packagePricePhrase": "business-sale price as",
   "partnerCapital": "$75,000"
 });
 
