@@ -3716,7 +3716,7 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "4COP Quota",
   595000,
   "https://us.businessesforsale.com/us/pub-style-restaurant-with-4-cop-quota-liquor-license.aspx",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T10:32:05Z"
  ],
  "FLLM-MKT-2COP-021": [
   "Hillsborough County",
