@@ -3604,28 +3604,28 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "4COP Quota",
   420000,
   "https://www.bizquest.com/business-for-sale/turnkey-absentee-bar-4cop-long-lease/BW2199972/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T06:31:27Z"
  ],
  "FLLM-MKT-Q-004": [
   "St. Johns County",
   "4COP Quota",
   999000,
   "https://www.bizbuysell.com/business-opportunity/st-augustine-bar-restaurant-with-quota-4cop-liquor-license/2414188/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T06:31:27Z"
  ],
  "FLLM-MKT-2COP-001": [
   "Orange County",
   "2COP Beer & Wine",
   275000,
   "https://www.wesellrestaurants.com/restaurant-for-sale/profitable-orlando-franchise-restaurant-133m-sales-2cop-license/43411",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T06:31:27Z"
  ],
  "FLLM-MKT-2COP-004": [
   "Brevard County",
   "2COP Beer & Wine",
   315000,
   "https://www.bizbuysell.com/business-opportunity/well-established-turnkey-restaurant-for-sale/2260711/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T06:31:27Z"
  ],
  "FLLM-MKT-Q-005": [
   "Duval County",
