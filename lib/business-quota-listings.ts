@@ -3779,14 +3779,14 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "4COP Quota",
   2300000,
   "https://www.bizbuysell.com/business-opportunity/adult-nightclub-in-palm-bay-florida/2443916/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T12:29:40Z"
  ],
  "FLLM-MKT-Q-045": [
   "Pasco County",
   "4COP Quota",
   550000,
   "https://www.bizquest.com/business-for-sale/20-year-established-adult-club/BW2551511/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T12:29:40Z"
  ]
 };
 
