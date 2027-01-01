@@ -3653,7 +3653,7 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "2COP Beer & Wine",
   159999,
   "https://www.wesellrestaurants.com/restaurant-for-sale/restaurant-bar-in-greater-orlando-florida-ready-for-your-concept/35078",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T07:30:41Z"
  ],
  "FLLM-MKT-2COP-008": [
   "Miami-Dade County",
