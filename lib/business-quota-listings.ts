@@ -3744,14 +3744,14 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "2COP Beer & Wine",
   100000,
   "https://www.iprore.com/property-details/O6417979/33823",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T11:34:49Z"
  ],
  "FLLM-MKT-2COP-026": [
   "Duval County",
   "2COP Beer & Wine",
   160000,
   "https://www.bizbuysell.com/business-opportunity/established-sushi-restaurant-long-term-lease-liquor-license/2519606/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T11:34:49Z"
  ],
  "FLLM-MKT-Q-033": [
   "Seminole County",
@@ -3765,7 +3765,7 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "2COP Beer & Wine",
   88000,
   "https://www.wesellrestaurants.com/restaurant-for-sale/bring-all-offers-sanford-restaurant-for-sale-2cop-sfs-license/42062",
-  "2027-01-03T06:00:00Z"
+  "2027-01-01T11:34:49Z"
  ],
  "FLLM-MKT-Q-046": [
   "Miami-Dade County",
