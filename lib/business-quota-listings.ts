@@ -3688,7 +3688,7 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "2COP Beer & Wine",
   375000,
   "https://www.bizquest.com/business-for-sale/semi-absentee-breakfast-and-lunch-cafe/BW2474536/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T09:35:07Z"
  ],
  "FLLM-MKT-Q-014": [
   "Broward County",
