@@ -3674,14 +3674,14 @@ const reviewedOffers: Record<string, readonly [string,string,number,string,strin
   "2COP Beer & Wine",
   475000,
   "https://www.bizquest.com/business-for-sale/popular-sarasota-pub-20-years-in-business-2cop-great-food/BW2472732/",
-  "2027-01-03T06:00:00Z"
+  "2027-01-01T08:30:59Z"
  ],
  "FLLM-MKT-2COP-012": [
   "Broward County",
   "2COP Beer & Wine",
   99000,
   "https://www.wesellrestaurants.com/restaurant-for-sale/broward-county-florida-restaurant-can-convert-to-any-concept/44528",
-  "2027-01-03T06:00:00Z"
+  "2027-01-08T08:30:59Z"
  ],
  "FLLM-MKT-2COP-013": [
   "St. Lucie County",
